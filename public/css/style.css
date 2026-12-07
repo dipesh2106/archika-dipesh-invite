@@ -2903,6 +2903,13 @@
       }
     }
 
+    @media (min-width: 650px) and (max-width: 1400px) and (any-pointer: coarse) {
+      .page-frame {
+        top: 0;
+        bottom: 0;
+      }
+    }
+
     @media (max-width: 649px), (max-height: 500px) and (pointer: coarse) {
       .page-frame {
         top: 0;
