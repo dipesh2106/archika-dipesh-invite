@@ -2141,27 +2141,15 @@
       box-shadow: 0 2px 6px rgba(34, 24, 28, 0.22);
     }
 
+    .floating-left,
     .floating-right {
       display: flex;
       align-items: flex-end;
       gap: 8px;
     }
 
+    .sound-button,
     .scroll-top-button {
-      display: grid;
-      width: 43px;
-      height: 43px;
-      place-items: center;
-      border: 1px solid rgba(118, 79, 53, 0.45);
-      border-radius: 50%;
-      background: var(--paper-light);
-      color: #6e503d;
-      cursor: pointer;
-      font-size: 13px;
-      transition: transform 180ms ease, box-shadow 180ms ease;
-    }
-
-    .sound-button {
       display: grid;
       width: 43px;
       height: 43px;
@@ -2171,6 +2159,10 @@
       background: rgba(45, 37, 45, 0.84);
       color: #f0e1c0;
       cursor: pointer;
+    }
+
+    .scroll-top-button {
+      font-size: 13px;
     }
 
     .sound-mute {
@@ -2244,8 +2236,7 @@
         box-shadow 180ms ease;
     }
 
-    .details-button:hover,
-    .scroll-top-button:hover {
+    .details-button:hover {
       box-shadow: 0 3px 10px rgba(38, 28, 28, 0.18);
       transform: translateY(-2px);
     }
