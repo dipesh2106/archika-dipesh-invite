@@ -37,6 +37,7 @@
       };
 
       const trail = invitation.querySelector(".continuous-flower-trail");
+      const eventJourney = invitation.querySelector(".event-journey");
       const trailPath = trail.querySelector("path");
       const trailFlowers = trail.querySelector("g");
       const stringLights = eventTwo.querySelectorAll(".string-lights svg");
@@ -79,7 +80,30 @@
         const cover = trailSections[0].getBoundingClientRect();
         const first = trailSections[2].getBoundingClientRect();
         const second = trailSections[3].getBoundingClientRect();
+        const third = trailSections[4].getBoundingClientRect();
         const fourth = trailSections[5].getBoundingClientRect();
+        const dawnHeight = trailSections[4].querySelector(".scene-transition").getBoundingClientRect().height;
+        const duskHeight = trailSections[5].querySelector(".scene-transition").getBoundingClientRect().height;
+        const thirdTop = third.top - second.top;
+        const fourthTop = fourth.top - second.top;
+        const gradientStops = {
+          "--sangeet-14": second.height * 0.14,
+          "--sangeet-32": second.height * 0.32,
+          "--sangeet-48": second.height * 0.48,
+          "--sangeet-79": second.height * 0.79,
+          "--dawn-middle": thirdTop + dawnHeight * 0.35,
+          "--dawn-late": thirdTop + dawnHeight * 0.75,
+          "--dawn-end": thirdTop + dawnHeight,
+          "--day-end": Math.max(thirdTop + dawnHeight, fourthTop - 320),
+          "--dusk-middle": fourthTop + duskHeight * 0.28,
+          "--dusk-late": fourthTop + duskHeight * 0.55,
+          "--dusk-deep": fourthTop + duskHeight * 0.8,
+          "--dusk-end": fourthTop + duskHeight,
+          "--night-end": Math.max(fourthTop + duskHeight, fourth.bottom - second.top - 320),
+        };
+        Object.entries(gradientStops).forEach(([name, value]) => {
+          eventJourney.style.setProperty(name, `${value}px`);
+        });
         const coverWidth = invitation
           .querySelector(".cover-flower-trail")
           .getBoundingClientRect().width;

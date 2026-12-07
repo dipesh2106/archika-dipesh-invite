@@ -850,7 +850,6 @@
       position: relative;
       isolation: isolate;
       overflow: hidden;
-      background-color: var(--paper);
     }
 
     .surface-ornaments {
@@ -1234,7 +1233,7 @@
 
     .event-one {
       isolation: auto;
-      padding: 44px 27px 48px;
+      padding: 12px 27px 48px;
       background-image:
         linear-gradient(180deg, #f0d7ae, transparent),
         linear-gradient(180deg, transparent, #e6bb9d 36%, var(--dusk));
@@ -1247,6 +1246,16 @@
 
     .event-one .surface-ornaments {
       z-index: 0;
+    }
+
+    .family-mehendi-transition {
+      position: relative;
+      display: block;
+      width: 100%;
+      max-width: 500px;
+      height: auto;
+      margin: 0 auto 28px;
+      pointer-events: none;
     }
 
     .event-one .event-content {
@@ -1423,18 +1432,30 @@
       margin-top: 34px !important;
     }
 
+    .event-journey {
+      margin-top: -1px;
+      background: linear-gradient(to bottom,
+          var(--dusk) 0%,
+          #74677b var(--sangeet-14, 5%),
+          #3d4058 var(--sangeet-32, 11%),
+          #25384f var(--sangeet-48, 16%),
+          #07504d var(--sangeet-79, 27%),
+          #789589 var(--dawn-middle, 36%),
+          #e8c99e var(--dawn-late, 39%),
+          #f3d9a6 var(--dawn-end, 41%),
+          #f3d9a6 var(--day-end, 57%),
+          #c4a6a4 var(--dusk-middle, 70%),
+          #817487 var(--dusk-late, 72%),
+          #34545a var(--dusk-deep, 74%),
+          #173a41 var(--dusk-end, 76%),
+          #173a41 var(--night-end, 92%),
+          #064b49 100%);
+    }
+
     .event-two {
       position: relative;
       isolation: isolate;
       overflow: hidden;
-      margin-top: -1px;
-      background-image: linear-gradient(180deg,
-          var(--dusk) 0%,
-          #74677b 14%,
-          #3d4058 32%,
-          #25384f 48%,
-          #07504d 79%,
-          #064b49 100%);
       color: #f0dfb8;
     }
 
@@ -1515,7 +1536,7 @@
       position: relative;
       z-index: 1;
       --art-gutter: 27px;
-      padding: 0 27px 62px;
+      padding: 0 27px 30px;
     }
 
     .event-two-story .event-number {
@@ -1640,6 +1661,7 @@
 
     .event-three,
     .event-four {
+      --scene-height: clamp(280px, 60vw, 360px);
       position: relative;
       isolation: isolate;
       overflow: hidden;
@@ -1647,21 +1669,32 @@
     }
 
     .event-three {
-      background-image:
-        linear-gradient(180deg, #064b49, transparent),
-        linear-gradient(0deg, #173a41, transparent);
-      background-position: top, bottom;
-      background-size: 100% 320px, 100% 320px;
-      background-repeat: no-repeat;
+      color: #604236;
     }
 
-    .event-four {
-      background-image:
-        linear-gradient(180deg, #173a41, transparent),
-        linear-gradient(0deg, #064b49, transparent);
-      background-position: top, bottom;
-      background-size: 100% 320px, 100% 320px;
-      background-repeat: no-repeat;
+    .event-three .surface-ornaments-dark .leaf-border path {
+      stroke: #a77b5e;
+    }
+
+    .scene-transition {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      min-height: var(--scene-height);
+      aspect-ratio: 560 / 270;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .scene-transition svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .wedding-stars {
+      animation: stars-twinkle 4s ease-in-out infinite alternate;
     }
 
     :is(.event-three-story, .event-four-story) {
@@ -1715,6 +1748,33 @@
 
     :is(.event-three-story, .event-four-story) .event-quote {
       color: #e5d5a9;
+    }
+
+    .event-three-story .event-number {
+      border-color: rgba(115, 77, 48, 0.5);
+      color: #72503b;
+    }
+
+    .event-three-story .event-lead,
+    .event-three-story .event-quote,
+    .event-three-story .blessing {
+      color: #875348;
+    }
+
+    .event-three-story .event-title {
+      color: #5d4035;
+    }
+
+    .event-three-story .event-title em {
+      color: #ae623f;
+    }
+
+    .event-four-story .event-lead,
+    .event-four-story .event-title,
+    .event-four-story .event-title em,
+    .event-four-story .event-quote,
+    .event-four-story .blessing {
+      color: #f2e7d0;
     }
 
     .indian-wear {
@@ -1772,16 +1832,46 @@
     }
 
     .closing-note {
+      --closing-gutter: 28px;
       position: relative;
       isolation: isolate;
       container-type: inline-size;
-      padding: 28px 28px 36px;
+      padding: 28px var(--closing-gutter) 36px;
       background-image: linear-gradient(180deg, #064b49, transparent);
       background-position: top;
       background-size: 100% min(320px, 100%);
       background-repeat: no-repeat;
       color: #efe0ba;
       text-align: center;
+      margin-top: -1px;
+    }
+
+    .farewell-transition {
+      position: relative;
+      display: block;
+      width: calc(100% + 2 * var(--closing-gutter));
+      height: auto;
+      margin: -16px calc(-1 * var(--closing-gutter)) 12px;
+      pointer-events: none;
+    }
+
+    .farewell-stars {
+      animation: farewell-twinkle 4s ease-in-out infinite alternate;
+    }
+
+    .farewell-stars-soft {
+      animation-duration: 5.2s;
+      animation-delay: -2s;
+    }
+
+    @keyframes farewell-twinkle {
+      from {
+        opacity: .4;
+      }
+
+      to {
+        opacity: .9;
+      }
     }
 
     .closing-lead {
@@ -2852,10 +2942,13 @@
       .event-two-story,
       .event-three-story,
       .event-four-story,
-      .closing-note,
       .invitation-footer {
         padding-right: 36px;
         padding-left: 36px;
+      }
+
+      .closing-note {
+        --closing-gutter: 36px;
       }
 
       .haveli-art,
@@ -2935,10 +3028,13 @@
       .event-two-story,
       .event-three-story,
       .event-four-story,
-      .closing-note,
       .invitation-footer {
         padding-right: 22px;
         padding-left: 22px;
+      }
+
+      .closing-note {
+        --closing-gutter: 22px;
       }
 
       .mehendi-art {
