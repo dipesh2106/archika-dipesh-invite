@@ -1474,33 +1474,21 @@
       overflow: hidden;
     }
 
-    .setting-sun {
+    .moonlit-sky {
       position: absolute;
-      top: 41px;
-      left: 15%;
-      width: 70px;
-      height: 70px;
-      border-radius: 50%;
-      background: #cc6843;
+      top: 0;
+      left: 50%;
+      width: min(90%, 400px);
+      height: auto;
+      transform: translateX(-50%);
     }
 
-    .evening-moon {
-      position: absolute;
-      top: 100px;
-      right: 16%;
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: #e9cb8e;
+    .sky-moon {
+      filter: drop-shadow(0 0 8px rgba(255, 230, 174, 0.6));
     }
 
-    .tiny-bird {
-      position: absolute;
-      top: 35px;
-      left: 51%;
-      width: 46px;
-      height: 20px;
-      fill: #65525a;
+    .sky-stars {
+      animation: stars-twinkle 4s ease-in-out infinite alternate;
     }
 
     .string-lights {
@@ -2851,6 +2839,16 @@
     @keyframes sound-wave {
       from {
         transform: scaleY(0.5);
+      }
+
+      @keyframes stars-twinkle {
+        from {
+          opacity: 0.55;
+        }
+
+        to {
+          opacity: 1;
+        }
       }
 
       to {
