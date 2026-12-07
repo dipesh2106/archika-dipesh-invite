@@ -1,0 +1,41 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Archika and Dipesh//Wedding Invitation//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:mehendi-20270128@archika-dipesh-invitation.local
+DTSTAMP:20261207T102700Z
+DTSTART:20270128T073000Z
+SUMMARY:Mehendi - Archika and Dipesh
+LOCATION:The Skyview Terrace\, Ridhi Resorts\,
+ Mansarovar Extension\, Jaipur
+URL:https://maps.app.goo.gl/Y41QUBXTGUwPNX2LA
+END:VEVENT
+BEGIN:VEVENT
+UID:sangeet-20270128@archika-dipesh-invitation.local
+DTSTAMP:20261207T102700Z
+DTSTART:20270128T133000Z
+SUMMARY:Sangeet - Archika and Dipesh
+LOCATION:The Moonlight Mehfil\, Ridhi Resorts\,
+ Mansarovar Extension\, Jaipur
+URL:https://maps.app.goo.gl/Y41QUBXTGUwPNX2LA
+END:VEVENT
+BEGIN:VEVENT
+UID:haldi-20270129@archika-dipesh-invitation.local
+DTSTAMP:20261207T102700Z
+DTSTART:20270129T033000Z
+SUMMARY:Haldi - Archika and Dipesh
+LOCATION:The Celebration Courtyard\, Ridhi Resorts\,
+ Mansarovar Extension\, Jaipur
+URL:https://maps.app.goo.gl/Y41QUBXTGUwPNX2LA
+END:VEVENT
+BEGIN:VEVENT
+UID:wedding-20270129@archika-dipesh-invitation.local
+DTSTAMP:20261207T102700Z
+DTSTART:20270129T133000Z
+SUMMARY:Wedding - Archika and Dipesh
+LOCATION:The Royal Wedding Courtyard\, Ridhi Resorts\,
+ Mansarovar Extension\, Jaipur
+URL:https://maps.app.goo.gl/Y41QUBXTGUwPNX2LA
+END:VEVENT
+END:VCALENDAR

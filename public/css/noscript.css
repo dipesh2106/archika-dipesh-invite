@@ -1,0 +1,23 @@
+      .letter-card[hidden] {
+        display: flex !important;
+      }
+
+      .envelope-reveal {
+        display: none !important;
+      }
+
+      .story-scroller.is-locked {
+        overflow-y: auto;
+      }
+
+      .welcome-intro,
+      .envelope-prompt,
+      .skip-link,
+      .welcome-motion {
+        display: none !important;
+      }
+
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
