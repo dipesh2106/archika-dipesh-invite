@@ -2137,7 +2137,8 @@
     }
 
     .sound-button,
-    .scroll-top-button {
+    .scroll-top-button,
+    .details-button {
       display: grid;
       width: 43px;
       height: 43px;
@@ -2206,33 +2207,9 @@
       animation-delay: 340ms;
     }
 
-    .details-button {
-      display: inline-flex;
-      min-width: 78px;
-      min-height: 43px;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      border: 1px solid rgba(118, 79, 53, 0.45);
-      padding: 5px 8px;
-      background: var(--paper-light);
-      color: #6e503d;
-      cursor: pointer;
-      font-size: 9px;
-      transition:
-        transform 180ms ease,
-        box-shadow 180ms ease;
-    }
-
-    .details-button:hover {
-      box-shadow: 0 3px 10px rgba(38, 28, 28, 0.18);
-      transform: translateY(-2px);
-    }
-
     .details-button .flower-mark {
-      width: 24px;
-      height: 24px;
-      color: var(--gold);
+      width: 20px;
+      height: 20px;
     }
 
     .audio-status {
