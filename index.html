@@ -1299,45 +1299,55 @@
             <button type="button" class="details-close" aria-label="Close event details">
               <span aria-hidden="true">✕</span>
             </button>
-            <h2 id="details-title">When &amp; where</h2>
+            <header class="details-header">
+              <!-- <p class="details-monogram" aria-hidden="true">a <em>&amp;</em> d</p> -->
+              <h2 id="details-title">When <em>&amp;</em> where</h2>
+            </header>
+
+            <div class="details-events">
+              <div class="details-day">
+                <p class="details-day-label">Thursday -<span>28 January 2027</span></p>
+                <div class="details-event">
+                  <h3>Mehendi</h3>
+                  <p class="details-event-time">01:00 PM</p>
+                  <p class="details-event-location">The Skyview Terrace</p>
+                </div>
+                <div class="details-event">
+                  <h3>Sangeet</h3>
+                  <p class="details-event-time">07:00 PM</p>
+                  <p class="details-event-location">The Moonlight Mehfil</p>
+                </div>
+              </div>
+
+              <div class="details-day">
+                <p class="details-day-label">Friday -<span>29 January 2027</span></p>
+                <div class="details-event">
+                  <h3>Haldi</h3>
+                  <p class="details-event-time">09:00 AM</p>
+                  <p class="details-event-location">The Celebration Courtyard</p>
+                </div>
+                <div class="details-event">
+                  <h3>Wedding</h3>
+                  <p class="details-event-time">07:00 PM</p>
+                  <p class="details-event-location">The Royal Wedding Courtyard</p>
+                </div>
+              </div>
+            </div>
 
             <div class="details-venue">
-              <div class="details-venue-heading">
+              <div>
+                <p class="details-venue-kicker">The venue</p>
                 <p class="details-venue-name">Ridhi Resorts</p>
-                <a class="details-directions" href="https://maps.app.goo.gl/Y41QUBXTGUwPNX2LA" target="_blank" rel="noopener noreferrer" aria-label="Get directions to Ridhi Resorts on Google Maps">
-                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                    <path d="M21 3 3 11l7 3 3 7 8-18Z"></path>
-                    <path d="m10 14 4-4"></path>
-                  </svg>
-                </a>
+                <p>Mansarovar Extension, Jaipur</p>
               </div>
-              <p>Mansarovar Extension, Jaipur</p>
+              <a class="details-directions" href="https://maps.app.goo.gl/Y41QUBXTGUwPNX2LA" target="_blank" rel="noopener noreferrer" aria-label="Get directions to Ridhi Resorts on Google Maps">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M21 3 3 11l7 3 3 7 8-18Z"></path>
+                  <path d="m10 14 4-4"></path>
+                </svg>
+              </a>
             </div>
 
-            <div class="details-event">
-              <h3>Mehendi</h3>
-              <p class="details-event-date">Thursday, 28 January 2027 · 01:00 PM</p>
-              <p class="details-event-location">The Skyview Terrace</p>
-            </div>
-            
-            <div class="details-event">
-              <h3>Sangeet</h3>
-              <p class="details-event-date">Thursday, 28 January 2027 · 07:00 PM</p>
-              <p class="details-event-location">The Moonlight Mehfil</p>
-            </div>
-            
-            <div class="details-event">
-              <h3>Haldi</h3>
-              <p class="details-event-date">Friday, 29 January 2027 · 09:00 AM</p>
-              <p class="details-event-location">The Celebration Courtyard</p>
-            </div>
-            
-            <div class="details-event">
-              <h3>Wedding</h3>
-              <p class="details-event-date">Friday, 29 January 2027 · 07:00 PM</p>
-              <p class="details-event-location">The Royal Wedding Courtyard</p>
-            </div>
-            
             <a class="details-action" href="public/assets/wedding-celebrations.ics" download>Add all events to calendar <i class="fa fa-arrow-up arrow-diagonal" aria-hidden="true"></i></a>
             <p class="details-calendar-note">Four events · Unlimited Stories · Unforgettable Memories</p>
           </section>
