@@ -1444,9 +1444,12 @@
           #e8c99e var(--dawn-late, 39%),
           #f3d9a6 var(--dawn-end, 41%),
           #f3d9a6 var(--day-end, 57%),
-          #c4a6a4 var(--dusk-middle, 70%),
-          #817487 var(--dusk-late, 72%),
-          #34545a var(--dusk-deep, 74%),
+          #e5c8a9 var(--dusk-warm, 60%),
+          #c4a6a4 var(--dusk-middle, 63%),
+          #9e8d98 var(--dusk-rose, 66%),
+          #74788a var(--dusk-late, 69%),
+          #475a65 var(--dusk-blue, 72%),
+          #203f47 var(--dusk-deep, 74%),
           #173a41 var(--dusk-end, 76%),
           #173a41 var(--night-end, 92%),
           #064b49 100%);
@@ -1862,6 +1865,49 @@
     .farewell-stars-soft {
       animation-duration: 5.2s;
       animation-delay: -2s;
+    }
+
+    .farewell-shooting-star {
+      opacity: 0;
+      animation: farewell-shoot 9s linear infinite;
+    }
+
+    .farewell-shooting-star-second {
+      animation-delay: 3s;
+    }
+
+    .farewell-shooting-star-third {
+      animation-delay: 6s;
+    }
+
+    @keyframes farewell-shoot {
+      0% {
+        opacity: 0;
+        transform: translate(0, 0);
+      }
+
+      2% {
+        opacity: 1;
+      }
+
+      12% {
+        opacity: 1;
+      }
+
+      16%, 100% {
+        opacity: 0;
+        transform: translate(150px, 60px);
+      }
+    }
+
+    .reduced-motion .farewell-shooting-star {
+      display: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .farewell-shooting-star {
+        display: none;
+      }
     }
 
     @keyframes farewell-twinkle {

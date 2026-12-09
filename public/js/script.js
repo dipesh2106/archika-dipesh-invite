@@ -86,6 +86,8 @@
         const duskHeight = trailSections[5].querySelector(".scene-transition").getBoundingClientRect().height;
         const thirdTop = third.top - second.top;
         const fourthTop = fourth.top - second.top;
+        const dayEnd = Math.max(thirdTop + dawnHeight, fourthTop - 320);
+        const duskSpan = fourthTop + duskHeight - dayEnd;
         const gradientStops = {
           "--sangeet-14": second.height * 0.14,
           "--sangeet-32": second.height * 0.32,
@@ -94,10 +96,13 @@
           "--dawn-middle": thirdTop + dawnHeight * 0.35,
           "--dawn-late": thirdTop + dawnHeight * 0.75,
           "--dawn-end": thirdTop + dawnHeight,
-          "--day-end": Math.max(thirdTop + dawnHeight, fourthTop - 320),
-          "--dusk-middle": fourthTop + duskHeight * 0.28,
-          "--dusk-late": fourthTop + duskHeight * 0.55,
-          "--dusk-deep": fourthTop + duskHeight * 0.8,
+          "--day-end": dayEnd,
+          "--dusk-warm": dayEnd + duskSpan * 0.15,
+          "--dusk-middle": dayEnd + duskSpan * 0.3,
+          "--dusk-rose": dayEnd + duskSpan * 0.45,
+          "--dusk-late": dayEnd + duskSpan * 0.6,
+          "--dusk-blue": dayEnd + duskSpan * 0.75,
+          "--dusk-deep": dayEnd + duskSpan * 0.9,
           "--dusk-end": fourthTop + duskHeight,
           "--night-end": Math.max(fourthTop + duskHeight, fourth.bottom - second.top - 320),
         };
