@@ -1,1456 +1,853 @@
 <!doctype html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Archika and Dipesh invite you to celebrate a wedding at home in Jaipur." />
-  <meta name="theme-color" content="#3b2938" />
-  <title>Padharo Sa — Archika &amp; Dipesh</title>
-  <link rel="stylesheet" href="public/css/fontawesome.min.css">
-  <link rel="stylesheet" href="public/css/solid.min.css">
-  <link rel="stylesheet" href="public/css/style.css">
-  <noscript>
-    <link rel="stylesheet" href="public/css/noscript.css">
-  </noscript>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Archika &amp; Dipesh — Gulmohar Reverie</title>
+  <meta name="theme-color" content="#c4dfef">
+  <link rel="icon" href="data:,">
+  <style>
+    #sample-navigation { display: none !important; }
+  </style>
+  <meta name="description" content="Celebrate Archika &amp; Dipesh with an interactive illustrated wedding invitation.">
+  <link rel="preload" as="image" href="all-invite/gulmohar-reverie/resources/intro/curtain-poster-v3.webp" fetchpriority="high">
+  <link rel="stylesheet" href="all-invite/gulmohar-reverie/resources/css/base.css?v=1">
+  <link rel="stylesheet" href="all-invite/gulmohar-reverie/resources/css/fonts.css?v=1">
+  <link rel="stylesheet" href="all-invite/gulmohar-reverie/resources/css/stage.css?v=5">
+  <link rel="stylesheet" href="all-invite/gulmohar-reverie/resources/css/scenes.css?v=14">
+  <link rel="stylesheet" href="all-invite/gulmohar-reverie/resources/css/nav.css?v=3">
+  <link rel="stylesheet" href="all-invite/gulmohar-reverie/resources/css/intro.css?v=4">
+  <link rel="stylesheet" href="all-invite/gulmohar-reverie/resources/css/lovesolutions.css?v=local">
+  <link rel="stylesheet" href="invite.css">
+  <script src="invite.js" defer></script>
+  <noscript><style>.ms-intro{display:none!important}</style></noscript>
 </head>
-
 <body>
-  <div class="page-frame">
-    <div class="story-scroller is-locked">
-      <section class="welcome is-closed" id="welcome" aria-label="Welcome letter">
-        <svg class="paper-texture" aria-hidden="true" focusable="false">
-          <filter id="paper-grain-_R_19_" x="0" y="0" width="100%" height="100%">
-            <feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="2" stitchTiles="stitch"></feTurbulence>
-            <feColorMatrix type="saturate" values="0"></feColorMatrix>
-            <feComponentTransfer>
-              <feFuncA type="table" tableValues="0 .14"></feFuncA>
-            </feComponentTransfer>
-          </filter>
-          <rect width="100%" height="100%" fill="#fff" filter="url(#paper-grain-_R_19_)" opacity=".3"></rect>
-        </svg><svg class="welcome-pattern" aria-hidden="true" focusable="false">
-          <defs>
-            <pattern id="welcome-pattern-_R_29_" width="80" height="80" patternUnits="userSpaceOnUse">
-              <g fill="none" stroke="#D3A37D" stroke-opacity=".2" stroke-width="1">
-                <path d="M40 11C53 20 53 37 40 47C27 37 27 20 40 11Z"></path>
-                <path d="M40 12V46"></path>
-                <path d="M0 51C13 60 13 77 0 87M80 51C67 60 67 77 80 87"></path>
-              </g>
-            </pattern>
-          </defs>
-          <rect width="100%" height="100%" fill="url(#welcome-pattern-_R_29_)"></rect>
-        </svg>
-        <div class="welcome-intro">
-          <p>FROM ARCHIKA &amp; DIPESH</p>
-          <h1>Before the big day,<br /><em>a little letter.</em></h1>
+
+    <div class="stage is-desktop" data-stage="" style="--stage-h: 791px; --device-w: 343px; --device-h: 744px;">
+
+        <div class="stage__backdrop" data-stage-backdrop="" aria-hidden="true">
+            <div class="backdrop__layer is-on" data-backdrop-layer=""
+                style="background-image: url(&quot;all-invite/gulmohar-reverie/resources/scenes/cover/base.webp&quot;);">
+            </div>
+            <div class="backdrop__layer" data-backdrop-layer=""></div>
         </div>
-        <article hidden class="letter-card" aria-labelledby="letter-title">
-          <svg class="paper-texture" aria-hidden="true" focusable="false">
-            <filter id="paper-grain-letter" x="0" y="0" width="100%" height="100%">
-              <feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="2" stitchTiles="stitch"></feTurbulence>
-              <feColorMatrix type="saturate" values="0"></feColorMatrix>
-              <feComponentTransfer>
-                <feFuncA type="table" tableValues="0 .14"></feFuncA>
-              </feComponentTransfer>
-            </filter>
-            <rect width="100%" height="100%" fill="#fff" filter="url(#paper-grain-letter)" opacity=".3"></rect>
-          </svg>
-          <div class="letter-meta">Jaipur · January 2027</div>
-          <svg aria-hidden="true" class="flower-mark letter-flower" viewBox="0 0 40 40" fill="none">
-            <g fill="currentColor">
-              <ellipse cx="20" cy="8" rx="4.3" ry="7"></ellipse>
-              <ellipse cx="20" cy="32" rx="4.3" ry="7"></ellipse>
-              <ellipse cx="8" cy="20" rx="7" ry="4.3"></ellipse>
-              <ellipse cx="32" cy="20" rx="7" ry="4.3"></ellipse>
-              <ellipse cx="11.5" cy="11.5" rx="4.3" ry="7" transform="rotate(-45 11.5 11.5)"></ellipse>
-              <ellipse cx="28.5" cy="28.5" rx="4.3" ry="7" transform="rotate(-45 28.5 28.5)"></ellipse>
-              <ellipse cx="28.5" cy="11.5" rx="4.3" ry="7" transform="rotate(45 28.5 11.5)"></ellipse>
-              <ellipse cx="11.5" cy="28.5" rx="4.3" ry="7" transform="rotate(45 11.5 28.5)"></ellipse>
-            </g>
-            <circle cx="20" cy="20" r="4.2" fill="#80503A"></circle>
-          </svg>
-          <h1 id="letter-title" tabindex="-1">Dear you,</h1>
-          <div class="letter-copy">
-            <p>
-              Before the flowers are hung and the music starts, we wanted to
-              share a little of our joy with you.
-            </p>
-            <p>
-              We're getting married. And when we imagine that day,
-              <em>you're right there with us.</em>
-            </p>
-            <p>
-              For the vows, the extra helpings, and one last dance with the
-              people we love most.
-            </p>
-          </div>
-          <p class="letter-emphasis">
-            Home wouldn't feel complete<br />without you.
-          </p>
-          <p class="letter-signoff">With all our love,</p>
-          <p class="letter-names">Archika &amp; Dipesh</p>
-          <button class="letter-cta" type="button">
-            <span>Join us in celebrating</span><span class="arrow" aria-hidden="true">⟶</span>
-          </button>
-        </article>
-        <button class="envelope-reveal" type="button" aria-label="Open the welcome letter" aria-hidden="false">
-          <div class="envelope-flap"></div>
-          <svg class="envelope-seal" viewBox="0 0 80 80" aria-hidden="true" focusable="false">
-            <circle cx="40" cy="40" r="39" fill="#efd5a8" stroke="#b77c5c"></circle>
-            <g fill="#c77d29">
-              <ellipse cx="40" cy="22" rx="8" ry="12"></ellipse>
-              <ellipse cx="40" cy="58" rx="8" ry="12"></ellipse>
-              <ellipse cx="22" cy="40" rx="12" ry="8"></ellipse>
-              <ellipse cx="58" cy="40" rx="12" ry="8"></ellipse>
-              <ellipse cx="27" cy="27" rx="8" ry="12" transform="rotate(-45 27 27)"></ellipse>
-              <ellipse cx="53" cy="53" rx="8" ry="12" transform="rotate(-45 53 53)"></ellipse>
-              <ellipse cx="53" cy="27" rx="8" ry="12" transform="rotate(45 53 27)"></ellipse>
-              <ellipse cx="27" cy="53" rx="8" ry="12" transform="rotate(45 27 53)"></ellipse>
-            </g>
-            <circle cx="40" cy="40" r="9" fill="#e5a944"></circle>
-            <circle cx="40" cy="40" r="4" fill="#92502a"></circle>
-          </svg>
-          <div class="envelope-copy">
-            <span>For you,</span><em>someone very dear to us.</em><small>WITH LOVE, ARCHIKA &amp; DIPESH</small>
-          </div>
-        </button>
-        <div class="envelope-prompt">
-          <button class="open-letter" type="button">Open our letter</button>
-          <p>Some feelings are best put in writing.</p>
-        </div>
-        <span class="sr-only" role="status"></span>
-      </section>
 
-      <main class="invitation" id="invitation">
-        <svg class="paper-texture" aria-hidden="true" focusable="false">
-          <filter id="paper-grain-_R_1h_" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
-            <feTurbulence type="fractalNoise" baseFrequency=".17" numOctaves="3" stitchTiles="stitch"></feTurbulence>
-            <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  .333 .333 .333 0 -.15">
-            </feColorMatrix>
-          </filter>
-          <pattern id="paper-gold-flecks" width="232" height="316" patternUnits="userSpaceOnUse">
-            <g fill="#c69a56" opacity=".34">
-              <circle cx="0" cy="12" r=".8"></circle>
-              <circle cx="116" cy="12" r=".8"></circle>
-              <circle cx="94" cy="170" r=".7"></circle>
-              <circle cx="210" cy="170" r=".7"></circle>
-            </g>
-          </pattern>
-          <rect width="100%" height="100%" fill="#fff" filter="url(#paper-grain-_R_1h_)" opacity=".08"></rect>
-          <rect width="100%" height="100%" fill="url(#paper-gold-flecks)"></rect>
-        </svg>
-        <svg class="continuous-flower-trail" aria-hidden="true" focusable="false">
-          <path fill="none" stroke="#ad7440" stroke-width="1"></path>
-          <g fill="#c9802e"></g>
-        </svg>
-        <header class="invitation-header">
-          <a class="brand-mark" href="#invitation-cover" aria-label="Padharo Sa invitation home">a &amp; d</a>
-          <p class="header-caption">A PARTNERSHIP FOR LIFE</p>
-          <button class="header-link" type="button">
-            When &amp; where <i class="fa fa-arrow-up arrow-diagonal" aria-hidden="true"></i>
-          </button>
-        </header>
 
-        <section class="cover paper-surface" id="invitation-cover">
-          <div class="surface-ornaments surface-ornaments-paper" aria-hidden="true">
-            <svg class="paper-texture" aria-hidden="true" focusable="false">
-              <filter id="paper-grain-_R_8jh_" x="0" y="0" width="100%" height="100%">
-                <feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="2" stitchTiles="stitch">
-                </feTurbulence>
-                <feColorMatrix type="saturate" values="0"></feColorMatrix>
-                <feComponentTransfer>
-                  <feFuncA type="table" tableValues="0 .14"></feFuncA>
-                </feComponentTransfer>
-              </filter>
-              <rect width="100%" height="100%" fill="#fff" filter="url(#paper-grain-_R_8jh_)" opacity=".3"></rect>
-            </svg><svg class="leaf-border leaf-border-left" aria-hidden="true" focusable="false" width="16"
-              height="100%">
-              <defs>
-                <pattern id="leaf-border-_R_gjh_" width="16" height="62" patternUnits="userSpaceOnUse">
-                  <g fill="none">
-                    <path d="M8 0C16 6 16 14 8 20C0 14 0 6 8 0Z" stroke="#A77B5E" stroke-opacity=".42"></path>
-                    <path d="M8 2V18" stroke="#A77B5E" stroke-opacity=".28"></path>
-                    <path d="M8 31C15 36 15 44 8 49C1 44 1 36 8 31Z" stroke="#A77B5E" stroke-opacity=".42"></path>
-                    <path d="M8 33V47" stroke="#A77B5E" stroke-opacity=".28"></path>
-                    <path d="M8 20V31M8 49V62" stroke="#A77B5E" stroke-opacity=".22"></path>
-                  </g>
-                </pattern>
-              </defs>
-              <rect width="100%" height="100%" fill="url(#leaf-border-_R_gjh_)"></rect>
-            </svg><svg class="leaf-border leaf-border-right" aria-hidden="true" focusable="false" width="16"
-              height="100%">
-              <defs>
-                <pattern id="leaf-border-_R_ojh_" width="16" height="62" patternUnits="userSpaceOnUse">
-                  <g fill="none">
-                    <path d="M8 0C16 6 16 14 8 20C0 14 0 6 8 0Z" stroke="#A77B5E" stroke-opacity=".42"></path>
-                    <path d="M8 2V18" stroke="#A77B5E" stroke-opacity=".28"></path>
-                    <path d="M8 31C15 36 15 44 8 49C1 44 1 36 8 31Z" stroke="#A77B5E" stroke-opacity=".42"></path>
-                    <path d="M8 33V47" stroke="#A77B5E" stroke-opacity=".28"></path>
-                    <path d="M8 20V31M8 49V62" stroke="#A77B5E" stroke-opacity=".22"></path>
-                  </g>
-                </pattern>
-              </defs>
-              <rect width="100%" height="100%" fill="url(#leaf-border-_R_ojh_)"></rect>
-            </svg>
-          </div>
-          <p class="hindi-greeting" lang="hi">पधारो सा</p>
+        <div class="stage__device" data-stage-device="">
 
-          <p class="cover-kicker">
-            THE CHAI IS READY. WE'VE BEEN WAITING FOR YOU.
-          </p>
-          <div class="cover-names">
-            <span>Archika</span><span class="cover-ampersand">&amp;</span><span>Dipesh</span>
-          </div>
-          <p class="cover-date">28 &amp; 29 JANUARY 2027 · JAIPUR</p>
-          <div class="kite kite-left" aria-hidden="true">
-            <svg class="kite-frill" viewBox="0 0 24 30" fill="none" focusable="false">
-              <path d="M12 1C10 9 8 16 3 19" stroke="#d7a33f" stroke-width="1.8"></path>
-              <path d="M12 1C12 11 15 22 10 29" stroke="#b34e47" stroke-width="2"></path>
-              <path d="M12 1C15 9 22 14 19 22" stroke="#d7a33f" stroke-width="1.8"></path>
-            </svg>
-          </div>
-          <div class="kite kite-right" aria-hidden="true">
-            <svg class="kite-frill" viewBox="0 0 24 30" fill="none" focusable="false">
-              <path d="M12 1C10 9 8 16 3 19" stroke="#d7a33f" stroke-width="1.8"></path>
-              <path d="M12 1C12 11 15 22 10 29" stroke="#b34e47" stroke-width="2"></path>
-              <path d="M12 1C15 9 22 14 19 22" stroke="#d7a33f" stroke-width="1.8"></path>
-            </svg>
-          </div>
-          <img class="haveli-art" src="public/assets/haveli.png"
-            alt="A painted Udaipur haveli with a turquoise doorway and flowering vines" /><button class="door-link"
-            type="button">
-            Knock on our door <i class="fa fa-arrow-down" aria-hidden="true"></i>
-          </button>
-          <p class="door-note">You don’t have to knock twice here.</p>
-          <div aria-hidden="true" class="floral-rule cover-floral-rule">
-            <span></span><svg class="cover-lotus" viewBox="0 0 52 27" aria-hidden="true" focusable="false" fill="none">
-              <g stroke="currentColor" stroke-width="1.2">
-                <path d="M26 23C17 17 17 10 26 3C35 10 35 17 26 23Z"></path>
-                <path d="M26 23C15 22 10 16 13 9C20 9 25 14 26 23ZM26 23C37 22 42 16 39 9C32 9 27 14 26 23Z"></path>
-                <path d="M26 23C14 26 5 21 5 16C12 13 20 16 26 23ZM26 23C38 26 47 21 47 16C40 13 32 16 26 23Z"></path>
-              </g>
-            </svg><span></span>
-          </div>
-          <svg aria-hidden="true" class="leaf-garland" viewBox="0 0 420 55" preserveAspectRatio="none" fill="none">
-            <path d="M7 8H413" stroke="currentColor" stroke-width="1.2"></path>
-            <g transform="translate(14 12)">
-              <path d="M0 0C-12 9-9 24 0 31C9 24 12 9 0 0Z" fill="currentColor" opacity=".9"></path>
-              <path d="M0 5V29" stroke="#D8C498" stroke-width=".8" opacity=".8"></path>
-            </g>
-            <g transform="translate(38 12)">
-              <path d="M0 0C-12 9-9 24 0 31C9 24 12 9 0 0Z" fill="currentColor" opacity=".9"></path>
-              <path d="M0 5V29" stroke="#D8C498" stroke-width=".8" opacity=".8"></path>
-            </g>
-            <g transform="translate(62 12)">
-              <path d="M0 0C-12 9-9 24 0 31C9 24 12 9 0 0Z" fill="currentColor" opacity=".9"></path>
-              <path d="M0 5V29" stroke="#D8C498" stroke-width=".8" opacity=".8"></path>
-            </g>
-            <g transform="translate(86 12)">
-              <path d="M0 0C-12 9-9 24 0 31C9 24 12 9 0 0Z" fill="currentColor" opacity=".9"></path>
-              <path d="M0 5V29" stroke="#D8C498" stroke-width=".8" opacity=".8"></path>
-            </g>
-            <g transform="translate(110 12)">
-              <path d="M0 0C-12 9-9 24 0 31C9 24 12 9 0 0Z" fill="currentColor" opacity=".9"></path>
-              <path d="M0 5V29" stroke="#D8C498" stroke-width=".8" opacity=".8"></path>
-            </g>
-            <g transform="translate(134 12)">
-              <path d="M0 0C-12 9-9 24 0 31C9 24 12 9 0 0Z" fill="currentColor" opacity=".9"></path>
-              <path d="M0 5V29" stroke="#D8C498" stroke-width=".8" opacity=".8"></path>
-            </g>
-            <g transform="translate(158 12)">
-              <path d="M0 0C-12 9-9 24 0 31C9 24 12 9 0 0Z" fill="currentColor" opacity=".9"></path>
-              <path d="M0 5V29" stroke="#D8C498" stroke-width=".8" opacity=".8"></path>
-            </g>
-            <g transform="translate(182 12)">
-              <path d="M0 0C-12 9-9 24 0 31C9 24 12 9 0 0Z" fill="currentColor" opacity=".9"></path>
-              <path d="M0 5V29" stroke="#D8C498" stroke-width=".8" opacity=".8"></path>
-            </g>
-            <g transform="translate(206 12)">
-              <path d="M0 0C-12 9-9 24 0 31C9 24 12 9 0 0Z" fill="currentColor" opacity=".9"></path>
-              <path d="M0 5V29" stroke="#D8C498" stroke-width=".8" opacity=".8"></path>
-            </g>
-            <g transform="translate(230 12)">
-              <path d="M0 0C-12 9-9 24 0 31C9 24 12 9 0 0Z" fill="currentColor" opacity=".9"></path>
-              <path d="M0 5V29" stroke="#D8C498" stroke-width=".8" opacity=".8"></path>
-            </g>
-            <g transform="translate(254 12)">
-              <path d="M0 0C-12 9-9 24 0 31C9 24 12 9 0 0Z" fill="currentColor" opacity=".9"></path>
-              <path d="M0 5V29" stroke="#D8C498" stroke-width=".8" opacity=".8"></path>
-            </g>
-            <g transform="translate(278 12)">
-              <path d="M0 0C-12 9-9 24 0 31C9 24 12 9 0 0Z" fill="currentColor" opacity=".9"></path>
-              <path d="M0 5V29" stroke="#D8C498" stroke-width=".8" opacity=".8"></path>
-            </g>
-            <g transform="translate(302 12)">
-              <path d="M0 0C-12 9-9 24 0 31C9 24 12 9 0 0Z" fill="currentColor" opacity=".9"></path>
-              <path d="M0 5V29" stroke="#D8C498" stroke-width=".8" opacity=".8"></path>
-            </g>
-            <g transform="translate(326 12)">
-              <path d="M0 0C-12 9-9 24 0 31C9 24 12 9 0 0Z" fill="currentColor" opacity=".9"></path>
-              <path d="M0 5V29" stroke="#D8C498" stroke-width=".8" opacity=".8"></path>
-            </g>
-            <g transform="translate(350 12)">
-              <path d="M0 0C-12 9-9 24 0 31C9 24 12 9 0 0Z" fill="currentColor" opacity=".9"></path>
-              <path d="M0 5V29" stroke="#D8C498" stroke-width=".8" opacity=".8"></path>
-            </g>
-            <g transform="translate(374 12)">
-              <path d="M0 0C-12 9-9 24 0 31C9 24 12 9 0 0Z" fill="currentColor" opacity=".9"></path>
-              <path d="M0 5V29" stroke="#D8C498" stroke-width=".8" opacity=".8"></path>
-            </g>
-            <g transform="translate(398 12)">
-              <path d="M0 0C-12 9-9 24 0 31C9 24 12 9 0 0Z" fill="currentColor" opacity=".9"></path>
-              <path d="M0 5V29" stroke="#D8C498" stroke-width=".8" opacity=".8"></path>
-            </g>
-          </svg>
-          <svg class="cover-flower-trail" viewBox="0 0 180 170" preserveAspectRatio="none" aria-hidden="true"
-            focusable="false">
-            <defs>
-              <g id="family-trail-flower">
-                <ellipse cy="-3" rx="1.8" ry="2.7"></ellipse>
-                <ellipse cy="-3" rx="1.8" ry="2.7" transform="rotate(45)"></ellipse>
-                <ellipse cy="-3" rx="1.8" ry="2.7" transform="rotate(90)"></ellipse>
-                <ellipse cy="-3" rx="1.8" ry="2.7" transform="rotate(135)"></ellipse>
-                <ellipse cy="-3" rx="1.8" ry="2.7" transform="rotate(180)"></ellipse>
-                <ellipse cy="-3" rx="1.8" ry="2.7" transform="rotate(225)"></ellipse>
-                <ellipse cy="-3" rx="1.8" ry="2.7" transform="rotate(270)"></ellipse>
-                <ellipse cy="-3" rx="1.8" ry="2.7" transform="rotate(315)"></ellipse>
-                <circle r="1.5" fill="#9d5a28"></circle>
-              </g>
-            </defs>
-            <path d="M175 5C158 26 45 35 18 81C10 91 8 100 8 110V170" fill="none" stroke="#ad7440" stroke-width="1">
-            </path>
-            <g fill="#c9802e">
-              <use href="#family-trail-flower" x="175" y="5"></use>
-              <use href="#family-trail-flower" x="157" y="16"></use>
-              <use href="#family-trail-flower" x="137" y="22"></use>
-              <use href="#family-trail-flower" x="117" y="28"></use>
-              <use href="#family-trail-flower" x="97" y="35"></use>
-              <use href="#family-trail-flower" x="77" y="41"></use>
-              <use href="#family-trail-flower" x="58" y="50"></use>
-              <use href="#family-trail-flower" x="39" y="60"></use>
-              <use href="#family-trail-flower" x="24" y="73"></use>
-              <use href="#family-trail-flower" x="12" y="91"></use>
-              <use href="#family-trail-flower" x="8" y="110"></use>
-              <use href="#family-trail-flower" x="8" y="130"></use>
-              <use href="#family-trail-flower" x="8" y="150"></use>
-              <use href="#family-trail-flower" x="8" y="169"></use>
-            </g>
-          </svg>
-        </section>
-
-        <section class="family-intro paper-surface" id="family">
-          <div class="surface-ornaments surface-ornaments-paper" aria-hidden="true">
-            <svg class="paper-texture" aria-hidden="true" focusable="false">
-              <filter id="paper-grain-_R_8kh_" x="0" y="0" width="100%" height="100%">
-                <feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="2" stitchTiles="stitch">
-                </feTurbulence>
-                <feColorMatrix type="saturate" values="0"></feColorMatrix>
-                <feComponentTransfer>
-                  <feFuncA type="table" tableValues="0 .14"></feFuncA>
-                </feComponentTransfer>
-              </filter>
-              <rect width="100%" height="100%" fill="#fff" filter="url(#paper-grain-_R_8kh_)" opacity=".3"></rect>
-            </svg><svg class="leaf-border leaf-border-left" aria-hidden="true" focusable="false" width="16"
-              height="100%">
-              <defs>
-                <pattern id="leaf-border-_R_gkh_" width="16" height="62" patternUnits="userSpaceOnUse">
-                  <g fill="none">
-                    <path d="M8 0C16 6 16 14 8 20C0 14 0 6 8 0Z" stroke="#A77B5E" stroke-opacity=".42"></path>
-                    <path d="M8 2V18" stroke="#A77B5E" stroke-opacity=".28"></path>
-                    <path d="M8 31C15 36 15 44 8 49C1 44 1 36 8 31Z" stroke="#A77B5E" stroke-opacity=".42"></path>
-                    <path d="M8 33V47" stroke="#A77B5E" stroke-opacity=".28"></path>
-                    <path d="M8 20V31M8 49V62" stroke="#A77B5E" stroke-opacity=".22"></path>
-                  </g>
-                </pattern>
-              </defs>
-              <rect width="100%" height="100%" fill="url(#leaf-border-_R_gkh_)"></rect>
-            </svg><svg class="leaf-border leaf-border-right" aria-hidden="true" focusable="false" width="16"
-              height="100%">
-              <defs>
-                <pattern id="leaf-border-_R_okh_" width="16" height="62" patternUnits="userSpaceOnUse">
-                  <g fill="none">
-                    <path d="M8 0C16 6 16 14 8 20C0 14 0 6 8 0Z" stroke="#A77B5E" stroke-opacity=".42"></path>
-                    <path d="M8 2V18" stroke="#A77B5E" stroke-opacity=".28"></path>
-                    <path d="M8 31C15 36 15 44 8 49C1 44 1 36 8 31Z" stroke="#A77B5E" stroke-opacity=".42"></path>
-                    <path d="M8 33V47" stroke="#A77B5E" stroke-opacity=".28"></path>
-                    <path d="M8 20V31M8 49V62" stroke="#A77B5E" stroke-opacity=".22"></path>
-                  </g>
-                </pattern>
-              </defs>
-              <rect width="100%" height="100%" fill="url(#leaf-border-_R_okh_)"></rect>
-            </svg>
-          </div>
-          <svg class="family-flower-trail" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <pattern id="family-trail-pattern" width="16" height="23" patternUnits="userSpaceOnUse">
-                <path d="M8 0V23" stroke="#ad7440" stroke-width="1"></path>
-                <use href="#family-trail-flower" x="8" y="11.5" fill="#c9802e"></use>
-              </pattern>
-            </defs>
-            <rect width="16" height="100%" fill="url(#family-trail-pattern)"></rect>
-            <g fill="#d79248" opacity=".48">
-              <use href="#family-trail-flower" x="20" y="410"></use>
-              <use href="#family-trail-flower" x="32" y="430"></use>
-              <use href="#family-trail-flower" x="21" y="453"></use>
-              <use href="#family-trail-flower" x="29" y="475"></use>
-              <use href="#family-trail-flower" x="35" y="497"></use>
-            </g>
-          </svg>
-          <div class="family-top-garland">
-            <svg aria-hidden="true" class="leaf-garland" viewBox="0 0 420 55" preserveAspectRatio="none" fill="none">
-              <path d="M7 8H413" stroke="currentColor" stroke-width="1.2"></path>
-              <g transform="translate(14 12)">
-                <path d="M0 0C-12 9-9 24 0 31C9 24 12 9 0 0Z" fill="currentColor" opacity=".9"></path>
-                <path d="M0 5V29" stroke="#D8C498" stroke-width=".8" opacity=".8"></path>
-              </g>
-              <g transform="translate(38 12)">
-                <path d="M0 0C-12 9-9 24 0 31C9 24 12 9 0 0Z" fill="currentColor" opacity=".9"></path>
-                <path d="M0 5V29" stroke="#D8C498" stroke-width=".8" opacity=".8"></path>
-              </g>
-              <g transform="translate(62 12)">
-                <path d="M0 0C-12 9-9 24 0 31C9 24 12 9 0 0Z" fill="currentColor" opacity=".9"></path>
-                <path d="M0 5V29" stroke="#D8C498" stroke-width=".8" opacity=".8"></path>
-              </g>
-              <g transform="translate(86 12)">
-                <path d="M0 0C-12 9-9 24 0 31C9 24 12 9 0 0Z" fill="currentColor" opacity=".9"></path>
-                <path d="M0 5V29" stroke="#D8C498" stroke-width=".8" opacity=".8"></path>
-              </g>
-              <g transform="translate(110 12)">
-                <path d="M0 0C-12 9-9 24 0 31C9 24 12 9 0 0Z" fill="currentColor" opacity=".9"></path>
-                <path d="M0 5V29" stroke="#D8C498" stroke-width=".8" opacity=".8"></path>
-              </g>
-              <g transform="translate(134 12)">
-                <path d="M0 0C-12 9-9 24 0 31C9 24 12 9 0 0Z" fill="currentColor" opacity=".9"></path>
-                <path d="M0 5V29" stroke="#D8C498" stroke-width=".8" opacity=".8"></path>
-              </g>
-              <g transform="translate(158 12)">
-                <path d="M0 0C-12 9-9 24 0 31C9 24 12 9 0 0Z" fill="currentColor" opacity=".9"></path>
-                <path d="M0 5V29" stroke="#D8C498" stroke-width=".8" opacity=".8"></path>
-              </g>
-              <g transform="translate(182 12)">
-                <path d="M0 0C-12 9-9 24 0 31C9 24 12 9 0 0Z" fill="currentColor" opacity=".9"></path>
-                <path d="M0 5V29" stroke="#D8C498" stroke-width=".8" opacity=".8"></path>
-              </g>
-              <g transform="translate(206 12)">
-                <path d="M0 0C-12 9-9 24 0 31C9 24 12 9 0 0Z" fill="currentColor" opacity=".9"></path>
-                <path d="M0 5V29" stroke="#D8C498" stroke-width=".8" opacity=".8"></path>
-              </g>
-              <g transform="translate(230 12)">
-                <path d="M0 0C-12 9-9 24 0 31C9 24 12 9 0 0Z" fill="currentColor" opacity=".9"></path>
-                <path d="M0 5V29" stroke="#D8C498" stroke-width=".8" opacity=".8"></path>
-              </g>
-              <g transform="translate(254 12)">
-                <path d="M0 0C-12 9-9 24 0 31C9 24 12 9 0 0Z" fill="currentColor" opacity=".9"></path>
-                <path d="M0 5V29" stroke="#D8C498" stroke-width=".8" opacity=".8"></path>
-              </g>
-              <g transform="translate(278 12)">
-                <path d="M0 0C-12 9-9 24 0 31C9 24 12 9 0 0Z" fill="currentColor" opacity=".9"></path>
-                <path d="M0 5V29" stroke="#D8C498" stroke-width=".8" opacity=".8"></path>
-              </g>
-              <g transform="translate(302 12)">
-                <path d="M0 0C-12 9-9 24 0 31C9 24 12 9 0 0Z" fill="currentColor" opacity=".9"></path>
-                <path d="M0 5V29" stroke="#D8C498" stroke-width=".8" opacity=".8"></path>
-              </g>
-              <g transform="translate(326 12)">
-                <path d="M0 0C-12 9-9 24 0 31C9 24 12 9 0 0Z" fill="currentColor" opacity=".9"></path>
-                <path d="M0 5V29" stroke="#D8C498" stroke-width=".8" opacity=".8"></path>
-              </g>
-              <g transform="translate(350 12)">
-                <path d="M0 0C-12 9-9 24 0 31C9 24 12 9 0 0Z" fill="currentColor" opacity=".9"></path>
-                <path d="M0 5V29" stroke="#D8C498" stroke-width=".8" opacity=".8"></path>
-              </g>
-              <g transform="translate(374 12)">
-                <path d="M0 0C-12 9-9 24 0 31C9 24 12 9 0 0Z" fill="currentColor" opacity=".9"></path>
-                <path d="M0 5V29" stroke="#D8C498" stroke-width=".8" opacity=".8"></path>
-              </g>
-              <g transform="translate(398 12)">
-                <path d="M0 0C-12 9-9 24 0 31C9 24 12 9 0 0Z" fill="currentColor" opacity=".9"></path>
-                <path d="M0 5V29" stroke="#D8C498" stroke-width=".8" opacity=".8"></path>
-              </g>
-            </svg>
-          </div>
-          <p class="hindi-greeting reveal" lang="hi">घर में शादी है</p>
-
-          <p class="cover-kicker reveal">THERE'S A WEDDING AT HOME.</p>
-          <h1 class="family-title reveal">
-            Every room has<br /><em>someone we love.</em>
-          </h1>
-          <p class="family-copy reveal">
-            Mum keeps asking if everyone has eaten.<br />The cousins have
-            turned rehearsals into a reunion.<br />And there's one more chair,
-            saved for you.
-          </p>
-
-          <p class="family-quote reveal">
-            Before we build a home together, we want to be with the people who
-            showed us what home feels like.
-          </p>
-
-          <p class="family-invite reveal">
-            Together with our families, we invite you<br />to the wedding
-            celebrations of
-          </p>
-
-          <p class="family-names reveal">Archika <span>&amp;</span> Dipesh</p>
-
-          <p class="family-venue reveal">RIDHI RESORTS <br> MANSAROVAR EXTENSION · JAIPUR</p>
-
-          <p class="family-closing reveal">
-            Come closer. Every corner has a story.
-          </p>
-        </section>
-
-        <section id="event-1" class="event-story event-one paper-surface">
-          <svg class="event-flower-trail event-one-trail" aria-hidden="true" focusable="false">
-            <rect width="16" height="100%" fill="url(#family-trail-pattern)"></rect>
-          </svg>
-          <svg class="event-flower-trail event-one-trail-turn" viewBox="0 0 400 250" preserveAspectRatio="none"
-            aria-hidden="true" focusable="false">
-            <path d="M0 0C0 90 146 155 260 250" fill="none" stroke="#ad7440" stroke-width="1"></path>
-            <g fill="#c9802e">
-              <use href="#family-trail-flower" x="0" y="0"></use>
-              <use href="#family-trail-flower" x="4" y="26"></use>
-              <use href="#family-trail-flower" x="16" y="51"></use>
-              <use href="#family-trail-flower" x="35" y="76"></use>
-              <use href="#family-trail-flower" x="59" y="100"></use>
-              <use href="#family-trail-flower" x="87" y="123"></use>
-              <use href="#family-trail-flower" x="119" y="147"></use>
-              <use href="#family-trail-flower" x="154" y="171"></use>
-              <use href="#family-trail-flower" x="189" y="196"></use>
-              <use href="#family-trail-flower" x="225" y="222"></use>
-              <use href="#family-trail-flower" x="260" y="250"></use>
-            </g>
-          </svg>
-          <div class="surface-ornaments surface-ornaments-paper" aria-hidden="true">
-            <svg class="paper-texture" aria-hidden="true" focusable="false">
-              <filter id="paper-grain-_R_2lh_" x="0" y="0" width="100%" height="100%">
-                <feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="2" stitchTiles="stitch">
-                </feTurbulence>
-                <feColorMatrix type="saturate" values="0"></feColorMatrix>
-                <feComponentTransfer>
-                  <feFuncA type="table" tableValues="0 .14"></feFuncA>
-                </feComponentTransfer>
-              </filter>
-              <rect width="100%" height="100%" fill="#fff" filter="url(#paper-grain-_R_2lh_)" opacity=".3"></rect>
-            </svg><svg class="leaf-border leaf-border-left" aria-hidden="true" focusable="false" width="16"
-              height="100%">
-              <defs>
-                <pattern id="leaf-border-_R_4lh_" width="16" height="62" patternUnits="userSpaceOnUse">
-                  <g fill="none">
-                    <path d="M8 0C16 6 16 14 8 20C0 14 0 6 8 0Z" stroke="#A77B5E" stroke-opacity=".42"></path>
-                    <path d="M8 2V18" stroke="#A77B5E" stroke-opacity=".28"></path>
-                    <path d="M8 31C15 36 15 44 8 49C1 44 1 36 8 31Z" stroke="#A77B5E" stroke-opacity=".42"></path>
-                    <path d="M8 33V47" stroke="#A77B5E" stroke-opacity=".28"></path>
-                    <path d="M8 20V31M8 49V62" stroke="#A77B5E" stroke-opacity=".22"></path>
-                  </g>
-                </pattern>
-              </defs>
-              <rect width="100%" height="100%" fill="url(#leaf-border-_R_4lh_)"></rect>
-            </svg><svg class="leaf-border leaf-border-right" aria-hidden="true" focusable="false" width="16"
-              height="100%">
-              <defs>
-                <pattern id="leaf-border-_R_6lh_" width="16" height="62" patternUnits="userSpaceOnUse">
-                  <g fill="none">
-                    <path d="M8 0C16 6 16 14 8 20C0 14 0 6 8 0Z" stroke="#A77B5E" stroke-opacity=".42"></path>
-                    <path d="M8 2V18" stroke="#A77B5E" stroke-opacity=".28"></path>
-                    <path d="M8 31C15 36 15 44 8 49C1 44 1 36 8 31Z" stroke="#A77B5E" stroke-opacity=".42"></path>
-                    <path d="M8 33V47" stroke="#A77B5E" stroke-opacity=".28"></path>
-                    <path d="M8 20V31M8 49V62" stroke="#A77B5E" stroke-opacity=".22"></path>
-                  </g>
-                </pattern>
-              </defs>
-              <rect width="100%" height="100%" fill="url(#leaf-border-_R_6lh_)"></rect>
-            </svg>
-          </div>
-          <svg class="family-mehendi-transition" viewBox="0 0 560 120" fill="none" aria-hidden="true"
-            focusable="false">
-            <defs>
-              <g id="family-mehendi-sprig">
-                <path d="M12 18C74 18 105 85 233 83" stroke="#ad7440" stroke-width="1.5"></path>
-                <path d="M48 27C57 42 57 53 53 62M97 52C101 65 96 76 88 84M147 72C149 85 144 95 136 101"
-                  stroke="#ad7440" stroke-width="1"></path>
-                <g fill="#5d784d" opacity=".8">
-                  <path d="M53 36C42 25 31 27 27 30C35 39 44 41 53 36Z"></path>
-                  <path d="M64 39C62 25 68 18 75 17C76 29 72 36 64 39Z"></path>
-                  <path d="M96 53C84 43 75 45 70 49C79 57 88 59 96 53Z"></path>
-                  <path d="M112 60C110 46 117 39 124 39C124 50 120 58 112 60Z"></path>
-                  <path d="M145 73C132 65 122 67 118 72C127 78 137 80 145 73Z"></path>
-                  <path d="M166 78C166 66 174 60 181 61C180 72 175 78 166 78Z"></path>
-                  <path d="M189 82C181 73 171 74 166 78C174 85 182 88 189 82Z"></path>
-                </g>
-                <g fill="#c9802e">
-                  <use href="#family-trail-flower" transform="translate(53 63) scale(1.7)"></use>
-                  <use href="#family-trail-flower" transform="translate(88 85) scale(1.35)"></use>
-                  <use href="#family-trail-flower" transform="translate(136 102) scale(1.5)"></use>
-                  <use href="#family-trail-flower" transform="translate(112 58) scale(1.5)"></use>
-                  <use href="#family-trail-flower" transform="translate(188 81) scale(1.3)"></use>
-                </g>
-              </g>
-            </defs>
-            <use href="#family-mehendi-sprig"></use>
-            <use href="#family-mehendi-sprig" transform="translate(560 0) scale(-1 1)"></use>
-            <path d="M233 83Q280 96 327 83" stroke="#ad7440" stroke-width="1.5"></path>
-            <g fill="#d8953e">
-              <use href="#family-trail-flower" transform="translate(250 87) scale(1.45)"></use>
-              <use href="#family-trail-flower" transform="translate(280 91) scale(2.2)"></use>
-              <use href="#family-trail-flower" transform="translate(310 87) scale(1.45)"></use>
-            </g>
-          </svg>
-          <div class="event-content">
-            <div class="event-index reveal">
-              <span class="event-number">01</span><span class="event-eyebrow">THE AFTERNOON BEFORE</span>
+            <div class="stage__viewport" data-stage-viewport="">
+                <section class="scene is-mounted is-live" data-scene="cover" data-index="0" aria-hidden="false"><img
+                        class="scene__bleed" data-src="all-invite/gulmohar-reverie/resources/scenes/cover/base.webp"
+                        src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                        decoding="async" loading="eager" draggable="false">
+                    <div class="scene__frame" style="--fx: 0.00px; --fy: 76.22px; --fs: 0.31759;"><img
+                            class="layer layer--underlay"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/cover/underlay.webp"
+                            src="all-invite/gulmohar-reverie/resources/scenes/cover/underlay.webp" alt=""
+                            decoding="async" loading="eager" draggable="false" fetchpriority="high"
+                            style="--x: 0px; --y: -240px; --w: 1080px; --h: 2400px; transform-origin: 50% 50%;"><img
+                            class="layer layer--base"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/cover/base.webp"
+                            src="all-invite/gulmohar-reverie/resources/scenes/cover/base.webp" alt="" decoding="async"
+                            loading="eager" draggable="false" fetchpriority="high"
+                            style="--x: 0px; --y: -240px; --w: 1080px; --h: 2400px;"><img class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/cover/layers/couple.webp"
+                            src="all-invite/gulmohar-reverie/resources/scenes/cover/layers/couple.webp" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="couple"
+                            data-role="interactive" fetchpriority="high"
+                            style="--x: 306px; --y: 1206px; --w: 601px; --h: 715px; --z: 10;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/cover/layers/sprig-right.webp"
+                            src="all-invite/gulmohar-reverie/resources/scenes/cover/layers/sprig-right.webp" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="sprig-right"
+                            fetchpriority="high"
+                            style="--x: 940px; --y: 316px; --w: 237px; --h: 561px; --z: 20; transform-origin: 100% 18%;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/cover/layers/sprig-left.webp"
+                            src="all-invite/gulmohar-reverie/resources/scenes/cover/layers/sprig-left.webp" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="sprig-left"
+                            fetchpriority="high"
+                            style="--x: -97px; --y: 420px; --w: 238px; --h: 560px; --z: 30; transform-origin: 0% 18%;">
+                        <div class="scene-text ms-text is-revealed" data-scene-text="cover" style="">
+                            <h1 class="ms-b ms-b--script" data-block="couple-names" aria-label="Archika &amp; Dipesh"
+                                style="left: 137px; top: 163px; width: 807px; height: 104px; --d: 0ms;"><span
+                                    class="ms-ln ms-ln--center" style="left: 420.58px; top: 48.38px;"><span
+                                        class="ms-r ms-r--outline ms-r--noliga"
+                                        style="font-family: var(--font-display); font-weight: 400; font-size: 74.42px; color: rgb(83, 85, 20); letter-spacing: 2.98px; --ms-outline: 2px; --ms-outline-color: #535514; margin-right: -2.98px;">Archika &amp; Dipesh</span></span></h1>
+                            <p class="ms-b" data-block="date-10"
+                                style="left: 242px; top: 450px; width: 225px; height: 87px; --d: 72ms;"><span
+                                    class="ms-ln ms-ln--center" style="left: 111.93px; top: 15.56px;"><span class="ms-r"
+                                        style="font-family: var(--font-body); font-weight: 600; font-size: 59.88px; color: rgb(181, 38, 69); text-transform: uppercase; font-feature-settings: &quot;case&quot;, &quot;lnum&quot;, &quot;liga&quot; 0, &quot;clig&quot; 0;">10</span><span
+                                        class="ms-r ms-r--fb ms-r--noliga"
+                                        style="font-family: var(--font-body); font-weight: 600; font-size: 34.91px; color: rgb(181, 38, 69); letter-spacing: 0.94px; vertical-align: 19.94px; margin-right: -0.94px;">th</span></span><span
+                                    class="ms-ln ms-ln--center" style="left: 111.93px; top: 75.02px;"><span
+                                        class="ms-r ms-r--fb"
+                                        style="font-family: var(--font-body); font-weight: 600; font-size: 32.94px; color: rgb(181, 38, 69); letter-spacing: 6.82px; text-transform: uppercase; font-feature-settings: &quot;case&quot;, &quot;liga&quot; 0, &quot;clig&quot; 0; margin-right: -6.82px;">November</span></span>
+                            </p>
+                            <p class="ms-b" data-block="date-11"
+                                style="left: 614px; top: 450px; width: 225px; height: 87px; --d: 144ms;"><span
+                                    class="ms-ln ms-ln--center" style="left: 111.87px; top: 15.56px;"><span class="ms-r"
+                                        style="font-family: var(--font-body); font-weight: 600; font-size: 59.88px; color: rgb(181, 38, 69); text-transform: uppercase; font-feature-settings: &quot;case&quot;, &quot;lnum&quot;, &quot;liga&quot; 0, &quot;clig&quot; 0;">11</span><span
+                                        class="ms-r ms-r--fb ms-r--noliga"
+                                        style="font-family: var(--font-body); font-weight: 600; font-size: 34.91px; color: rgb(181, 38, 69); letter-spacing: 0.94px; vertical-align: 19.94px; margin-right: -0.94px;">th</span></span><span
+                                    class="ms-ln ms-ln--center" style="left: 111.87px; top: 75.02px;"><span
+                                        class="ms-r ms-r--fb"
+                                        style="font-family: var(--font-body); font-weight: 600; font-size: 32.94px; color: rgb(181, 38, 69); letter-spacing: 6.82px; text-transform: uppercase; font-feature-settings: &quot;case&quot;, &quot;liga&quot; 0, &quot;clig&quot; 0; margin-right: -6.82px;">November</span></span>
+                            </p>
+                            <p class="ms-b" data-block="ampersand"
+                                style="left: 515px; top: 469px; width: 51px; height: 52px; --d: 216ms;"><span
+                                    class="ms-ln ms-ln--center" style="left: 22.46px; top: 26.26px;"><span class="ms-r"
+                                        style="font-family: var(--font-body); font-weight: 600; font-size: 76.97px; color: rgb(83, 85, 20); text-transform: uppercase; font-feature-settings: &quot;case&quot;, &quot;liga&quot; 0, &quot;clig&quot; 0;">&amp;</span></span>
+                            </p>
+                            <p class="ms-b" data-block="venue"
+                                style="left: 311px; top: 627px; width: 458px; height: 90px; --d: 288ms;"><span
+                                    class="ms-ln ms-ln--center" style="left: 230.29px; top: 19.26px;"><span
+                                        class="ms-r ms-r--fb ms-r--noliga"
+                                        style="font-family: var(--font-body); font-weight: 600; font-size: 45.83px; color: rgb(181, 38, 69); letter-spacing: 1.24px; margin-right: -1.24px;">Taj Mussoorie Foothills,</span></span><span class="ms-ln ms-ln--center"
+                                    style="left: 230.29px; top: 74.26px;"><span class="ms-r ms-r--fb ms-r--noliga"
+                                        style="font-family: var(--font-body); font-weight: 600; font-size: 45.83px; color: rgb(181, 38, 69); letter-spacing: 1.24px; margin-right: -1.24px;">Dehradun</span></span>
+                            </p><a class="ls-scene-map is-on"
+                                href="https://www.google.com/maps/search/?api=1&amp;query=Taj%20Mussoorie%20Foothills%2C%2C%20Dehradun"
+                                target="_blank" rel="noopener noreferrer"
+                                aria-label="View Taj Mussoorie Foothills, in map" tabindex="0"
+                                style="left: 540px; top: 729px;"><svg viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                                    <path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"></path>
+                                    <circle cx="12" cy="10" r="2.5"></circle>
+                                </svg><span>View in map</span></a>
+                        </div><img class="cv-cartouche"
+                            src="all-invite/gulmohar-reverie/resources/fx/date-cartouche.webp?v=1" alt=""
+                            aria-hidden="true" decoding="async" draggable="false"><button type="button" class="cv-hit"
+                            data-cover-hit="" aria-label="Walk with the couple"
+                            style="--x: 234px; --y: 1134px; --w: 745px; --h: 859px;"></button>
+                        <div class="fx-hint fx-hint--tap has-label is-on" aria-hidden="true"
+                            style="--fx-x: 600px; --fx-y: 1620px;"><span class="fx-hint__plate"
+                                style="--fx-i: 0;"></span><span class="fx-hint__ring" style="--fx-i: 0;"></span><span
+                                class="fx-hint__ring" style="--fx-i: 1;"></span><span class="fx-hint__core"
+                                style="--fx-i: 0;"></span>
+                            <p class="fx-hint__chip" aria-hidden="true"
+                                style="--fx-chip-x: -60px; --fx-chip-y: -550px;">Tap the couple to begin</p>
+                        </div>
+                    </div>
+                </section>
+                <section class="scene" data-scene="names" data-index="1" aria-hidden="true"><img class="scene__bleed"
+                        data-src="all-invite/gulmohar-reverie/resources/scenes/names/base.webp"
+                        src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                        decoding="async" loading="eager" draggable="false">
+                    <div class="scene__frame" style="--fx: 0.00px; --fy: 76.22px; --fs: 0.31759;"><img
+                            class="layer layer--base"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/names/base.webp"
+                            src="all-invite/gulmohar-reverie/resources/scenes/names/base.webp" alt="" decoding="async"
+                            loading="eager" draggable="false" fetchpriority="low"
+                            style="--x: 0px; --y: -240px; --w: 1080px; --h: 2400px;"><img class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/names/layers/cloud-1.webp"
+                            src="all-invite/gulmohar-reverie/resources/scenes/names/layers/cloud-1.webp" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="cloud-1" fetchpriority="low"
+                            style="--x: -186px; --y: 141px; --w: 681px; --h: 143px; --z: 10;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/names/layers/cloud-2.webp"
+                            src="all-invite/gulmohar-reverie/resources/scenes/names/layers/cloud-2.webp" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="cloud-2" fetchpriority="low"
+                            style="--x: 583px; --y: 472px; --w: 577px; --h: 121px; --z: 20;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/names/layers/cloud-3.webp"
+                            src="all-invite/gulmohar-reverie/resources/scenes/names/layers/cloud-3.webp" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="cloud-3" fetchpriority="low"
+                            style="--x: 707px; --y: 172px; --w: 576px; --h: 122px; --z: 30;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/names/layers/cloud-4.webp"
+                            src="all-invite/gulmohar-reverie/resources/scenes/names/layers/cloud-4.webp" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="cloud-4" fetchpriority="low"
+                            style="--x: -203px; --y: 383px; --w: 576px; --h: 122px; --z: 40;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/names/layers/cloud-5.webp"
+                            src="all-invite/gulmohar-reverie/resources/scenes/names/layers/cloud-5.webp" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="cloud-5" fetchpriority="low"
+                            style="--x: 415px; --y: 324px; --w: 274px; --h: 86px; --z: 50;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/names/layers/bush-left.webp"
+                            src="all-invite/gulmohar-reverie/resources/scenes/names/layers/bush-left.webp" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="bush-left"
+                            fetchpriority="low" style="--x: -21px; --y: 960px; --w: 143px; --h: 312px; --z: 60;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/names/layers/bush-row-mid.webp"
+                            src="all-invite/gulmohar-reverie/resources/scenes/names/layers/bush-row-mid.webp" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="bush-row-mid"
+                            fetchpriority="low" style="--x: 216px; --y: 1395px; --w: 1080px; --h: 348px; --z: 70;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/names/layers/bush-row-right.webp"
+                            src="all-invite/gulmohar-reverie/resources/scenes/names/layers/bush-row-right.webp" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="bush-row-right"
+                            fetchpriority="low" style="--x: 696px; --y: 1555px; --w: 1052px; --h: 209px; --z: 80;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/names/layers/bush-mid-right.webp"
+                            src="all-invite/gulmohar-reverie/resources/scenes/names/layers/bush-mid-right.webp" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="bush-mid-right"
+                            fetchpriority="low" style="--x: 830px; --y: 971px; --w: 284px; --h: 324px; --z: 90;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/names/layers/tree-left.webp"
+                            src="all-invite/gulmohar-reverie/resources/scenes/names/layers/tree-left.webp" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="tree-left"
+                            fetchpriority="low" style="--x: -181px; --y: 1201px; --w: 468px; --h: 542px; --z: 100;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/names/layers/bush-front-right.webp"
+                            src="all-invite/gulmohar-reverie/resources/scenes/names/layers/bush-front-right.webp"
+                            alt="" decoding="async" loading="eager" draggable="false" data-layer="bush-front-right"
+                            fetchpriority="low" style="--x: 896px; --y: 1635px; --w: 550px; --h: 368px; --z: 110;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/names/layers/yellow-cluster-1.webp"
+                            src="all-invite/gulmohar-reverie/resources/scenes/names/layers/yellow-cluster-1.webp"
+                            alt="" decoding="async" loading="eager" draggable="false" data-layer="yellow-cluster-1"
+                            fetchpriority="low" style="--x: 766px; --y: 1038px; --w: 286px; --h: 85px; --z: 120;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/names/layers/yellow-cluster-2.webp"
+                            src="all-invite/gulmohar-reverie/resources/scenes/names/layers/yellow-cluster-2.webp"
+                            alt="" decoding="async" loading="eager" draggable="false" data-layer="yellow-cluster-2"
+                            fetchpriority="low" style="--x: -211px; --y: 1353px; --w: 286px; --h: 85px; --z: 130;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/names/layers/yellow-cluster-3.webp"
+                            src="all-invite/gulmohar-reverie/resources/scenes/names/layers/yellow-cluster-3.webp"
+                            alt="" decoding="async" loading="eager" draggable="false" data-layer="yellow-cluster-3"
+                            fetchpriority="low" style="--x: -51px; --y: 1430px; --w: 286px; --h: 85px; --z: 140;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/names/layers/yellow-cluster-4.webp"
+                            src="all-invite/gulmohar-reverie/resources/scenes/names/layers/yellow-cluster-4.webp"
+                            alt="" decoding="async" loading="eager" draggable="false" data-layer="yellow-cluster-4"
+                            fetchpriority="low" style="--x: -125px; --y: 1353px; --w: 286px; --h: 85px; --z: 150;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/names/layers/yellow-cluster-5.webp"
+                            src="all-invite/gulmohar-reverie/resources/scenes/names/layers/yellow-cluster-5.webp"
+                            alt="" decoding="async" loading="eager" draggable="false" data-layer="yellow-cluster-5"
+                            fetchpriority="low" style="--x: 696px; --y: 1074px; --w: 286px; --h: 85px; --z: 160;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/names/layers/palm.webp"
+                            src="all-invite/gulmohar-reverie/resources/scenes/names/layers/palm.webp" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="palm" fetchpriority="low"
+                            style="--x: 419px; --y: 1081px; --w: 199px; --h: 255px; --z: 170;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/names/layers/tuft-mid.webp"
+                            src="all-invite/gulmohar-reverie/resources/scenes/names/layers/tuft-mid.webp" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="tuft-mid" fetchpriority="low"
+                            style="--x: 472px; --y: 1264px; --w: 122px; --h: 101px; --z: 180;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/names/layers/vine-left.webp"
+                            src="all-invite/gulmohar-reverie/resources/scenes/names/layers/vine-left.webp" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="vine-left"
+                            fetchpriority="low" style="--x: -460px; --y: 355px; --w: 578px; --h: 622px; --z: 190;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/names/layers/vine-right.webp"
+                            src="all-invite/gulmohar-reverie/resources/scenes/names/layers/vine-right.webp" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="vine-right"
+                            fetchpriority="low" style="--x: 942px; --y: 166px; --w: 253px; --h: 391px; --z: 200;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/names/layers/roses-left.webp"
+                            src="all-invite/gulmohar-reverie/resources/scenes/names/layers/roses-left.webp" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="roses-left"
+                            fetchpriority="low" style="--x: -77px; --y: 537px; --w: 191px; --h: 265px; --z: 210;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/names/layers/sprig-right.webp"
+                            src="all-invite/gulmohar-reverie/resources/scenes/names/layers/sprig-right.webp" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="sprig-right"
+                            fetchpriority="low" style="--x: 839px; --y: -148px; --w: 462px; --h: 323px; --z: 220;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/names/layers/sprig-left.webp"
+                            src="all-invite/gulmohar-reverie/resources/scenes/names/layers/sprig-left.webp" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="sprig-left"
+                            fetchpriority="low" style="--x: -167px; --y: -136px; --w: 462px; --h: 323px; --z: 230;">
+                        <div class="scene-text" data-scene-text="names">
+                            <p class="slot slot--invocation" data-slot="invocation">|| Om Shri Ganeshaya Namah ||</p>
+                            <p class="slot slot--invite-line" data-slot="invite-line">With the blessings of The
+                                Almighty, we invite you to
+                                grace the wedding celebrations of</p>
+                            <p class="slot couple-name">Archika</p>
+                            <p class="slot slot--ampersand" data-slot="ampersand">&amp;</p>
+                            <p class="slot couple-name">Dipesh</p>
+                        </div>
+                        <button class="nm-hit" type="button" data-advance aria-label="Turn the page"
+                            style="--x: 0px; --y: 1120px; --w: 1080px; --h: 700px;"></button>
+                        <div class="page-hint" aria-hidden="true">Tap to turn the page</div>
+                    </div>
+                </section>
+                <section class="scene" data-scene="mayra-mehendi" data-index="2" aria-hidden="true"><img
+                        class="scene__bleed"
+                        data-src="all-invite/gulmohar-reverie/resources/scenes/mayra-mehendi/base.webp"
+                        src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                        decoding="async" loading="eager" draggable="false">
+                    <div class="scene__frame" style="--fx: 0.00px; --fy: 76.22px; --fs: 0.31759;"><img
+                            class="layer layer--base"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/mayra-mehendi/base.webp"
+                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                            decoding="async" loading="eager" draggable="false"
+                            style="--x: 0px; --y: -240px; --w: 1080px; --h: 2400px;"><img class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/mayra-mehendi/layers/balloon.webp"
+                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="balloon"
+                            data-role="interactive"
+                            style="--x: 56px; --y: 1186px; --w: 235px; --h: 369px; --z: 10;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/mayra-mehendi/layers/dancer.webp"
+                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="dancer"
+                            style="--x: 766px; --y: 1180px; --w: 204px; --h: 474px; --z: 20;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/mayra-mehendi/layers/man-left.webp"
+                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="man-left"
+                            style="--x: 251px; --y: 1263px; --w: 126px; --h: 371px; --z: 30;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/mayra-mehendi/layers/women-group.webp"
+                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="women-group"
+                            style="--x: 232px; --y: 1339px; --w: 651px; --h: 466px; --z: 40;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/mayra-mehendi/layers/pot-front-right.webp"
+                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="pot-front-right"
+                            style="--x: 794px; --y: 1654px; --w: 186px; --h: 117px; --z: 50;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/mayra-mehendi/layers/pot-back-right.webp"
+                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="pot-back-right"
+                            style="--x: 887px; --y: 1592px; --w: 242px; --h: 264px; --z: 60;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/mayra-mehendi/layers/flower-row-right.webp"
+                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="flower-row-right"
+                            style="--x: 686px; --y: 1805px; --w: 443px; --h: 142px; --z: 70;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/mayra-mehendi/layers/drapes.webp"
+                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="drapes"
+                            style="--x: -24px; --y: -221px; --w: 1133px; --h: 343px; --z: 80;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/mayra-mehendi/layers/tassel-right.webp"
+                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="tassel-right"
+                            style="--x: 908px; --y: 106px; --w: 150px; --h: 295px; --z: 90;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/mayra-mehendi/layers/tassel-left.webp"
+                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="tassel-left"
+                            style="--x: 19px; --y: 5px; --w: 150px; --h: 295px; --z: 100;"><img class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/mayra-mehendi/layers/umbrella-left.webp"
+                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="umbrella-left"
+                            style="--x: 74px; --y: -48px; --w: 305px; --h: 259px; --z: 110;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/mayra-mehendi/layers/umbrella-right.webp"
+                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="umbrella-right"
+                            style="--x: 674px; --y: -103px; --w: 387px; --h: 332px; --z: 120;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/mayra-mehendi/layers/umbrella-mid.webp"
+                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="umbrella-mid"
+                            style="--x: 356px; --y: -174px; --w: 334px; --h: 285px; --z: 130;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/mayra-mehendi/layers/tassel-mid.webp"
+                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="tassel-mid"
+                            style="--x: 611px; --y: -80px; --w: 126px; --h: 248px; --z: 140;">
+                        <div class="event-copy" aria-label="Mayra and Mehendi details">
+                            <p class="event-date">10<sup>th</sup></p><p class="event-month">November, 2026</p>
+                            <h2>Mayra &amp; Mehendi</h2>
+                            <p>11:00 AM Onwards</p><p class="event-small">Followed by Lunch</p>
+                            <p class="event-small event-gap">Venue</p><p>The Woods Lawn</p>
+                            <p class="event-small event-accent event-gap">Dress Code: Rajasthani / Punjabi Flair<br>Leheriya, Bandhani, Mirror Work</p>
+                        </div>
+                    </div>
+                </section>
+                <section class="scene" data-scene="cocktail" data-index="3" aria-hidden="true"><img class="scene__bleed"
+                        data-src="all-invite/gulmohar-reverie/resources/scenes/cocktail/base.webp"
+                        src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                        decoding="async" loading="eager" draggable="false">
+                    <div class="scene__frame" style="--fx: 0.00px; --fy: 76.22px; --fs: 0.31759;"><img
+                            class="layer layer--base"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/cocktail/base.webp"
+                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                            decoding="async" loading="eager" draggable="false"
+                            style="--x: 0px; --y: -240px; --w: 1080px; --h: 2400px;"><img class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/cocktail/layers/mirror.webp"
+                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="mirror"
+                            data-role="interactive" style="--x: 5px; --y: 1166px; --w: 428px; --h: 763px; --z: 10;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/cocktail/layers/gift-boxes.webp"
+                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="gift-boxes"
+                            style="--x: 145px; --y: 1682px; --w: 302px; --h: 246px; --z: 20;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/cocktail/layers/couple.webp"
+                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="couple"
+                            style="--x: 534px; --y: 1289px; --w: 417px; --h: 567px; --z: 30;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/cocktail/layers/front-grass.webp"
+                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="front-grass"
+                            style="--x: 397px; --y: 1739px; --w: 683px; --h: 251px; --z: 40;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/cocktail/layers/front-frond-mid.webp"
+                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="front-frond-mid"
+                            style="--x: 637px; --y: 1317px; --w: 562px; --h: 740px; --z: 50;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/cocktail/layers/front-frond-left.webp"
+                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="front-frond-left"
+                            style="--x: 428px; --y: 1330px; --w: 562px; --h: 740px; --z: 60;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/cocktail/layers/front-frond-right.webp"
+                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="front-frond-right"
+                            style="--x: 865px; --y: 1361px; --w: 562px; --h: 740px; --z: 70;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/cocktail/layers/front-blossoms.webp"
+                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="front-blossoms"
+                            style="--x: 630px; --y: 1763px; --w: 307px; --h: 225px; --z: 80;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/cocktail/layers/front-cluster.webp"
+                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="front-cluster"
+                            style="--x: 875px; --y: 1783px; --w: 194px; --h: 186px; --z: 90;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/cocktail/layers/fairy-lights.webp"
+                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="fairy-lights"
+                            style="--x: 0px; --y: -176px; --w: 1080px; --h: 696px; --z: 100;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/cocktail/layers/curtain-back-1.webp"
+                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="curtain-back-1"
+                            style="--x: 339px; --y: 77px; --w: 544px; --h: 257px; --z: 110;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/cocktail/layers/curtain-back-2.webp"
+                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="curtain-back-2"
+                            style="--x: -158px; --y: 152px; --w: 544px; --h: 257px; --z: 120;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/cocktail/layers/curtain-back-3.webp"
+                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="curtain-back-3"
+                            style="--x: 566px; --y: -45px; --w: 544px; --h: 257px; --z: 130;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/cocktail/layers/curtain-front-1.webp"
+                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="curtain-front-1"
+                            style="--x: 189px; --y: 43px; --w: 544px; --h: 257px; --z: 140;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/cocktail/layers/curtain-front-2.webp"
+                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="curtain-front-2"
+                            style="--x: -212px; --y: -8px; --w: 560px; --h: 301px; --z: 150;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/cocktail/layers/curtain-front-3.webp"
+                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="curtain-front-3"
+                            style="--x: 401px; --y: 0px; --w: 591px; --h: 178px; --z: 160;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/cocktail/layers/curtain-front-4.webp"
+                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="curtain-front-4"
+                            style="--x: 0px; --y: 0px; --w: 591px; --h: 178px; --z: 170;"><img class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/cocktail/layers/chandelier-top-1.webp"
+                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="chandelier-top-1"
+                            style="--x: 557px; --y: -171px; --w: 166px; --h: 331px; --z: 180;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/cocktail/layers/drape-top-1.webp"
+                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="drape-top-1"
+                            style="--x: 0px; --y: -210px; --w: 1080px; --h: 387px; --z: 190;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/cocktail/layers/drape-top-2.webp"
+                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="drape-top-2"
+                            style="--x: 0px; --y: -210px; --w: 898px; --h: 295px; --z: 200;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/cocktail/layers/chandelier-top-2.webp"
+                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="chandelier-top-2"
+                            style="--x: 242px; --y: -210px; --w: 188px; --h: 377px; --z: 210;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/cocktail/layers/drape-top-3.webp"
+                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="drape-top-3"
+                            style="--x: 108px; --y: -210px; --w: 972px; --h: 260px; --z: 220;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/cocktail/layers/chandelier-top-3.webp"
+                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="chandelier-top-3"
+                            style="--x: 326px; --y: -151px; --w: 238px; --h: 493px; --z: 230;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/cocktail/layers/drape-top-4.webp"
+                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="drape-top-4"
+                            style="--x: 0px; --y: -210px; --w: 1080px; --h: 429px; --z: 240;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/cocktail/layers/chandelier-top-4.webp"
+                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="chandelier-top-4"
+                            style="--x: 20px; --y: -210px; --w: 987px; --h: 552px; --z: 250;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/cocktail/layers/chandelier-tree-1.webp"
+                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="chandelier-tree-1"
+                            style="--x: 480px; --y: 180px; --w: 506px; --h: 504px; --z: 260;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/cocktail/layers/chandelier-tree-2.webp"
+                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="chandelier-tree-2"
+                            style="--x: 693px; --y: 420px; --w: 506px; --h: 504px; --z: 270;">
+                        <div class="event-copy event-copy--night" aria-label="Sagan and Cocktail details">
+                            <p class="event-date">10<sup>th</sup></p><p class="event-month">November, 2026</p>
+                            <h2>Sagan &amp; Cocktail</h2>
+                            <p>6:00 PM Onwards</p><p class="event-small">Followed by Dinner</p>
+                            <p class="event-small event-gap">Venue</p><p>Monal Ballroom</p>
+                            <p class="event-small event-gap">Dress Code: Glam &amp; Glitter</p>
+                        </div>
+                    </div>
+                </section>
+                <section class="scene" data-scene="haldi" data-index="4" aria-hidden="true"><img class="scene__bleed"
+                        data-src="all-invite/gulmohar-reverie/resources/scenes/haldi/base.webp"
+                        src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                        decoding="async" loading="eager" draggable="false">
+                    <div class="scene__frame" style="--fx: 0.00px; --fy: 76.22px; --fs: 0.31759;"><img
+                            class="layer layer--base"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/haldi/base.webp"
+                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                            decoding="async" loading="eager" draggable="false"
+                            style="--x: 0px; --y: -240px; --w: 1080px; --h: 2400px;"><img class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/haldi/layers/umbrella-left.webp"
+                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="umbrella-left"
+                            style="--x: 71px; --y: 1144px; --w: 289px; --h: 442px; --z: 10;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/haldi/layers/umbrella-right.webp"
+                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="umbrella-right"
+                            style="--x: 768px; --y: 1149px; --w: 213px; --h: 326px; --z: 20;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/haldi/layers/gazebo.webp"
+                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="gazebo"
+                            style="--x: -265px; --y: 1251px; --w: 577px; --h: 553px; --z: 30;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/haldi/layers/cart-frame.webp"
+                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="cart-frame"
+                            style="--x: 822px; --y: 1296px; --w: 298px; --h: 363px; --z: 40;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/haldi/layers/cart-flowers.webp"
+                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="cart-flowers"
+                            style="--x: 837px; --y: 1280px; --w: 308px; --h: 264px; --z: 50;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/haldi/layers/cart-pots.webp"
+                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="cart-pots"
+                            style="--x: 818px; --y: 1449px; --w: 299px; --h: 112px; --z: 60;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/haldi/layers/basket-left.webp"
+                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="basket-left"
+                            style="--x: -235px; --y: 554px; --w: 349px; --h: 500px; --z: 70;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/haldi/layers/basket-right.webp"
+                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="basket-right"
+                            style="--x: 963px; --y: 578px; --w: 349px; --h: 500px; --z: 80;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/haldi/layers/pot-right.webp"
+                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="pot-right"
+                            style="--x: 956px; --y: 1604px; --w: 161px; --h: 168px; --z: 90;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/haldi/layers/couple.webp"
+                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="couple"
+                            data-role="interactive"
+                            style="--x: 298px; --y: 1553px; --w: 716px; --h: 285px; --z: 100;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/haldi/layers/flower-pot-left.webp"
+                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="flower-pot-left"
+                            style="--x: -6px; --y: 1726px; --w: 304px; --h: 192px; --z: 110;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/haldi/layers/tree-blossoms.webp"
+                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="tree-blossoms"
+                            style="--x: 563px; --y: -48px; --w: 516px; --h: 450px; --z: 120;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/haldi/layers/lamp-1.webp"
+                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="lamp-1"
+                            style="--x: 510px; --y: -106px; --w: 153px; --h: 349px; --z: 130;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/haldi/layers/lamp-2.webp"
+                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="lamp-2"
+                            style="--x: 780px; --y: 83px; --w: 95px; --h: 217px; --z: 140;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/haldi/layers/lamp-3.webp"
+                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="lamp-3"
+                            style="--x: 914px; --y: 175px; --w: 107px; --h: 246px; --z: 150;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/haldi/layers/lamp-4.webp"
+                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="lamp-4"
+                            style="--x: 895px; --y: -142px; --w: 153px; --h: 349px; --z: 160;">
+                        <div class="event-copy" aria-label="Haldi and Choodha Ceremony details">
+                            <p class="event-date">11<sup>th</sup></p><p class="event-month">November, 2026</p>
+                            <h2>Haldi &amp; Choodha Ceremony</h2>
+                            <p>Choodha – 9:00 AM</p><p class="event-small event-accent">The Deck - Pool Side</p>
+                            <p class="event-gap">Haldi – 9:45 AM</p><p class="event-small event-accent">The Deck &amp; Vista Restaurant</p>
+                            <p class="event-small event-accent event-gap">Dress Code: Sage Green &amp; Powder Pink</p>
+                        </div>
+                    </div>
+                </section>
+                <section class="scene" data-scene="wedding" data-index="5" aria-hidden="true"><img class="scene__bleed"
+                        data-src="all-invite/gulmohar-reverie/resources/scenes/wedding/base.webp"
+                        src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                        decoding="async" loading="eager" draggable="false">
+                    <div class="scene__frame" style="--fx: 0.00px; --fy: 76.22px; --fs: 0.31759;"><img
+                            class="layer layer--base"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/wedding/base.webp"
+                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                            decoding="async" loading="eager" draggable="false"
+                            style="--x: 0px; --y: -240px; --w: 1080px; --h: 2400px;"><img class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/wedding/layers/string-1.webp"
+                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="string-1"
+                            style="--x: -40px; --y: 335px; --w: 94px; --h: 266px; --z: 10;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/wedding/layers/string-2.webp"
+                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="string-2"
+                            style="--x: 46px; --y: 210px; --w: 94px; --h: 266px; --z: 20;"><img class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/wedding/layers/string-3.webp"
+                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="string-3"
+                            style="--x: -12px; --y: 118px; --w: 78px; --h: 217px; --z: 30;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/wedding/layers/string-4.webp"
+                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="string-4"
+                            style="--x: 116px; --y: 402px; --w: 78px; --h: 217px; --z: 40;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/wedding/layers/arch-chandelier-1.webp"
+                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="arch-chandelier-1"
+                            style="--x: 735px; --y: 970px; --w: 311px; --h: 310px; --z: 50;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/wedding/layers/arch-chandelier-2.webp"
+                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="arch-chandelier-2"
+                            style="--x: 576px; --y: 996px; --w: 226px; --h: 226px; --z: 60;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/wedding/layers/mirror.webp"
+                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="mirror"
+                            style="--x: 760px; --y: 1240px; --w: 350px; --h: 578px; --z: 70;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/wedding/layers/vase-flowers.webp"
+                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="vase-flowers"
+                            style="--x: 728px; --y: 1688px; --w: 103px; --h: 123px; --z: 80;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/wedding/layers/vase-tall.webp"
+                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="vase-tall"
+                            style="--x: 831px; --y: 1521px; --w: 88px; --h: 247px; --z: 90;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/wedding/layers/candelabra.webp"
+                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="candelabra"
+                            style="--x: 770px; --y: 1511px; --w: 120px; --h: 281px; --z: 100;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/wedding/layers/rose-bowl.webp"
+                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="rose-bowl"
+                            style="--x: 785px; --y: 1763px; --w: 83px; --h: 42px; --z: 110;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/wedding/layers/chandelier-1.webp"
+                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="chandelier-1"
+                            style="--x: 203px; --y: -83px; --w: 311px; --h: 310px; --z: 120;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/wedding/layers/chandelier-2.webp"
+                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="chandelier-2"
+                            style="--x: 368px; --y: -120px; --w: 421px; --h: 419px; --z: 130;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/wedding/layers/chandelier-3.webp"
+                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="chandelier-3"
+                            style="--x: 616px; --y: -181px; --w: 421px; --h: 419px; --z: 140;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/wedding/layers/chandelier-4.webp"
+                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="chandelier-4"
+                            style="--x: 787px; --y: 64px; --w: 326px; --h: 325px; --z: 150;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/wedding/layers/couple.webp"
+                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="couple"
+                            data-role="interactive" style="--x: 285px; --y: 1353px; --w: 337px; --h: 538px; --z: 160;">
+                        <div class="event-copy" aria-label="Wedding Ceremony details">
+                            <p class="event-date">11<sup>th</sup></p><p class="event-month">November, 2026</p>
+                            <h2>Wedding Ceremony</h2>
+                            <p>Jaimala – 5:00 PM</p><p class="event-small event-accent">The Pines</p>
+                            <p class="event-gap">Pheras – 6:00 PM</p><p class="event-small event-accent">Followed by Dinner &amp; After Party<br>Monal Ballroom</p>
+                            <p class="event-small event-accent event-gap">Dress Code: Traditional Indian Elegance</p>
+                        </div>
+                    </div>
+                </section>
+                <section class="scene" data-scene="last" data-index="6" aria-hidden="true"><img class="scene__bleed"
+                        data-src="all-invite/gulmohar-reverie/resources/scenes/last/base.webp"
+                        src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                        decoding="async" loading="eager" draggable="false">
+                    <div class="scene__frame" style="--fx: 0.00px; --fy: 76.22px; --fs: 0.31759;"><img
+                            class="layer layer--underlay"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/last/underlay.webp"
+                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                            decoding="async" loading="eager" draggable="false"
+                            style="--x: 0px; --y: -240px; --w: 1080px; --h: 2400px;"><img class="layer layer--base"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/last/base.webp"
+                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                            decoding="async" loading="eager" draggable="false"
+                            style="--x: 0px; --y: -240px; --w: 1080px; --h: 2400px;"><img class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/last/layers/fountain.webp"
+                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="fountain"
+                            data-role="interactive"
+                            style="--x: 33px; --y: 1570px; --w: 634px; --h: 206px; --z: 10;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/last/layers/bush-left.webp"
+                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="bush-left"
+                            style="--x: -128px; --y: 1705px; --w: 224px; --h: 216px; --z: 20;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/last/layers/bush-left-2.webp"
+                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="bush-left-2"
+                            style="--x: -35px; --y: 1798px; --w: 218px; --h: 235px; --z: 30;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/last/layers/flower-band-wide.webp"
+                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="flower-band-wide"
+                            style="--x: -226px; --y: 1744px; --w: 1432px; --h: 255px; --z: 40;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/last/layers/flower-band-left.webp"
+                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="flower-band-left"
+                            style="--x: -708px; --y: 1752px; --w: 1432px; --h: 255px; --z: 50;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/last/layers/wisteria-right.webp"
+                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="wisteria-right"
+                            style="--x: 605px; --y: -109px; --w: 601px; --h: 906px; --z: 60;"><img
+                            class="layer layer--art"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/last/layers/wisteria-left.webp"
+                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                            decoding="async" loading="eager" draggable="false" data-layer="wisteria-left"
+                            style="--x: -128px; --y: -227px; --w: 606px; --h: 906px; --z: 70;">
+                        <div class="scene-text" data-scene-text="last">
+                            <p class="slot slot--await-line" data-slot="await-line">We eagerly await your presence
+                                and blessings as we celebrate this
+                                joyous union.</p>
+                            <button type="button" class="closing-rsvp" data-open-rsvp>✉ RSVP</button>
+                            <p class="slot slot--family" data-slot="family">Hari Family</p>
+                        </div>
+                    </div>
+                    <button class="lt-replay is-on" type="button" data-replay aria-label="Replay invitation">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"></path></svg>
+                    </button>
+                </section>
             </div>
-            <p class="event-lead reveal">Some colours stay with you.</p>
-            <h2 class="event-title reveal">
-              Mehendi,<br /><em>chai &amp; chatter.</em>
-            </h2>
-            <p class="event-date reveal">28 JANUARY · 1:00 PM IST</p>
-            <p class="event-location reveal">THE SKYVIEW TERRACE</p>
-            <p class="event-body reveal">
-              Archika's hands are covered in mehendi,<br />so someone holds
-              the chai to her lips.<br />An old friend begins a story.<br />The
-              whole deewan is laughing before it ends.
-            </p>
 
-            <p class="event-quote reveal">
-              Bring your oldest stories.<br />We'd love to hear them again.
-            </p>
-
-            <p class="event-quote event-quote-last reveal">
-              Wear your happiest colours.
-            </p>
-
-            <img class="mehendi-art" src="public/assets/mehandi.png"
-              alt="Women gathered around a charpai for mehendi, chai and conversation" />
-            <div class="mehendi-after">
-              <p>“Don't move!”</p>
-              <p>“Then stop being so funny.”</p>
-              <p class="mehendi-after-space">
-                Someone starts drumming on a chai glass.<br />"Just one song.
-                Please?"
-              </p>
+            <div class="nav-layer" data-nav-mount=""><button type="button" class="nav-btn nav-btn--back"
+                    aria-label="Previous scene" data-nav-back="" hidden=""><svg viewBox="0 0 24 24" aria-hidden="true"
+                        focusable="false">
+                        <path d="M15 5 L8 12 L15 19"></path>
+                    </svg></button><button type="button" class="nav-btn nav-btn--next" aria-label="Next scene"
+                    data-nav-next="" hidden=""><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="M9 5 L16 12 L9 19"></path>
+                    </svg></button><button type="button" class="nav-btn nav-btn--mute" aria-label="Play music"
+                    data-nav-mute="" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"
+                        class="icon-on">
+                        <path d="M4 9.5 h3.4 L12 5.5 v13 l-4.6 -4 H4 z"></path>
+                        <path d="M16 9.2 a4 4 0 0 1 0 5.6"></path>
+                        <path d="M18.7 6.6 a7.6 7.6 0 0 1 0 10.8"></path>
+                    </svg><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="icon-off">
+                        <path d="M4 9.5 h3.4 L12 5.5 v13 l-4.6 -4 H4 z"></path>
+                        <path d="M16.5 9.8 L21 14.3"></path>
+                        <path d="M21 9.8 L16.5 14.3"></path>
+                    </svg></button>
+                <nav class="nav-rail" aria-label="Invitation scenes" data-nav-rail="">
+                    <ul class="nav-rail__list">
+                        <li><button type="button" class="dot" data-dot="0" aria-label="Scene 1 of 7"
+                                data-state="current" aria-current="true"><span class="dot__mark"></span></button></li>
+                        <li><button type="button" class="dot" data-dot="1" aria-label="Scene 2 of 7" data-state="locked"
+                                disabled=""><span class="dot__mark"></span></button></li>
+                        <li><button type="button" class="dot" data-dot="2" aria-label="Scene 3 of 7" data-state="locked"
+                                disabled=""><span class="dot__mark"></span></button></li>
+                        <li><button type="button" class="dot" data-dot="3" aria-label="Scene 4 of 7" data-state="locked"
+                                disabled=""><span class="dot__mark"></span></button></li>
+                        <li><button type="button" class="dot" data-dot="4" aria-label="Scene 5 of 7" data-state="locked"
+                                disabled=""><span class="dot__mark"></span></button></li>
+                        <li><button type="button" class="dot" data-dot="5" aria-label="Scene 6 of 7" data-state="locked"
+                                disabled=""><span class="dot__mark"></span></button></li>
+                        <li><button type="button" class="dot" data-dot="6" aria-label="Scene 7 of 7" data-state="locked"
+                                disabled=""><span class="dot__mark"></span></button></li>
+                    </ul>
+                </nav>
             </div>
-          </div>
-        </section>
 
-        <div class="event-journey">
-        <section class="event-two" id="event-2">
-          <svg class="event-flower-trail event-two-trail-turn" viewBox="0 0 400 254" preserveAspectRatio="none"
-            aria-hidden="true" focusable="false">
-            <path d="M260 0C320 45 400 130 400 210V254" fill="none" stroke="#ad7440" stroke-width="1"></path>
-            <g fill="#c9802e">
-              <use href="#family-trail-flower" x="278" y="15"></use>
-              <use href="#family-trail-flower" x="298" y="31"></use>
-              <use href="#family-trail-flower" x="317" y="50"></use>
-              <use href="#family-trail-flower" x="335" y="70"></use>
-              <use href="#family-trail-flower" x="352" y="92"></use>
-              <use href="#family-trail-flower" x="368" y="114"></use>
-              <use href="#family-trail-flower" x="381" y="138"></use>
-              <use href="#family-trail-flower" x="391" y="162"></use>
-              <use href="#family-trail-flower" x="398" y="186"></use>
-              <use href="#family-trail-flower" x="400" y="210"></use>
-              <use href="#family-trail-flower" x="400" y="233"></use>
-            </g>
-          </svg>
-          <svg class="event-flower-trail event-two-trail" aria-hidden="true" focusable="false">
-            <rect width="16" height="100%" fill="url(#family-trail-pattern)"></rect>
-          </svg>
-          <div class="surface-ornaments surface-ornaments-dark" aria-hidden="true">
-            <svg class="paper-texture" aria-hidden="true" focusable="false">
-              <filter id="paper-grain-_R_2mh_" x="0" y="0" width="100%" height="100%">
-                <feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="2" stitchTiles="stitch">
-                </feTurbulence>
-                <feColorMatrix type="saturate" values="0"></feColorMatrix>
-                <feComponentTransfer>
-                  <feFuncA type="table" tableValues="0 .14"></feFuncA>
-                </feComponentTransfer>
-              </filter>
-              <rect width="100%" height="100%" fill="#fff" filter="url(#paper-grain-_R_2mh_)" opacity=".3"></rect>
-            </svg><svg class="leaf-border leaf-border-left" aria-hidden="true" focusable="false" width="16"
-              height="100%">
-              <defs>
-                <pattern id="leaf-border-_R_4mh_" width="16" height="62" patternUnits="userSpaceOnUse">
-                  <g fill="none">
-                    <path d="M8 0C16 6 16 14 8 20C0 14 0 6 8 0Z" stroke="#A77B5E" stroke-opacity=".42"></path>
-                    <path d="M8 2V18" stroke="#A77B5E" stroke-opacity=".28"></path>
-                    <path d="M8 31C15 36 15 44 8 49C1 44 1 36 8 31Z" stroke="#A77B5E" stroke-opacity=".42"></path>
-                    <path d="M8 33V47" stroke="#A77B5E" stroke-opacity=".28"></path>
-                    <path d="M8 20V31M8 49V62" stroke="#A77B5E" stroke-opacity=".22"></path>
-                  </g>
-                </pattern>
-              </defs>
-              <rect width="100%" height="100%" fill="url(#leaf-border-_R_4mh_)"></rect>
-            </svg><svg class="leaf-border leaf-border-right" aria-hidden="true" focusable="false" width="16"
-              height="100%">
-              <defs>
-                <pattern id="leaf-border-_R_6mh_" width="16" height="62" patternUnits="userSpaceOnUse">
-                  <g fill="none">
-                    <path d="M8 0C16 6 16 14 8 20C0 14 0 6 8 0Z" stroke="#A77B5E" stroke-opacity=".42"></path>
-                    <path d="M8 2V18" stroke="#A77B5E" stroke-opacity=".28"></path>
-                    <path d="M8 31C15 36 15 44 8 49C1 44 1 36 8 31Z" stroke="#A77B5E" stroke-opacity=".42"></path>
-                    <path d="M8 33V47" stroke="#A77B5E" stroke-opacity=".28"></path>
-                    <path d="M8 20V31M8 49V62" stroke="#A77B5E" stroke-opacity=".22"></path>
-                  </g>
-                </pattern>
-              </defs>
-              <rect width="100%" height="100%" fill="url(#leaf-border-_R_6mh_)"></rect>
-            </svg>
-          </div>
-          <div class="night-sky" aria-hidden="true">
-            <svg class="moonlit-sky" viewBox="0 0 400 150" fill="none" focusable="false">
-              <defs>
-                <radialGradient id="moon-halo">
-                  <stop stop-color="#f8e6b5" stop-opacity=".42"></stop>
-                  <stop offset=".45" stop-color="#f2d89e" stop-opacity=".16"></stop>
-                  <stop offset="1" stop-color="#f2d89e" stop-opacity="0"></stop>
-                </radialGradient>
-                <radialGradient id="moon-face" cx=".35" cy=".3" r=".8">
-                  <stop stop-color="#fff5d5"></stop>
-                  <stop offset="1" stop-color="#e6c891"></stop>
-                </radialGradient>
-              </defs>
-              <circle cx="110" cy="64" r="67" fill="url(#moon-halo)"></circle>
-              <circle class="sky-moon" cx="110" cy="64" r="24" fill="url(#moon-face)"></circle>
-              <g fill="#caa878" opacity=".2">
-                <circle cx="100" cy="55" r="4"></circle>
-                <circle cx="117" cy="70" r="5"></circle>
-                <circle cx="114" cy="51" r="2"></circle>
-              </g>
-              <g class="sky-stars" fill="#f9e9bd">
-                <circle cx="32" cy="42" r="1.5"></circle>
-                <circle cx="70" cy="92" r="1"></circle>
-                <circle cx="105" cy="27" r="1.2"></circle>
-                <circle cx="155" cy="77" r="1.4"></circle>
-                <circle cx="194" cy="29" r="1"></circle>
-                <circle cx="233" cy="103" r="1.2"></circle>
-                <circle cx="354" cy="33" r="1.3"></circle>
-                <circle cx="374" cy="98" r="1"></circle>
-                <path d="M77 46Q78 52 84 53Q78 54 77 60Q76 54 70 53Q76 52 77 46Z"></path>
-                <path d="M205 89Q206 94 211 95Q206 96 205 101Q204 96 199 95Q204 94 205 89Z"></path>
-                <path d="M355 108Q356 112 360 113Q356 114 355 118Q354 114 350 113Q354 112 355 108Z"></path>
-              </g>
-            </svg>
-            <div class="string-lights">
-              <svg viewBox="0 0 400 85" preserveAspectRatio="none">
-                <defs>
-                  <g id="string-light-bulb">
-                    <rect x="-2.5" y="0" width="5" height="5" fill="#384843"></rect>
-                    <ellipse cx="0" cy="12" rx="4" ry="7" stroke="rgba(227, 197, 149, .5)" stroke-width=".7"></ellipse>
-                  </g>
-                </defs>
-                <g id="sangeet-light-strand">
-                  <path class="light-wire" d="M0 0Q200 96 400 0" fill="none" stroke="#453f40" stroke-width="1"></path>
-                  <g class="light-bulbs">
-                    <use href="#string-light-bulb" transform="translate(10 4.7) rotate(-25)"></use>
-                    <use href="#string-light-bulb" transform="translate(30 13.3) rotate(-22)"></use>
-                    <use href="#string-light-bulb" transform="translate(50 21) rotate(-20)"></use>
-                    <use href="#string-light-bulb" transform="translate(70 27.7) rotate(-17)"></use>
-                    <use href="#string-light-bulb" transform="translate(90 33.5) rotate(-15)"></use>
-                    <use href="#string-light-bulb" transform="translate(110 38.3) rotate(-12)"></use>
-                    <use href="#string-light-bulb" transform="translate(130 42.2) rotate(-10)"></use>
-                    <use href="#string-light-bulb" transform="translate(150 45) rotate(-7)"></use>
-                    <use href="#string-light-bulb" transform="translate(170 46.9) rotate(-4)"></use>
-                    <use href="#string-light-bulb" transform="translate(190 47.9) rotate(-1)"></use>
-                    <use href="#string-light-bulb" transform="translate(210 47.9) rotate(1)"></use>
-                    <use href="#string-light-bulb" transform="translate(230 46.9) rotate(4)"></use>
-                    <use href="#string-light-bulb" transform="translate(250 45) rotate(7)"></use>
-                    <use href="#string-light-bulb" transform="translate(270 42.2) rotate(10)"></use>
-                    <use href="#string-light-bulb" transform="translate(290 38.3) rotate(12)"></use>
-                    <use href="#string-light-bulb" transform="translate(310 33.5) rotate(15)"></use>
-                    <use href="#string-light-bulb" transform="translate(330 27.7) rotate(17)"></use>
-                    <use href="#string-light-bulb" transform="translate(350 21) rotate(20)"></use>
-                    <use href="#string-light-bulb" transform="translate(370 13.3) rotate(22)"></use>
-                    <use href="#string-light-bulb" transform="translate(390 4.7) rotate(25)"></use>
-                  </g>
-                </g>
-              </svg>
-            </div>
-          </div>
-          <section id="event-2-details" class="event-story event-two-story">
-            <div class="event-content">
-              <div class="event-index reveal">
-                <span class="event-number">02</span><span class="event-eyebrow">WHEN THE EVENING FINDS ITS RHYTHM</span>
-              </div>
-              <p class="event-lead reveal">You'll know every word.</p>
-              <h2 class="event-title reveal">
-                A little off-beat.<br /><em>A lot of heart.</em>
-              </h2>
-              <p class="event-date reveal">28 JANUARY · 7:00 PM IST</p>
-
-              <p class="event-location reveal">
-                THE MOONLIGHT MEHFIL
-              </p>
-
-              <p class="event-body reveal">
-                The cousin who rehearsed for weeks.<br />The uncle gently
-                pulled from his chair.<br />The friend keeping a place for
-                you.
-              </p>
-
-              <p class="event-quote reveal">
-                If you lose the steps, take our hand.
-              </p>
-              <button class="light-button reveal" type="button" aria-pressed="false">
-                <span>Light up the night.</span><svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path
-                    d="M9 18h6M10 21h4M8.2 14.5A7 7 0 1 1 15.8 14.5c-.9.7-1.3 1.5-1.4 2.5H9.6c-.1-1-.5-1.8-1.4-2.5Z">
-                  </path>
-                  <path d="M12 3v2M4.9 5.9l1.4 1.4M19.1 5.9l-1.4 1.4"></path>
-                </svg>
-              </button>
-              <p class="event-quote familiar-copy reveal">
-                Familiar faces. Favourite songs. Only the lights left to
-                switch on.
-              </p>
-
-              <div class="art-full-width">
-                <div class="string-lights celebration-lights" aria-hidden="true">
-                  <svg viewBox="0 0 400 85" preserveAspectRatio="none" focusable="false">
-                    <use href="#sangeet-light-strand"></use>
-                  </svg>
-                </div>
-                <img class="celebration-art" src="public/assets/sangeet.png"
-                  alt="Friends and family dancing together at the sangeet" />
-              </div>
-              <p class="event-quote event-two-ending reveal transform-left">
-                When the music fades,<br />the feeling will stay.
-              </p>
-
-              <p class="event-quote reveal transform-left">And tomorrow, we take it with us.</p>
-            </div>
-          </section>
-        </section>
-
-        <section class="event-three" id="event-3">
-          <svg class="event-flower-trail event-three-trail" aria-hidden="true" focusable="false">
-            <rect width="16" height="100%" fill="url(#family-trail-pattern)"></rect>
-          </svg>
-          <div class="surface-ornaments surface-ornaments-dark" aria-hidden="true">
-            <svg class="paper-texture" aria-hidden="true" focusable="false">
-              <filter id="paper-grain-_R_2nh_" x="0" y="0" width="100%" height="100%">
-                <feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="2" stitchTiles="stitch">
-                </feTurbulence>
-                <feColorMatrix type="saturate" values="0"></feColorMatrix>
-                <feComponentTransfer>
-                  <feFuncA type="table" tableValues="0 .14"></feFuncA>
-                </feComponentTransfer>
-              </filter>
-              <rect width="100%" height="100%" fill="#fff" filter="url(#paper-grain-_R_2nh_)" opacity=".3"></rect>
-            </svg><svg class="leaf-border leaf-border-left" aria-hidden="true" focusable="false" width="16"
-              height="100%">
-              <defs>
-                <pattern id="leaf-border-_R_4nh_" width="16" height="62" patternUnits="userSpaceOnUse">
-                  <g fill="none">
-                    <path d="M8 0C16 6 16 14 8 20C0 14 0 6 8 0Z" stroke="#A77B5E" stroke-opacity=".42"></path>
-                    <path d="M8 2V18" stroke="#A77B5E" stroke-opacity=".28"></path>
-                    <path d="M8 31C15 36 15 44 8 49C1 44 1 36 8 31Z" stroke="#A77B5E" stroke-opacity=".42"></path>
-                    <path d="M8 33V47" stroke="#A77B5E" stroke-opacity=".28"></path>
-                    <path d="M8 20V31M8 49V62" stroke="#A77B5E" stroke-opacity=".22"></path>
-                  </g>
-                </pattern>
-              </defs>
-              <rect width="100%" height="100%" fill="url(#leaf-border-_R_4nh_)"></rect>
-            </svg><svg class="leaf-border leaf-border-right" aria-hidden="true" focusable="false" width="16"
-              height="100%">
-              <defs>
-                <pattern id="leaf-border-_R_6nh_" width="16" height="62" patternUnits="userSpaceOnUse">
-                  <g fill="none">
-                    <path d="M8 0C16 6 16 14 8 20C0 14 0 6 8 0Z" stroke="#A77B5E" stroke-opacity=".42"></path>
-                    <path d="M8 2V18" stroke="#A77B5E" stroke-opacity=".28"></path>
-                    <path d="M8 31C15 36 15 44 8 49C1 44 1 36 8 31Z" stroke="#A77B5E" stroke-opacity=".42"></path>
-                    <path d="M8 33V47" stroke="#A77B5E" stroke-opacity=".28"></path>
-                    <path d="M8 20V31M8 49V62" stroke="#A77B5E" stroke-opacity=".22"></path>
-                  </g>
-                </pattern>
-              </defs>
-              <rect width="100%" height="100%" fill="url(#leaf-border-_R_6nh_)"></rect>
-            </svg>
-          </div>
-          <div class="scene-transition haldi-dawn" aria-hidden="true">
-            <svg viewBox="0 0 560 270" fill="none" focusable="false">
-              <defs>
-                <radialGradient id="haldi-sun-glow">
-                  <stop stop-color="#fff3c9" stop-opacity=".85"></stop>
-                  <stop offset="1" stop-color="#ffe7a4" stop-opacity="0"></stop>
-                </radialGradient>
-              </defs>
-              <circle cx="280" cy="111" r="95" fill="url(#haldi-sun-glow)"></circle>
-              <circle cx="280" cy="111" r="32" fill="#ffefbc" opacity=".9"></circle>
-              <path d="M0 52Q280 182 560 52" stroke="#a9574a" stroke-width="1.5"></path>
-              <path d="M0 59Q280 154 560 59" stroke="#f7d58a" stroke-width="6" opacity=".8"></path>
-              <g class="haldi-bunting">
-                <path d="M91 88l21 6-14 17Z" fill="#c65367"></path>
-                <path d="M131 100l22 4-12 18Z" fill="#d99632"></path>
-                <path d="M173 109l22 3-11 19Z" fill="#d06458"></path>
-                <path d="M215 115l22 2-10 19Z" fill="#d89c38"></path>
-                <path d="M258 118h22l-11 19Z" fill="#bc5265"></path>
-                <path d="M302 117l22-2-9 20Z" fill="#d89c38"></path>
-                <path d="M344 112l22-3-8 20Z" fill="#c65367"></path>
-                <path d="M386 104l22-4-7 21Z" fill="#d99632"></path>
-                <path d="M427 94l21-6-5 21Z" fill="#d06458"></path>
-              </g>
-              <g stroke="#c58b3e" stroke-width="1">
-                <path d="M129 100v53M205 114v54M355 112v56M431 94v58"></path>
-              </g>
-              <g fill="#e1a332">
-                <circle cx="129" cy="126" r="3"></circle><circle cx="129" cy="145" r="3"></circle>
-                <circle cx="205" cy="140" r="3"></circle><circle cx="205" cy="160" r="3"></circle>
-                <circle cx="355" cy="139" r="3"></circle><circle cx="355" cy="160" r="3"></circle>
-                <circle cx="431" cy="122" r="3"></circle><circle cx="431" cy="144" r="3"></circle>
-              </g>
-              <g fill="#bd5367">
-                <path d="M129 152l-5 12h10Z"></path><path d="M205 167l-5 12h10Z"></path>
-                <path d="M355 167l-5 12h10Z"></path><path d="M431 151l-5 12h10Z"></path>
-              </g>
-            </svg>
-          </div>
-          <section id="event-3-details" class="event-story event-three-story">
-            <div class="event-content">
-              <div class="event-index reveal">
-                <span class="event-number">03</span><span class="event-eyebrow">STEP RIGHT UP. IT'S HALDI.</span>
-              </div>
-              <p class="event-lead reveal">Colour everywhere.<br />Joy in every corner.</p>
-              <h2 class="event-title reveal">
-                Turmeric,<br /><em>games &amp; giggles.</em>
-              </h2>
-              <p class="event-date reveal">29 JANUARY · 9:00 AM IST</p>
-
-              <p class="event-location reveal">
-                THE CELEBRATION COURTYARD
-              </p>
-
-              <p class="event-body reveal">
-                Archika tries to escape. She doesn't get far.<br />
-                Someone hands out the first pinch of haldi.<br />
-                The cousins are already running the games stall.
-              </p>
-
-              <p class="event-quote reveal">
-                Come hungry, come ready, come ready to be messy.
-              </p>
-
-              <p class="event-quote indian-wear reveal">
-                Wear your brightest yellows.<br />They won't stay clean for long.
-              </p>
-
-              <div class="art-full-width">
-                <img class="haldi-art" src="public/assets/haldi.png" alt="Family and friends celebrating haldi with the couple" />
-              </div>
-              <p class="blessing reveal">
-                Add a little haldi
-                <svg aria-hidden="true" class="flower-mark" viewBox="0 0 40 40" fill="none">
-                  <g fill="currentColor">
-                    <ellipse cx="20" cy="8" rx="4.3" ry="7"></ellipse>
-                    <ellipse cx="20" cy="32" rx="4.3" ry="7"></ellipse>
-                    <ellipse cx="8" cy="20" rx="7" ry="4.3"></ellipse>
-                    <ellipse cx="32" cy="20" rx="7" ry="4.3"></ellipse>
-                    <ellipse cx="11.5" cy="11.5" rx="4.3" ry="7" transform="rotate(-45 11.5 11.5)"></ellipse>
-                    <ellipse cx="28.5" cy="28.5" rx="4.3" ry="7" transform="rotate(-45 28.5 28.5)"></ellipse>
-                    <ellipse cx="28.5" cy="11.5" rx="4.3" ry="7" transform="rotate(45 28.5 11.5)"></ellipse>
-                    <ellipse cx="11.5" cy="28.5" rx="4.3" ry="7" transform="rotate(45 11.5 28.5)"></ellipse>
-                  </g>
-                  <circle cx="20" cy="20" r="4.2" fill="#80503A"></circle>
-                </svg>
-              </p>
-
-              <p class="event-quote reveal">
-                and a lot of laughter, please.
-              </p>
-            </div>
-          </section>
-        </section>  
-
-        <section class="event-four" id="event-4">
-          <svg class="event-flower-trail event-four-trail" aria-hidden="true" focusable="false">
-            <rect width="16" height="100%" fill="url(#family-trail-pattern)"></rect>
-          </svg>
-          <svg class="event-flower-trail event-four-trail-turn" viewBox="0 0 160 220" aria-hidden="true"
-            focusable="false">
-            <path d="M152 0C152 95 115 150 45 220" fill="none" stroke="#ad7440" stroke-width="1"></path>
-            <g fill="#c9802e">
-              <use href="#family-trail-flower" x="151" y="27"></use>
-              <use href="#family-trail-flower" x="148" y="53"></use>
-              <use href="#family-trail-flower" x="142" y="76"></use>
-              <use href="#family-trail-flower" x="134" y="98"></use>
-              <use href="#family-trail-flower" x="125" y="119"></use>
-              <use href="#family-trail-flower" x="113" y="140"></use>
-              <use href="#family-trail-flower" x="99" y="160"></use>
-              <use href="#family-trail-flower" x="83" y="179"></use>
-              <use href="#family-trail-flower" x="65" y="199"></use>
-              <use href="#family-trail-flower" x="45" y="220"></use>
-            </g>
-          </svg>
-          <div class="surface-ornaments surface-ornaments-dark" aria-hidden="true">
-            <svg class="paper-texture" aria-hidden="true" focusable="false">
-              <filter id="paper-grain-event-4" x="0" y="0" width="100%" height="100%">
-                <feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="2" stitchTiles="stitch">
-                </feTurbulence>
-                <feColorMatrix type="saturate" values="0"></feColorMatrix>
-                <feComponentTransfer>
-                  <feFuncA type="table" tableValues="0 .14"></feFuncA>
-                </feComponentTransfer>
-              </filter>
-              <rect width="100%" height="100%" fill="#fff" filter="url(#paper-grain-event-4)" opacity=".3"></rect>
-            </svg><svg class="leaf-border leaf-border-left" aria-hidden="true" focusable="false" width="16"
-              height="100%">
-              <defs>
-                <pattern id="leaf-border-event-4-left" width="16" height="62" patternUnits="userSpaceOnUse">
-                  <g fill="none">
-                    <path d="M8 0C16 6 16 14 8 20C0 14 0 6 8 0Z" stroke="#A77B5E" stroke-opacity=".42"></path>
-                    <path d="M8 2V18" stroke="#A77B5E" stroke-opacity=".28"></path>
-                    <path d="M8 31C15 36 15 44 8 49C1 44 1 36 8 31Z" stroke="#A77B5E" stroke-opacity=".42"></path>
-                    <path d="M8 33V47" stroke="#A77B5E" stroke-opacity=".28"></path>
-                    <path d="M8 20V31M8 49V62" stroke="#A77B5E" stroke-opacity=".22"></path>
-                  </g>
-                </pattern>
-              </defs>
-              <rect width="100%" height="100%" fill="url(#leaf-border-event-4-left)"></rect>
-            </svg><svg class="leaf-border leaf-border-right" aria-hidden="true" focusable="false" width="16"
-              height="100%">
-              <defs>
-                <pattern id="leaf-border-event-4-right" width="16" height="62" patternUnits="userSpaceOnUse">
-                  <g fill="none">
-                    <path d="M8 0C16 6 16 14 8 20C0 14 0 6 8 0Z" stroke="#A77B5E" stroke-opacity=".42"></path>
-                    <path d="M8 2V18" stroke="#A77B5E" stroke-opacity=".28"></path>
-                    <path d="M8 31C15 36 15 44 8 49C1 44 1 36 8 31Z" stroke="#A77B5E" stroke-opacity=".42"></path>
-                    <path d="M8 33V47" stroke="#A77B5E" stroke-opacity=".28"></path>
-                    <path d="M8 20V31M8 49V62" stroke="#A77B5E" stroke-opacity=".22"></path>
-                  </g>
-                </pattern>
-              </defs>
-              <rect width="100%" height="100%" fill="url(#leaf-border-event-4-right)"></rect>
-            </svg>
-          </div>
-          <div class="scene-transition wedding-dusk" aria-hidden="true">
-            <svg viewBox="0 0 560 270" fill="none" focusable="false">
-              <defs>
-                <radialGradient id="wedding-moon-glow">
-                  <stop stop-color="#fff4d8" stop-opacity=".52"></stop>
-                  <stop offset="1" stop-color="#fff4d8" stop-opacity="0"></stop>
-                </radialGradient>
-              </defs>
-              <circle cx="280" cy="155" r="74" fill="url(#wedding-moon-glow)"></circle>
-              <circle cx="280" cy="155" r="22" fill="#f8ecd0"></circle>
-              <g class="wedding-stars" fill="#f7e9c9">
-                <circle cx="147" cy="132" r="1.3"></circle><circle cx="195" cy="178" r="1"></circle>
-                <circle cx="232" cy="112" r="1.2"></circle><circle cx="328" cy="105" r="1"></circle>
-                <circle cx="371" cy="180" r="1.2"></circle><circle cx="418" cy="128" r="1.3"></circle>
-                <path d="M181 106q1 5 6 6-5 1-6 6-1-5-6-6 5-1 6-6ZM382 148q1 5 6 6-5 1-6 6-1-5-6-6 5-1 6-6Z"></path>
-              </g>
-              <path d="M0 20Q133 18 280 69Q427 18 560 20" stroke="#f6e8cd" stroke-width="2" opacity=".8"></path>
-              <path d="M0 20Q117 87 280 69Q145 106 34 56Z" fill="#f5e9d1" opacity=".72"></path>
-              <path d="M560 20Q443 87 280 69Q415 106 526 56Z" fill="#f5e9d1" opacity=".72"></path>
-              <path d="M0 20Q132 35 280 69Q428 35 560 20" stroke="#c9aa78" stroke-width="1"></path>
-              <g stroke="#ead7ad" stroke-width="1" opacity=".85">
-                <path d="M103 43v49M170 58v45M390 58v45M457 43v49"></path>
-              </g>
-              <g fill="#f2e3bf">
-                <circle cx="103" cy="94" r="3"></circle><circle cx="170" cy="105" r="3"></circle>
-                <circle cx="390" cy="105" r="3"></circle><circle cx="457" cy="94" r="3"></circle>
-              </g>
-            </svg>
-          </div>
-          <section id="event-4-details" class="event-story event-four-story">
-            <div class="event-content">
-              <div class="event-index reveal">
-                <span class="event-number">04</span><span class="event-eyebrow">THE EVENING WE'VE BEEN DREAMING
-                  OF</span>
-              </div>
-              <p class="event-lead reveal">One quiet breath. One hand to hold.</p>
-              <h2 class="event-title reveal">
-                Two families.<br /><em>One beginning.</em>
-              </h2>
-              <p class="event-date reveal">29 JANUARY · 7:00 PM IST</p>
-
-              <p class="event-location reveal">
-                THE ROYAL WEDDING COURTYARD
-              </p>
-
-              <p class="event-body reveal">
-                Before the vows, a soft squeeze of the hand.<br />A look
-                towards our parents.<br />And all of you, gathered close, as
-                we begin.
-              </p>
-
-              <p class="event-quote reveal">
-                We have been loved all our lives,<br />and now we pass that
-                love on.
-              </p>
-
-              <p class="event-quote indian-wear reveal">
-                Indian festive attire. Dinner to follow.
-              </p>
-
-              <div class="art-full-width">
-                <img class="mandap-art" src="public/assets/mandap.png" alt="A couple beneath a flower-draped wedding mandap" />
-              </div>
-              <p class="blessing reveal">
-                Bring a little love,
-                <svg aria-hidden="true" class="flower-mark" viewBox="0 0 40 40" fill="none">
-                  <g fill="currentColor">
-                    <ellipse cx="20" cy="8" rx="4.3" ry="7"></ellipse>
-                    <ellipse cx="20" cy="32" rx="4.3" ry="7"></ellipse>
-                    <ellipse cx="8" cy="20" rx="7" ry="4.3"></ellipse>
-                    <ellipse cx="32" cy="20" rx="7" ry="4.3"></ellipse>
-                    <ellipse cx="11.5" cy="11.5" rx="4.3" ry="7" transform="rotate(-45 11.5 11.5)"></ellipse>
-                    <ellipse cx="28.5" cy="28.5" rx="4.3" ry="7" transform="rotate(-45 28.5 28.5)"></ellipse>
-                    <ellipse cx="28.5" cy="11.5" rx="4.3" ry="7" transform="rotate(45 28.5 11.5)"></ellipse>
-                    <ellipse cx="11.5" cy="28.5" rx="4.3" ry="7" transform="rotate(45 11.5 28.5)"></ellipse>
-                  </g>
-                  <circle cx="20" cy="20" r="4.2" fill="#80503A"></circle>
-                </svg>
-              </p>
-
-              <p class="event-quote reveal">
-                and a blessing for the life we're about to begin.
-              </p>
-            </div>
-          </section>
-        </section>
-
-        </div>
-        <section class="closing-note">
-          <svg class="paper-texture" aria-hidden="true" focusable="false">
-            <filter id="paper-grain-_R_oh_" x="0" y="0" width="100%" height="100%">
-              <feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="2" stitchTiles="stitch"></feTurbulence>
-              <feColorMatrix type="saturate" values="0"></feColorMatrix>
-              <feComponentTransfer>
-                <feFuncA type="table" tableValues="0 .14"></feFuncA>
-              </feComponentTransfer>
-            </filter>
-            <rect width="100%" height="100%" fill="#fff" filter="url(#paper-grain-_R_oh_)" opacity=".3"></rect>
-          </svg>
-          <svg class="farewell-transition" viewBox="0 0 560 250" fill="none" aria-hidden="true" focusable="false">
-            <defs>
-              <radialGradient id="farewell-star-glow">
-                <stop stop-color="#f8ecd0" stop-opacity=".55"></stop>
-                <stop offset="1" stop-color="#f8ecd0" stop-opacity="0"></stop>
-              </radialGradient>
-              <g id="farewell-sparkle">
-                <path d="M0-9C.8-3.5 2-1.2 7 0C2 1.2.8 3.5 0 9C-.8 3.5-2 1.2-7 0C-2-1.2-.8-3.5 0-9Z"></path>
-              </g>
-              <linearGradient id="farewell-meteor-tail" x1="-65" y1="-26" x2="0" y2="0" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#f8ecd0" stop-opacity="0"></stop>
-                <stop offset="1" stop-color="#fff5da"></stop>
-              </linearGradient>
-              <g id="farewell-meteor">
-                <path d="M-65-26 0 0" stroke="url(#farewell-meteor-tail)" stroke-width="1.5" stroke-linecap="round"></path>
-                <circle r="1.8" fill="#fff5da"></circle>
-              </g>
-            </defs>
-            <g fill="#f2e7d0">
-              <circle cx="27" cy="30" r="1.2" opacity=".5"></circle><circle cx="74" cy="23" r="1.6" opacity=".7"></circle>
-              <circle cx="115" cy="48" r="1.1" opacity=".5"></circle><circle cx="157" cy="24" r="1.5" opacity=".7"></circle>
-              <circle cx="205" cy="48" r="1.2" opacity=".55"></circle><circle cx="248" cy="20" r="1.5" opacity=".6"></circle>
-              <circle cx="304" cy="31" r="1.2" opacity=".55"></circle><circle cx="353" cy="19" r="1.5" opacity=".7"></circle>
-              <circle cx="400" cy="45" r="1.1" opacity=".55"></circle><circle cx="454" cy="22" r="1.6" opacity=".7"></circle>
-              <circle cx="515" cy="35" r="1.2" opacity=".55"></circle><circle cx="42" cy="93" r="1.5" opacity=".65"></circle>
-              <circle cx="95" cy="111" r="1.1" opacity=".5"></circle><circle cx="145" cy="78" r="1.7" opacity=".7"></circle>
-              <circle cx="192" cy="113" r="1.2" opacity=".55"></circle><circle cx="232" cy="90" r="1.5" opacity=".65"></circle>
-              <circle cx="325" cy="100" r="1.3" opacity=".55"></circle><circle cx="372" cy="84" r="1.6" opacity=".7"></circle>
-              <circle cx="427" cy="116" r="1.2" opacity=".5"></circle><circle cx="482" cy="90" r="1.7" opacity=".65"></circle>
-              <circle cx="531" cy="107" r="1.1" opacity=".5"></circle><circle cx="62" cy="163" r="1.2" opacity=".5"></circle>
-              <circle cx="112" cy="189" r="1.6" opacity=".6"></circle><circle cx="163" cy="153" r="1.2" opacity=".55"></circle>
-              <circle cx="213" cy="193" r="1.4" opacity=".55"></circle><circle cx="258" cy="164" r="1.1" opacity=".5"></circle>
-              <circle cx="306" cy="190" r="1.4" opacity=".6"></circle><circle cx="352" cy="157" r="1.2" opacity=".55"></circle>
-              <circle cx="400" cy="197" r="1.6" opacity=".6"></circle><circle cx="454" cy="159" r="1.2" opacity=".5"></circle>
-              <circle cx="510" cy="190" r="1.5" opacity=".6"></circle><circle cx="32" cy="220" r="1" opacity=".35"></circle>
-              <circle cx="175" cy="225" r="1" opacity=".4"></circle><circle cx="281" cy="228" r="1.2" opacity=".4"></circle>
-              <circle cx="379" cy="226" r="1" opacity=".35"></circle><circle cx="525" cy="228" r="1" opacity=".35"></circle>
-              <circle cx="48" cy="51" r="1" opacity=".55"></circle><circle cx="91" cy="42" r="1.3" opacity=".65"></circle>
-              <circle cx="133" cy="13" r="1" opacity=".5"></circle><circle cx="181" cy="37" r="1.4" opacity=".7"></circle>
-              <circle cx="226" cy="12" r="1.1" opacity=".55"></circle><circle cx="267" cy="48" r="1.2" opacity=".65"></circle>
-              <circle cx="330" cy="13" r="1" opacity=".5"></circle><circle cx="380" cy="37" r="1.3" opacity=".6"></circle>
-              <circle cx="425" cy="14" r="1.1" opacity=".55"></circle><circle cx="479" cy="45" r="1.3" opacity=".65"></circle>
-              <circle cx="540" cy="23" r="1" opacity=".5"></circle><circle cx="20" cy="67" r="1.2" opacity=".6"></circle>
-              <circle cx="69" cy="76" r="1" opacity=".55"></circle><circle cx="125" cy="99" r="1.3" opacity=".7"></circle>
-              <circle cx="176" cy="67" r="1.1" opacity=".55"></circle><circle cx="212" cy="80" r="1" opacity=".55"></circle>
-              <circle cx="260" cy="73" r="1.2" opacity=".6"></circle><circle cx="296" cy="62" r="1.1" opacity=".55"></circle>
-              <circle cx="343" cy="78" r="1" opacity=".6"></circle><circle cx="392" cy="102" r="1.3" opacity=".65"></circle>
-              <circle cx="461" cy="76" r="1" opacity=".55"></circle><circle cx="508" cy="68" r="1.4" opacity=".65"></circle>
-              <circle cx="25" cy="125" r="1.1" opacity=".55"></circle><circle cx="80" cy="143" r="1.2" opacity=".6"></circle>
-              <circle cx="123" cy="137" r="1" opacity=".5"></circle><circle cx="179" cy="131" r="1.3" opacity=".65"></circle>
-              <circle cx="223" cy="143" r="1.1" opacity=".55"></circle><circle cx="250" cy="128" r="1" opacity=".5"></circle>
-              <circle cx="307" cy="135" r="1.2" opacity=".6"></circle><circle cx="337" cy="124" r="1.1" opacity=".55"></circle>
-              <circle cx="390" cy="130" r="1" opacity=".5"></circle><circle cx="444" cy="135" r="1.3" opacity=".65"></circle>
-              <circle cx="526" cy="145" r="1.1" opacity=".55"></circle><circle cx="41" cy="193" r="1.1" opacity=".5"></circle>
-              <circle cx="86" cy="210" r="1" opacity=".45"></circle><circle cx="137" cy="172" r="1.3" opacity=".6"></circle>
-              <circle cx="193" cy="169" r="1.1" opacity=".55"></circle><circle cx="237" cy="214" r="1" opacity=".45"></circle>
-              <circle cx="281" cy="180" r="1.2" opacity=".55"></circle><circle cx="329" cy="211" r="1.1" opacity=".5"></circle>
-              <circle cx="380" cy="177" r="1.2" opacity=".6"></circle><circle cx="430" cy="180" r="1" opacity=".5"></circle>
-              <circle cx="478" cy="211" r="1.2" opacity=".5"></circle><circle cx="542" cy="176" r="1.1" opacity=".55"></circle>
-            </g>
-            <g class="farewell-stars farewell-stars-soft" fill="#f2e7d0">
-              <circle cx="8" cy="43" r=".8"></circle><circle cx="56" cy="12" r="1"></circle>
-              <circle cx="101" cy="20" r=".7"></circle><circle cx="145" cy="56" r=".8"></circle>
-              <circle cx="186" cy="11" r=".9"></circle><circle cx="240" cy="57" r=".7"></circle>
-              <circle cx="285" cy="17" r=".9"></circle><circle cx="318" cy="50" r=".7"></circle>
-              <circle cx="363" cy="53" r="1"></circle><circle cx="413" cy="72" r=".8"></circle>
-              <circle cx="488" cy="16" r=".9"></circle><circle cx="551" cy="60" r=".7"></circle>
-              <circle cx="37" cy="151" r=".8"></circle><circle cx="83" cy="94" r=".9"></circle>
-              <circle cx="153" cy="119" r=".7"></circle><circle cx="202" cy="97" r=".8"></circle>
-              <circle cx="243" cy="107" r=".7"></circle><circle cx="290" cy="85" r="1"></circle>
-              <circle cx="352" cy="111" r=".8"></circle><circle cx="408" cy="152" r=".7"></circle>
-              <circle cx="472" cy="119" r="1"></circle><circle cx="550" cy="132" r=".8"></circle>
-              <circle cx="13" cy="185" r=".7"></circle><circle cx="73" cy="181" r=".9"></circle>
-              <circle cx="149" cy="226" r=".7"></circle><circle cx="190" cy="204" r=".8"></circle>
-              <circle cx="229" cy="172" r=".9"></circle><circle cx="271" cy="207" r=".7"></circle>
-              <circle cx="318" cy="156" r=".8"></circle><circle cx="361" cy="205" r=".9"></circle>
-              <circle cx="414" cy="222" r=".7"></circle><circle cx="466" cy="187" r=".8"></circle>
-              <circle cx="501" cy="231" r=".7"></circle><circle cx="552" cy="207" r=".9"></circle>
-            </g>
-            <g class="farewell-stars">
-              <circle cx="278" cy="112" r="38" fill="url(#farewell-star-glow)"></circle>
-              <circle cx="104" cy="65" r="25" fill="url(#farewell-star-glow)"></circle>
-              <circle cx="435" cy="68" r="25" fill="url(#farewell-star-glow)"></circle>
-              <g fill="#f8ecd0">
-                <use href="#farewell-sparkle" transform="translate(278 112) scale(1.5)"></use>
-                <use href="#farewell-sparkle" transform="translate(104 65) scale(.8)"></use>
-                <use href="#farewell-sparkle" transform="translate(435 68) scale(.8)"></use>
-                <use href="#farewell-sparkle" transform="translate(368 144) scale(.65)"></use>
-              </g>
-            </g>
-            <g class="farewell-stars farewell-stars-soft" fill="#e6c982">
-              <use href="#farewell-sparkle" transform="translate(61 137) scale(.55)"></use>
-              <use href="#farewell-sparkle" transform="translate(169 179) scale(.7)"></use>
-              <use href="#farewell-sparkle" transform="translate(218 62) scale(.55)"></use>
-              <use href="#farewell-sparkle" transform="translate(336 57) scale(.65)"></use>
-              <use href="#farewell-sparkle" transform="translate(485 150) scale(.6)"></use>
-              <use href="#farewell-sparkle" transform="translate(132 205) scale(.45)"></use>
-              <use href="#farewell-sparkle" transform="translate(331 180) scale(.45)"></use>
-              <use href="#farewell-sparkle" transform="translate(519 74) scale(.45)"></use>
-            </g>
-            <g transform="translate(65 35)">
-              <g class="farewell-shooting-star"><use href="#farewell-meteor"></use></g>
-            </g>
-            <g transform="translate(330 40)">
-              <g class="farewell-shooting-star farewell-shooting-star-second"><use href="#farewell-meteor"></use></g>
-            </g>
-            <g transform="translate(190 125)">
-              <g class="farewell-shooting-star farewell-shooting-star-third"><use href="#farewell-meteor"></use></g>
-            </g>
-          </svg>
-          <p class="closing-lead reveal">Long after the last goodbye,</p>
-          <h2 class="closing-title reveal">
-            We'll look back and smile,<br /><em>"Do you remember that night?"</em>
-          </h2>
-          <p class="closing-copy reveal">
-            The chai. The joyful, clumsy dancing.<br />The embraces that lingered a little
-            longer.<br />That is the wedding we dream of.
-          </p>
-        </section>
-
-        <form class="rsvp-card">
-          <svg class="paper-texture" aria-hidden="true" focusable="false">
-            <filter id="paper-grain-_R_2ph_" x="0" y="0" width="100%" height="100%">
-              <feTurbulence type="fractalNoise" baseFrequency=".28" numOctaves="3" stitchTiles="stitch"></feTurbulence>
-              <feColorMatrix type="saturate" values="0"></feColorMatrix>
-              <feComponentTransfer>
-                <feFuncA type="table" tableValues="0 .32"></feFuncA>
-              </feComponentTransfer>
-            </filter>
-            <rect width="100%" height="100%" fill="#fff" filter="url(#paper-grain-_R_2ph_)" opacity=".45"></rect>
-          </svg>
-          <p class="rsvp-kicker">A LITTLE NOTE IN REPLY</p>
-          <h2>Will you join us?</h2>
-          <p class="rsvp-intro">
-            Near or far,<br />we're thankful you're part of our story.
-          </p>
-          <fieldset class="reply-options">
-            <legend class="sr-only">Choose your response</legend>
-            <label class="reply-option"><input type="radio" name="reply" value="With all my heart." /><span
-                class="reply-copy"><span class="reply-title">With all my heart.</span><span
-                  class="reply-subtitle">Gladly accepts</span></span></label><label class="reply-option"><input
-                type="radio" name="reply" value="With you in spirit." /><span class="reply-copy"><span
-                  class="reply-title">With you in spirit.</span><span class="reply-subtitle">Sending love from
-                  afar</span></span></label>
-          </fieldset>
-          <button class="preview-button" type="submit">
-            <span>Send us your reply</span><i class="fa fa-arrow-up arrow-diagonal" aria-hidden="true"></i>
-          </button>
-          <p class="form-message" role="alert" hidden>Please choose a response first.</p>
-          <p class="response-result" id="response-result" tabindex="-1" role="status"></p>
-        </form>
-        <div hidden class="dialog-scrim guest-scrim" role="presentation">
-          <section class="guest-dialog" role="dialog" aria-modal="true" aria-labelledby="guest-title">
-            <button type="button" class="guest-close" aria-label="Close guest details">×</button>
-            <p class="rsvp-kicker">A LITTLE NOTE IN REPLY</p>
-            <span class="guest-flourish" aria-hidden="true">✦</span>
-            <h2 id="guest-title">A little about you</h2>
-            <p class="guest-intro">A few little details, so we know who is writing.</p>
-            <form class="guest-form">
-              <label for="guest-name">Your name</label>
-              <input id="guest-name" name="name" type="text" autocomplete="name" maxlength="100" pattern=".*\S.*" required>
-
-              <label for="guest-phone">Mobile number</label>
-              <input id="guest-phone" name="phone" type="tel" autocomplete="tel" maxlength="25" required>
-
-              <label for="guest-count">Number of guests</label>
-              <input id="guest-count" name="guests" type="number" min="0" step="1" inputmode="numeric" required aria-describedby="guest-count-help">
-              <small id="guest-count-help">Include yourself if attending; enter 0 if not.</small>
-
-              <fieldset class="guest-dates" aria-describedby="guest-dates-help guest-dates-error">
-                <legend>Which days will you join us?</legend>
-                <div class="guest-date-options">
-                  <label class="guest-date">
-                    <input type="checkbox" name="dates" value="28 January 2027">
-                    <span><strong>28 JAN</strong><small>Thursday</small></span>
-                  </label>
-                  <label class="guest-date">
-                    <input type="checkbox" name="dates" value="29 January 2027">
-                    <span><strong>29 JAN</strong><small>Friday</small></span>
-                  </label>
-                </div>
-                <small id="guest-dates-help">Choose one or both, or leave blank if you can't join us.</small>
-                <p id="guest-dates-error" class="guest-error" role="alert" hidden>Please choose at least one date.</p>
-              </fieldset>
-
-              <button class="preview-button" type="submit"><span>Continue to WhatsApp</span><i class="fa fa-arrow-up arrow-diagonal" aria-hidden="true"></i></button>
-              <p class="guest-error" role="alert" hidden>WhatsApp could not open automatically. <a class="guest-fallback" target="_blank" rel="noopener noreferrer">Open your reply in WhatsApp</a>.</p>
-            </form>
-          </section>
-        </div>
-        <div hidden class="dialog-scrim reply-scrim" role="presentation">
-          <section class="reply-preview" role="dialog" aria-modal="true" aria-labelledby="preview-title">
-            <span class="reply-seal" aria-hidden="true">✦</span>
-            <p class="rsvp-kicker">A LITTLE NOTE IN REPLY</p>
-            <h2 id="preview-title">Thank you.</h2>
-            <p>Your reply is ready in WhatsApp. Please press Send there to share it with us.</p>
-            <button type="button" class="preview-close">Close</button>
-          </section>
-        </div>
-        <div hidden class="dialog-scrim event-details-scrim" role="presentation">
-          <section class="event-details" role="dialog" aria-modal="true" aria-labelledby="details-title">
-            <svg class="paper-texture" aria-hidden="true" focusable="false">
-              <filter id="paper-grain-details" x="0" y="0" width="100%" height="100%">
-                <feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="2" stitchTiles="stitch">
-                </feTurbulence>
-                <feColorMatrix type="saturate" values="0"></feColorMatrix>
-                <feComponentTransfer>
-                  <feFuncA type="table" tableValues="0 .14"></feFuncA>
-                </feComponentTransfer>
-              </filter>
-              <rect width="100%" height="100%" fill="#fff" filter="url(#paper-grain-details)" opacity=".3"></rect>
-            </svg>
-            <button type="button" class="details-close" aria-label="Close event details">
-              <span aria-hidden="true">✕</span>
+            <button type="button" class="intro-curtain" data-intro aria-label="Open the invitation" hidden>
+                <span class="curtain-reveal" aria-hidden="true">
+                    <span>Archika</span><span class="curtain-ampersand">&amp;</span><span>Dipesh</span>
+                </span>
+                <span class="curtain-panel curtain-panel--left"></span>
+                <span class="curtain-panel curtain-panel--right"></span>
+                <span class="curtain-hint"><span class="curtain-dot"></span>Tap the curtain to open</span>
             </button>
-            <header class="details-header">
-              <!-- <p class="details-monogram" aria-hidden="true">a <em>&amp;</em> d</p> -->
-              <h2 id="details-title">When <em>&amp;</em> where</h2>
-            </header>
 
-            <div class="details-events">
-              <div class="details-day">
-                <p class="details-day-label">Thursday -<span>28 January 2027</span></p>
-                <div class="details-event">
-                  <h3>Mehendi</h3>
-                  <p class="details-event-time">01:00 PM</p>
-                  <p class="details-event-location">The Skyview Terrace</p>
-                </div>
-                <div class="details-event">
-                  <h3>Sangeet</h3>
-                  <p class="details-event-time">07:00 PM</p>
-                  <p class="details-event-location">The Moonlight Mehfil</p>
-                </div>
-              </div>
-
-              <div class="details-day">
-                <p class="details-day-label">Friday -<span>29 January 2027</span></p>
-                <div class="details-event">
-                  <h3>Haldi</h3>
-                  <p class="details-event-time">09:00 AM</p>
-                  <p class="details-event-location">The Celebration Courtyard</p>
-                </div>
-                <div class="details-event">
-                  <h3>Wedding</h3>
-                  <p class="details-event-time">07:00 PM</p>
-                  <p class="details-event-location">The Royal Wedding Courtyard</p>
-                </div>
-              </div>
-            </div>
-
-            <div class="details-venue">
-              <div>
-                <p class="details-venue-kicker">The venue</p>
-                <p class="details-venue-name">Ridhi Resorts</p>
-                <p>Mansarovar Extension, Jaipur</p>
-              </div>
-              <a class="details-directions" href="https://maps.app.goo.gl/Y41QUBXTGUwPNX2LA" target="_blank" rel="noopener noreferrer" aria-label="Get directions to Ridhi Resorts on Google Maps">
-                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                  <path d="M21 3 3 11l7 3 3 7 8-18Z"></path>
-                  <path d="m10 14 4-4"></path>
-                </svg>
-              </a>
-            </div>
-
-            <a class="details-action" href="public/assets/wedding-celebrations.ics" download>Add all events to calendar <i class="fa fa-arrow-up arrow-diagonal" aria-hidden="true"></i></a>
-            <p class="details-calendar-note">Four events · Unlimited Stories · Unforgettable Memories</p>
-          </section>
         </div>
-        <footer class="invitation-footer">
-          <svg class="paper-texture" aria-hidden="true" focusable="false">
-            <filter id="paper-grain-_R_qh_" x="0" y="0" width="100%" height="100%">
-              <feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="2" stitchTiles="stitch"></feTurbulence>
-              <feColorMatrix type="saturate" values="0"></feColorMatrix>
-              <feComponentTransfer>
-                <feFuncA type="table" tableValues="0 .14"></feFuncA>
-              </feComponentTransfer>
-            </filter>
-            <rect width="100%" height="100%" fill="#fff" filter="url(#paper-grain-_R_qh_)" opacity=".3"></rect>
-          </svg>
-          <div class="event-location">
-            <h2 class="footer-location-name">Ridhi Resorts</h2>
-            <p class="footer-location-address">Mansarovar Extension, Jaipur</p>
-            <a class="footer-location-link" href="https://maps.app.goo.gl/Y41QUBXTGUwPNX2LA" target="_blank" rel="noopener noreferrer" aria-label="Get directions to Ridhi Resorts on Google Maps">
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                <path d="M21 3 3 11l7 3 3 7 8-18Z"></path>
-                <path d="m10 14 4-4"></path>
-              </svg>
-            </a>
-          </div>
-        </footer>
-        <div class="brand-end">
-          <p>Padharo Sa</p>
-          <span>A WEDDING AT HOME</span>
-        </div>
-      </main>
-    </div>
-    <div class="floating-controls">
-      <div class="floating-left">
-        <button class="sound-button" type="button" aria-label="Play invitation music" aria-pressed="false">
-          <svg class="sound-mute" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <path d="M4 9v6h4l5 4V5L8 9H4Z"></path>
-            <path d="m17 9 4 6m0-6-4 6"></path>
-          </svg>
-          <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i></span>
-        </button>
-        <button class="scroll-top-button" type="button" aria-label="Scroll to top" hidden>
-          <i class="fa fa-arrow-up" aria-hidden="true"></i>
-        </button>
-      </div>
-      <div class="floating-right">
-        <button class="details-button" type="button" aria-label="Open event details">
-        <svg aria-hidden="true" class="flower-mark" viewBox="0 0 40 40" fill="none">
-          <g fill="currentColor">
-            <ellipse cx="20" cy="8" rx="4.3" ry="7"></ellipse>
-            <ellipse cx="20" cy="32" rx="4.3" ry="7"></ellipse>
-            <ellipse cx="8" cy="20" rx="7" ry="4.3"></ellipse>
-            <ellipse cx="32" cy="20" rx="7" ry="4.3"></ellipse>
-            <ellipse cx="11.5" cy="11.5" rx="4.3" ry="7" transform="rotate(-45 11.5 11.5)"></ellipse>
-            <ellipse cx="28.5" cy="28.5" rx="4.3" ry="7" transform="rotate(-45 28.5 28.5)"></ellipse>
-            <ellipse cx="28.5" cy="11.5" rx="4.3" ry="7" transform="rotate(45 28.5 11.5)"></ellipse>
-            <ellipse cx="11.5" cy="28.5" rx="4.3" ry="7" transform="rotate(45 11.5 28.5)"></ellipse>
-          </g>
-          <circle cx="20" cy="20" r="4.2" fill="#80503A"></circle>
-        </svg>
-        </button>
-      </div>
     </div>
 
-    <audio src="public/assets/invitation-audio.mp3" loop="" preload="none"></audio><span class="sr-only music-status" aria-live="polite"></span>
-  </div>
-  <script src="public/js/script.js"></script>
+
+    <div class="audio-mount" data-audio-mount="" hidden=""><audio preload="auto"
+            src="all-invite/gulmohar-reverie/resources/audio-sunehra.mp3" loop=""></audio></div>
+    <p class="invite-status" role="status" aria-live="polite"></p>
+
+
+    <nav id="sample-navigation" aria-label="Sample navigation"
+        style="position: fixed; top: 14px; left: 14px; z-index: 99990; display: flex; gap: 8px; max-width: calc(-90px + 100vw); flex-wrap: wrap;">
+        <a href="/wedding-website-invite/easy/"
+            style="padding: 10px 14px; border-radius: 999px; font: 600 12px / 1.2 Arial; text-decoration: none; border: 1px solid rgb(221, 205, 192); background: rgb(255, 249, 239); color: rgb(98, 41, 55); box-shadow: rgba(55, 16, 32, 0.08) 0px 5px 20px;">←
+            Back to samples</a><a
+            href="https://wa.me/919183404002?text=Hi%20LoveSolutions!%20I%20like%20Gulmohar%20Reverie.%20Please%20help%20me%20with%20the%20next%20steps.%20Design%3A%20https%3A%2F%2Fwww.lovesolutions.in%2Fwedding-website-invite%2Fdesigns%2Fgulmohar-reverie%2F%3Freligion%3Dhindu"
+            target="_blank" rel="noopener noreferrer"
+            style="padding: 10px 14px; border-radius: 999px; font: 600 12px / 1.2 Arial; text-decoration: none; border: 1px solid rgb(221, 205, 192); background: rgb(142, 40, 61); color: rgb(255, 249, 239); box-shadow: rgba(55, 16, 32, 0.08) 0px 5px 20px;">Choose
+            design ↗︎</a></nav>
+    <dialog id="ls-rsvp-dialog" class="ls-rsvp" aria-labelledby="ls-rsvp-title"><button type="button" class="ls-close"
+            aria-label="Close RSVP form">×</button>
+        <h2 id="ls-rsvp-title">Confirm Your Attendance</h2>
+        <p>RSVP delivery has not been configured. Please contact the couple directly.</p>
+        <form><label>Name<input type="text" name="guestName" placeholder="Your full name"
+                    required=""></label><label>Number<input type="tel" name="mobileNumber"
+                    placeholder="Your phone number" required="" pattern="[\+0-9 \(\)\-]{8,20}"></label><label>Number of
+                guests<input type="number" name="familyGuestCount" placeholder="1" required=""
+                    min="1"></label><label>Message for the couple<textarea name="message"
+                    placeholder="Share your wishes for the couple" required=""></textarea></label>
+            <p role="alert" class="ls-error"></p><button type="submit">Send RSVP</button>
+        </form>
+    </dialog>
 </body>
+
 
 </html>
