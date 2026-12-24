@@ -58,7 +58,6 @@
         const cardWidth = Math.min(760, Math.max(300, (deviceHeight / scale - 445) * 430 / 786));
         scene.style.setProperty("--wardrobe-card-width", `${cardWidth}px`);
         scene.style.setProperty("--wardrobe-track-padding", `${(1080 - cardWidth) / 2}px`);
-        scene.style.setProperty("--wardrobe-gallery-top", `${-y / scale + 80}px`);
         scene.style.setProperty("--wardrobe-control-size", `${Math.max(124, 44 / scale)}px`);
       }
     }
@@ -85,9 +84,9 @@
       fade = null;
     }
     clearTimeout(arrivalTimer);
-    device.querySelectorAll(".blessing-petal").forEach((element) => element.remove());
+    device.querySelectorAll(".blessing-petal, .haldi-cloud").forEach((element) => element.remove());
     scenes.forEach((scene, index) => {
-      scene.classList.remove("is-arriving", "is-gesturing");
+      scene.classList.remove("is-arriving", "is-gesturing", "is-haldi-applied");
       scene.style.removeProperty("z-index");
       if (index !== current) {
         scene.classList.remove("is-mounted", "is-live");
@@ -112,11 +111,19 @@
     }
   }
 
+  function showHaldiGradient(scene) {
+    const frame = scene.querySelector(".scene__frame");
+    const cloud = document.createElement("span");
+    cloud.className = "haldi-cloud";
+    cloud.setAttribute("aria-hidden", "true");
+    frame.append(cloud);
+  }
+
   function startGesture(scene) {
     scene.classList.add("is-gesturing");
     switch (scene.dataset.scene) {
       case "cover":
-        return 800;
+        return 1450;
       case "names":
         return 650;
       case "mayra-mehendi":
@@ -124,7 +131,8 @@
       case "cocktail":
         return 650;
       case "haldi":
-        return 1650;
+        showHaldiGradient(scene);
+        return 1800;
       case "wedding":
         showerPetals(scene);
         return 1800;
@@ -156,10 +164,17 @@
     const scene = scenes[index];
     const loading = loadScene(scene);
 
-    if (withGesture && !reducedMotion.matches) {
-      const duration = startGesture(previous);
-      await wait(duration);
-      if (token !== request) return;
+    if (withGesture) {
+      if (!reducedMotion.matches) {
+        const duration = startGesture(previous);
+        await wait(duration);
+        if (token !== request) return;
+      }
+      if (previous.dataset.scene === "haldi") {
+        previous.classList.add("is-haldi-applied");
+        await wait(reducedMotion.matches ? 1600 : 2400);
+        if (token !== request) return;
+      }
     }
 
     await loading;
@@ -175,10 +190,12 @@
     updateNavigation(scene);
 
     if (!reducedMotion.matches) {
-      fade = scene.animate([{ opacity: 0 }, { opacity: 1 }], {
-        duration: 850,
-        easing: "ease-in-out",
-        fill: "forwards"
+      const turn = { outgoing: previous, incoming: scene, animation: null };
+      if (withGesture && previous.dataset.scene === "names" && scene.dataset.scene === "mayra-mehendi") {
+        viewport.dispatchEvent(new CustomEvent("invite:page-turn", { detail: turn }));
+      }
+      fade = turn.animation || scene.animate([{ opacity: 0 }, { opacity: 1 }], {
+        duration: 1150, easing: "ease-in-out", fill: "forwards"
       });
       try {
         await fade.finished;
@@ -191,9 +208,9 @@
       fade = null;
     }
 
-    previous.classList.remove("is-mounted", "is-live", "is-gesturing");
+    previous.classList.remove("is-mounted", "is-live", "is-gesturing", "is-haldi-applied");
     previous.style.removeProperty("z-index");
-    previous.querySelectorAll(".blessing-petal").forEach((petal) => petal.remove());
+    previous.querySelectorAll(".blessing-petal, .haldi-cloud").forEach((effect) => effect.remove());
     scene.style.removeProperty("z-index");
     arrivalTimer = setTimeout(() => scene.classList.remove("is-arriving"), reducedMotion.matches ? 0 : 1500);
     if (scenes[current + 1]) loadScene(scenes[current + 1]);
@@ -334,7 +351,7 @@
       }
 
       const cloth = fabricWidth(tieY);
-      if (cloth > 1 && gather > .55 && release < 1) {
+      if (cloth > 1 && progress > 0 && release < 1) {
         const y = height * tieY;
         const bandHeight = Math.max(pixelRatio, height * .007);
         const band = context.createLinearGradient(0, y - bandHeight, 0, y + bandHeight);
@@ -343,7 +360,7 @@
         band.addColorStop(.68, "#c5d2b9");
         band.addColorStop(1, "#9fae96");
         context.save();
-        context.globalAlpha = .85 * smooth((gather - .55) / .35);
+        context.globalAlpha = .85 * smooth(progress / .08);
         context.fillStyle = band;
         for (const right of [false, true]) {
           context.save();
@@ -352,11 +369,12 @@
             context.scale(-1, 1);
           }
           context.translate(-offset, 0);
+          const bandStart = cloth * (.06 + .72 * (1 - smooth(gather / .45)));
           context.beginPath();
-          context.moveTo(cloth * .06, y - bandHeight * 1.25);
-          context.quadraticCurveTo(cloth * .48, y - bandHeight * .7, cloth, y - bandHeight * .25);
+          context.moveTo(bandStart, y - bandHeight * 1.25);
+          context.quadraticCurveTo((bandStart + cloth) / 2, y - bandHeight * .7, cloth, y - bandHeight * .25);
           context.lineTo(cloth, y + bandHeight * 1.25);
-          context.quadraticCurveTo(cloth * .48, y + bandHeight * .95, cloth * .06, y + bandHeight * .35);
+          context.quadraticCurveTo((bandStart + cloth) / 2, y + bandHeight * .95, bandStart, y + bandHeight * .35);
           context.closePath();
           context.shadowColor = "rgba(55, 70, 48, .3)";
           context.shadowBlur = 2 * pixelRatio;
@@ -367,8 +385,8 @@
           context.lineWidth = .6 * pixelRatio;
           context.stroke();
           context.beginPath();
-          context.moveTo(cloth * .12, y - bandHeight * .75);
-          context.quadraticCurveTo(cloth * .5, y - bandHeight * .25, cloth * .94, y + bandHeight * .1);
+          context.moveTo(bandStart + (cloth - bandStart) * .06, y - bandHeight * .75);
+          context.quadraticCurveTo((bandStart + cloth) / 2, y - bandHeight * .25, cloth * .98, y + bandHeight * .1);
           context.strokeStyle = "rgba(247, 250, 237, .45)";
           context.stroke();
           context.restore();

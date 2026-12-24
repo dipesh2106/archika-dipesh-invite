@@ -33,7 +33,23 @@
   transform-origin: bottom;
 }
 
-.scene[data-scene="cover"] .layer--underlay { display: none; }
+.scene[data-scene="cover"]::before,
+.scene[data-scene="cover"]::after { display: none; }
+.cover-underlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  pointer-events: none;
+}
+.cover-underlay.is-missing { display: none; }
+
+.nav-btn::before {
+  background: rgba(91, 64, 55, .68);
+  box-shadow: inset 0 0 0 1px #e8d2a2a6, 0 2px 8px #3a31284d;
+}
 
 .intro-curtain {
   position: absolute;
@@ -334,9 +350,10 @@
 }
 .wardrobe-gallery {
   position: absolute;
-  top: var(--wardrobe-gallery-top, 0px);
+  top: 960px;
   left: 0;
   width: 1080px;
+  transform: translateY(-50%);
   animation: wardrobe-reveal .5s ease both;
 }
 .wardrobe-gallery[hidden],
@@ -415,14 +432,15 @@
   min-height: calc(var(--wardrobe-card-width, 760px) * .24);
   grid-template-columns: max-content minmax(0, 1fr);
   align-content: space-evenly;
-  column-gap: 24px;
+  column-gap: 18px;
   margin: 0;
   padding: 10px 0 0;
-  color: #605e42;
+  color: #3e352b;
   text-align: left;
-  font: italic 400 calc(var(--wardrobe-card-width, 760px) * .048)/1.12 "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  font: italic 600 calc(var(--wardrobe-card-width, 760px) * .054)/1.16 "Cormorant Garamond", Georgia, "Times New Roman", serif;
 }
 .wardrobe-card__copy dt {
+  font-style: normal;
   text-transform: uppercase;
 }
 .wardrobe-card__copy dd,
@@ -464,9 +482,12 @@
 .wardrobe-gallery__controls button:disabled { opacity: .35; cursor: default; }
 .wardrobe-gallery__hint { margin: 12px 0 0; font: italic 32px/1.2 "Cormorant Garamond", Georgia, "Times New Roman", serif; }
 @keyframes wardrobe-reveal {
-  from { opacity: 0; transform: translateY(35px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; transform: translateY(calc(-50% + 35px)); }
+  to { opacity: 1; transform: translateY(-50%); }
 }
+
+.scene[data-scene="cover"] .scene-text.ms-text { top: -40px; }
+.scene[data-scene="cover"] .cv-cartouche { top: 296px; }
 
 .scene[data-scene="cover"] .cover-venue {
   top: 602px;
@@ -551,12 +572,12 @@
 .scene.is-arriving .event-copy > *,
 .scene.is-arriving .scene-text:not(.ms-text) > *,
 .scene.is-arriving .ms-text .ms-b {
-  animation: copy-reveal .75s ease-out both;
+  animation: copy-reveal 1s ease-out both;
   animation-delay: calc(.4s + var(--copy-index, 0) * .075s);
 }
 .scene.is-arriving .fx-hint,
 .scene.is-arriving .page-hint {
-  animation: hint-reveal .5s ease 1.2s both;
+  animation: hint-reveal .7s ease 1.4s both;
 }
 @keyframes copy-reveal {
   from { opacity: 0; transform: translateY(15px); filter: blur(4px); }
@@ -565,15 +586,22 @@
 @keyframes hint-reveal { from { opacity: 0; } to { opacity: 1; } }
 
 .scene[data-scene="cover"].is-gesturing [data-layer="couple"] {
-  animation: couple-walk 1.2s ease-in forwards;
+  transform-origin: 50% 90%;
+  animation: couple-walk 1.4s ease-in-out forwards;
 }
 @keyframes couple-walk {
-  to { transform: translateY(-85px) scale(.93); opacity: .8; }
+  0% { transform: translateY(0) scale(1) rotate(0); }
+  16% { transform: translateY(-18px) scale(.99) rotate(-2deg); }
+  33% { transform: translateY(-26px) scale(.98) rotate(1deg); }
+  50% { transform: translateY(-42px) scale(.97) rotate(2deg); }
+  66% { transform: translateY(-51px) scale(.96) rotate(-1deg); }
+  83% { transform: translateY(-68px) scale(.94) rotate(-2deg); }
+  100% { transform: translateY(-85px) scale(.93) rotate(0); opacity: .8; }
 }
 .scene[data-scene="names"].is-gesturing [data-layer^="bush"],
 .scene[data-scene="names"].is-gesturing [data-layer="tree-left"] {
   transform-origin: bottom center;
-  animation: meadow-breeze 1s ease-in-out;
+  animation: meadow-breeze .65s ease-in-out;
 }
 @keyframes meadow-breeze {
   35% { transform: skewX(3deg); }
@@ -592,20 +620,29 @@
 }
 .scene[data-scene="cocktail"].is-gesturing { transform: scale(2.15); }
 
-.haldi-brush {
-  pointer-events: none;
-}
-.haldi-brush__stroke {
+.haldi-couple-after {
   opacity: 0;
-  transform-box: fill-box;
-  transform-origin: center;
+  transition: opacity .65s ease-in-out;
 }
-.scene[data-scene="haldi"].is-gesturing .haldi-brush__stroke {
-  animation: haldi-brush-paint .8s ease-out forwards;
+.scene.is-haldi-applied .haldi-couple-after { opacity: 1; }
+.haldi-cloud {
+  position: absolute;
+  left: 285px;
+  top: 1515px;
+  z-index: 299;
+  width: 750px;
+  height: 360px;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    radial-gradient(ellipse at 30% 46%, #f8cf28e8 0%, #eeb813a8 34%, transparent 68%),
+    radial-gradient(ellipse at 76% 48%, #f6cc25e8 0%, #e8ad0ba8 35%, transparent 69%);
+  filter: blur(20px);
+  animation: haldi-cloud 3.6s ease-in-out forwards;
 }
-@keyframes haldi-brush-paint {
-  from { opacity: 0; transform: scale(.4) rotate(-8deg); }
-  to { opacity: 1; transform: scale(1) rotate(0); }
+@keyframes haldi-cloud {
+  0%, 100% { opacity: 0; transform: scale(.96); }
+  35%, 65% { opacity: .85; transform: scale(1.02); }
 }
 .blessing-petal {
   position: absolute;
@@ -615,8 +652,8 @@
   width: var(--petal-size);
   height: calc(var(--petal-size) * .72);
   border-radius: 90% 8% 85% 12%;
-  background: #bd3455;
-  box-shadow: inset 3px 2px 3px #f4a8aa, 0 2px 4px #713d4d55;
+  background: #b11230;
+  box-shadow: inset 3px 2px 3px #ed6675, 0 2px 4px #713d4d55;
   pointer-events: none;
   opacity: 0;
   animation: petal-fall 1.7s ease-in var(--petal-delay) forwards;
@@ -651,6 +688,7 @@
 .invite-status:empty { display: none; }
 
 @media (prefers-reduced-motion: reduce) {
+  .haldi-couple-after { transition: none; }
   .wardrobe-cabinet__label { transition: none; }
   .wardrobe-gallery { animation: none; }
   .scene[data-scene="cocktail"] {

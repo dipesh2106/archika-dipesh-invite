@@ -18,8 +18,9 @@
   <link rel="stylesheet" href="all-invite/gulmohar-reverie/resources/css/nav.css?v=3">
   <link rel="stylesheet" href="all-invite/gulmohar-reverie/resources/css/intro.css?v=4">
   <link rel="stylesheet" href="all-invite/gulmohar-reverie/resources/css/lovesolutions.css?v=local">
-  <link rel="stylesheet" href="invite.css?v=27">
-  <script src="invite.js?v=20" defer></script>
+  <link rel="stylesheet" href="invite.css?v=32">
+  <script src="page-turn.js?v=2" defer></script>
+  <script src="invite.js?v=25" defer></script>
   <noscript><style>.ms-intro{display:none!important}</style></noscript>
 </head>
 <body>
@@ -41,12 +42,11 @@
                         class="scene__bleed" data-src="all-invite/gulmohar-reverie/resources/scenes/cover/base.webp"
                         src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
                         decoding="async" loading="eager" draggable="false">
-                    <div class="scene__frame" style="--fx: 0.00px; --fy: 76.22px; --fs: 0.31759;"><img
-                            class="layer layer--underlay"
+                    <img class="cover-underlay"
                             data-src="all-invite/gulmohar-reverie/resources/scenes/cover/underlay.webp"
                             src="all-invite/gulmohar-reverie/resources/scenes/cover/underlay.webp" alt=""
-                            decoding="async" loading="eager" draggable="false" fetchpriority="high"
-                            style="--x: 0px; --y: -240px; --w: 1080px; --h: 2400px; transform-origin: 50% 50%;"><img
+                            decoding="async" loading="eager" draggable="false" fetchpriority="high">
+                    <div class="scene__frame" style="--fx: 0.00px; --fy: 76.22px; --fs: 0.31759;"><img
                             class="layer layer--base"
                             data-src="all-invite/gulmohar-reverie/resources/scenes/cover/base.webp"
                             src="all-invite/gulmohar-reverie/resources/scenes/cover/base.webp" alt="" decoding="async"
@@ -567,29 +567,13 @@
                             decoding="async" loading="eager" draggable="false" data-layer="couple"
                             data-role="interactive"
                             style="--x: 298px; --y: 1553px; --w: 716px; --h: 285px; --z: 100;">
-                        <svg class="layer haldi-brush" viewBox="0 0 1600 636" aria-hidden="true"
-                            style="--x: 298px; --y: 1553px; --w: 716px; --h: 285px; --z: 105;">
-                            <g class="haldi-brush__stroke">
-                                <path fill="#e9b400" opacity=".84" d="M346 206q13-19 39-16l-5-7 25 6q19-7 34 0l17-4-7 9q20 8 20 19l-15-2 9 9-22-2q-24 13-45 6l-24 6 5-9q-23 2-31-15z"/>
-                                <path fill="#f9d743" opacity=".75" d="M364 205q33-13 68-5l-12 5 17 2q-39 1-65 11l5-7z"/>
-                                <circle cx="337" cy="196" r="7" fill="#e9b400"/><circle cx="461" cy="229" r="6" fill="#e9b400"/>
-                            </g>
-                            <g class="haldi-brush__stroke">
-                                <path fill="#e9b400" opacity=".84" d="M298 365q17-21 52-17l-6-10 31 8q28-14 53-5l25-9-8 12q29 1 40 14l-17 3 17 8-27 4q-12 19-44 15l-16 9-7-8q-28 13-48 5l-24 5 4-10q-24-2-25-24z"/>
-                                <path fill="#f9d743" opacity=".75" d="M319 365q38-15 80-10l-13 5 35-3q-25 10-53 11l-24 10 4-8z"/>
-                                <circle cx="294" cy="349" r="8" fill="#e9b400"/><circle cx="468" cy="391" r="8" fill="#e9b400"/><circle cx="445" cy="329" r="5" fill="#f4c51d"/>
-                            </g>
-                            <g class="haldi-brush__stroke">
-                                <path fill="#e9b400" opacity=".84" d="M1092 212q9-22 35-25l-4-9 22 5q20-13 42-7l19-9 1 9q26-3 39 13l-12 4 16 7-22 5q-5 20-30 23l-13 10-8-7q-25 10-43 4l-19 7 1-10q-20-2-24-20z"/>
-                                <path fill="#f9d743" opacity=".75" d="M1110 205q25-13 62-13l-9 5 31-4q-21 10-44 12l-22 10 3-7z"/>
-                                <circle cx="1087" cy="190" r="7" fill="#e9b400"/><circle cx="1240" cy="223" r="7" fill="#e9b400"/><circle cx="1222" cy="170" r="5" fill="#f4c51d"/>
-                            </g>
-                            <g class="haldi-brush__stroke">
-                                <path fill="#e9b400" opacity=".84" d="M1110 328q13-19 39-16l-6-9 25 5q20-12 41-4l22-8-6 10q21 4 27 17l-14 2 12 8-22 4q-9 17-34 15l-13 9-8-7q-24 9-43 3l-18 6 2-9q-18-6-14-26z"/>
-                                <path fill="#f9d743" opacity=".75" d="M1125 326q30-12 62-10l-10 5 27-3q-24 10-47 10l-17 9 3-7z"/>
-                                <circle cx="1105" cy="307" r="6" fill="#e9b400"/><circle cx="1242" cy="350" r="7" fill="#e9b400"/>
-                            </g>
-                        </svg><img
+                        <img
+                            class="layer layer--art haldi-couple-after"
+                            data-src="all-invite/gulmohar-reverie/resources/scenes/haldi/layers/couple-after.webp"
+                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+                            decoding="async" draggable="false"
+                            style="--x: 298px; --y: 1553px; --w: 716px; --h: 285px; --z: 100;">
+                        <img
                             class="layer layer--art"
                             data-src="all-invite/gulmohar-reverie/resources/scenes/haldi/layers/flower-pot-left.webp"
                             src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
