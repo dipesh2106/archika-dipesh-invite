@@ -1,3 +1,40 @@
+.stage.is-desktop .stage__device {
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.stage.is-desktop .backdrop__layer {
+  background-color: #d1eaf5;
+  filter: blur(40px);
+}
+
+.scene::before,
+.scene::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  z-index: 0;
+  width: 100%;
+  height: 1px;
+  background-image: var(--edge-image);
+  background-repeat: no-repeat;
+  background-size: 100% var(--edge-image-height);
+  transform: scaleY(var(--edge-extent, 1));
+  pointer-events: none;
+}
+.scene::before {
+  top: 0;
+  background-position: center top;
+  transform-origin: top;
+}
+.scene::after {
+  bottom: 0;
+  background-position: center bottom;
+  transform-origin: bottom;
+}
+
+.scene[data-scene="cover"] .layer--underlay { display: none; }
+
 .intro-curtain {
   position: absolute;
   inset: 0;
@@ -15,15 +52,16 @@
   display: none;
 }
 
-.curtain-panel {
+.curtain-poster,
+.curtain-fabric {
   position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 50%;
-  background-image: url("all-invite/gulmohar-reverie/resources/intro/curtain-poster-v3.webp");
-  background-size: 200% 100%;
-  transition: transform 2.3s cubic-bezier(.45, 0, .2, 1);
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
 }
+.curtain-poster { object-fit: fill; }
+.intro-curtain.is-opening .curtain-poster { visibility: hidden; }
 
 .curtain-reveal {
   position: absolute;
@@ -35,26 +73,22 @@
   gap: .06em;
   background: linear-gradient(180deg, #c9e3f1 0%, #edf4ef 43%, #fbf8ee 100%);
   color: #777e43;
-  font: clamp(32px, 8vw, 52px)/1.1 var(--font-display);
+  font: clamp(42px, 10vw, 58px)/1.1 var(--font-display);
 }
 .curtain-reveal > span {
   opacity: 0;
   transform: translateY(8px);
-  transition: opacity .8s ease, transform .8s ease;
+  transition: opacity .65s ease, transform .65s ease;
 }
 .curtain-reveal .curtain-ampersand { font: .8em/1 var(--font-script); }
 .intro-curtain.is-opening .curtain-reveal > span {
   opacity: 1;
   transform: translateY(0);
-  transition-delay: 1.05s;
+  transition-delay: .6s;
 }
-.curtain-panel--left { left: 0; background-position: left center; }
-.curtain-panel--right { right: 0; background-position: right center; }
-.intro-curtain.is-opening .curtain-panel--left { transform: translateX(-100%); }
-.intro-curtain.is-opening .curtain-panel--right { transform: translateX(100%); }
 .intro-curtain.is-opening { cursor: default; }
 .intro-curtain.is-opening .curtain-hint { opacity: 0; }
-.intro-curtain.is-dissolving { opacity: 0; transition: opacity 1s ease; }
+.intro-curtain.is-dissolving { opacity: 0; transition: opacity .7s ease; }
 
 .curtain-hint {
   position: absolute;
@@ -66,8 +100,8 @@
   align-items: center;
   gap: 20px;
   color: #fffaf0;
-  font: small-caps 600 13px Georgia, serif;
-  letter-spacing: .06em;
+  font: 600 15px/1.2 "Cormorant Garamond", Georgia, serif;
+  letter-spacing: .08em;
   text-shadow: 0 1px 5px #342f25;
   transition: opacity .3s;
 }
@@ -120,8 +154,8 @@
   border-radius: 45px;
   background: #302d25b8;
   color: #fffaf0;
-  font: small-caps 600 33px Georgia, serif;
-  letter-spacing: .04em;
+  font: 600 33px/1.2 "Cormorant Garamond", Georgia, serif;
+  letter-spacing: .05em;
   white-space: nowrap;
   transform: translateX(-50%);
   pointer-events: none;
@@ -140,15 +174,15 @@
 }
 
 .event-copy p, .event-copy h2 { margin: 0; }
+.event-copy .event-weekday { margin-bottom: 15px; font-size: 30px; letter-spacing: .08em; }
 .event-copy .event-date { font-size: 78px; line-height: 1; }
 .event-date sup { font-size: .45em; }
 .event-copy .event-month { margin-top: 20px; font-size: 37px; text-transform: uppercase; }
 .event-copy h2 { margin: 32px 0 34px; color: #b4425f; font: 72px/1 var(--font-script); }
-.event-copy .event-small { font-size: 29px; }
-.event-copy .event-gap { margin-top: 25px; }
-.event-copy .event-accent { color: #a53d52; }
+.event-copy .event-location { margin-top: 35px; color: #a53d52; font-size: 38px; }
 .event-copy--night { top: 490px; color: #fffaf0; }
 .event-copy--night h2 { color: #f0dfc0; }
+.event-copy--night .event-location { color: #f0dfc0; }
 .scene[data-scene="wedding"] .event-copy { top: 300px; }
 .scene[data-scene="haldi"] .event-copy { top: 345px; }
 
@@ -173,7 +207,326 @@
   pointer-events: auto;
 }
 
-.slot--family { text-transform: uppercase; }
+.slot--family { text-transform: none; }
+
+.wardrobe-floral {
+  top: -110px;
+  z-index: 3;
+  width: 440px;
+  height: auto;
+}
+.wardrobe-floral--left { left: -150px; }
+.wardrobe-floral--right { left: 790px; }
+.wardrobe {
+  position: absolute;
+  inset: 0;
+  z-index: 400;
+  color: #535514;
+  text-align: center;
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+}
+.wardrobe__header {
+  position: absolute;
+  top: 150px;
+  left: 100px;
+  width: 880px;
+}
+.wardrobe__header h2 {
+  margin: 10px 0 16px;
+  color: #a53d52;
+  font: 600 100px/1.1 "Cormorant Garamond", Georgia, "Times New Roman", serif;
+}
+.wardrobe__header p { margin: 0; font-size: 34px; }
+.wardrobe__header .wardrobe__eyebrow {
+  font-size: 24px;
+  letter-spacing: .2em;
+}
+.wardrobe.is-open .wardrobe__header { visibility: hidden; }
+.wardrobe__entrance {
+  position: absolute;
+  top: 430px;
+  left: 160px;
+  width: 760px;
+}
+.wardrobe-cabinet {
+  position: relative;
+  width: 760px;
+  aspect-ratio: 3 / 4;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.wardrobe-cabinet:focus-visible,
+.wardrobe-gallery button:focus-visible,
+.wardrobe-gallery__track:focus-visible {
+  outline: 6px solid #bd8f42;
+  outline-offset: 6px;
+}
+.wardrobe-cabinet img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.wardrobe-cabinet__open {
+  opacity: 0;
+  clip-path: polygon(0 0, 100% 0, 100% 9%, 79% 9%, 79% 85%, 100% 85%, 100% 100%, 0 100%, 0 85%, 21% 85%, 21% 9%, 0 9%);
+}
+.wardrobe-cabinet__open-wing { z-index: 1; opacity: 0; }
+.wardrobe-cabinet__open-wing--left { clip-path: inset(9% 79% 15% 0); }
+.wardrobe-cabinet__open-wing--right { clip-path: inset(9% 0 15% 79%); }
+.wardrobe-cabinet__door {
+  z-index: 2;
+  opacity: 0;
+}
+.wardrobe-cabinet__door--left { clip-path: inset(13% 50% 17% 18%); transform-origin: 18% 50%; }
+.wardrobe-cabinet__door--right { clip-path: inset(13% 18% 17% 50%); transform-origin: 82% 50%; }
+.wardrobe-cabinet__label {
+  position: absolute;
+  z-index: 3;
+  top: 60%;
+  left: 50%;
+  width: 380px;
+  padding: 20px;
+  border: 3px solid #c9ab7a;
+  background: #fffaf0;
+  color: #8b4e47;
+  font: italic 600 42px/1.1 "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  transform: translateX(-50%) rotate(-3deg);
+  transition: opacity .25s ease;
+}
+.wardrobe.is-opening .wardrobe-cabinet__open,
+.wardrobe.is-closing .wardrobe-cabinet__open { animation: wardrobe-open-image 1.1s ease-in-out both; }
+.wardrobe.is-opening .wardrobe-cabinet__closed,
+.wardrobe.is-closing .wardrobe-cabinet__closed { animation: wardrobe-closed-image 1.1s ease-in-out both; }
+.wardrobe.is-opening .wardrobe-cabinet__open-wing,
+.wardrobe.is-closing .wardrobe-cabinet__open-wing { animation: wardrobe-open-wings 1.1s ease-in-out both; }
+.wardrobe.is-opening .wardrobe-cabinet__door--left,
+.wardrobe.is-closing .wardrobe-cabinet__door--left { animation: wardrobe-door-left 1.1s ease-in-out both; }
+.wardrobe.is-opening .wardrobe-cabinet__door--right,
+.wardrobe.is-closing .wardrobe-cabinet__door--right { animation: wardrobe-door-right 1.1s ease-in-out both; }
+.wardrobe.is-closing .wardrobe-cabinet img { animation-direction: reverse; }
+.wardrobe.is-opening .wardrobe-cabinet__label,
+.wardrobe.is-closing .wardrobe-cabinet__label { opacity: 0; }
+@keyframes wardrobe-open-image {
+  0%, 15% { opacity: 0; }
+  65%, 100% { opacity: 1; }
+}
+@keyframes wardrobe-closed-image {
+  0%, 10% { opacity: 1; }
+  45%, 100% { opacity: 0; }
+}
+@keyframes wardrobe-open-wings {
+  0%, 60% { opacity: 0; }
+  90%, 100% { opacity: 1; }
+}
+@keyframes wardrobe-door-left {
+  0% { opacity: 1; transform: perspective(1400px) rotateY(0); }
+  75% { opacity: 1; }
+  100% { opacity: 0; transform: perspective(1400px) rotateY(-85deg); }
+}
+@keyframes wardrobe-door-right {
+  0% { opacity: 1; transform: perspective(1400px) rotateY(0); }
+  75% { opacity: 1; }
+  100% { opacity: 0; transform: perspective(1400px) rotateY(85deg); }
+}
+.wardrobe-gallery {
+  position: absolute;
+  top: var(--wardrobe-gallery-top, 0px);
+  left: 0;
+  width: 1080px;
+  animation: wardrobe-reveal .5s ease both;
+}
+.wardrobe-gallery[hidden],
+.wardrobe__entrance[hidden] { display: none; }
+.wardrobe-gallery__track {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 32px;
+  overflow-x: auto;
+  padding: 0 var(--wardrobe-track-padding, 38px) 25px;
+  scroll-padding-inline: var(--wardrobe-track-padding, 38px);
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  touch-action: pan-x;
+}
+.wardrobe-gallery__track::-webkit-scrollbar { display: none; }
+.wardrobe-card {
+  display: flex;
+  flex: 0 0 var(--wardrobe-card-width, 1004px);
+  flex-direction: column;
+  overflow: hidden;
+  padding: 25px;
+  scroll-snap-align: center;
+  border: 2px solid #c8b188;
+  background: #f9f0e2;
+  box-shadow: 0 12px 30px #55463855;
+}
+.wardrobe-card__art {
+  position: relative;
+  flex: 0 0 auto;
+  aspect-ratio: 2 / 3;
+  container-type: inline-size;
+  overflow: hidden;
+  background: #eee5d7;
+}
+.wardrobe-card__photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+.wardrobe-card__frame {
+  position: absolute;
+  inset: 0 auto;
+  left: 50%;
+  width: 94.1915%;
+  color: #755e39;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+.wardrobe-card--wedding .wardrobe-card__frame { width: 100%; }
+.wardrobe-card__title,
+.wardrobe-card__description {
+  position: absolute;
+  left: 19%;
+  width: 42%;
+  margin: 0;
+  text-align: center;
+}
+.wardrobe-card__title {
+  top: 24.6%;
+  font: italic 600 4.1cqw/1.1 "Cormorant Garamond", Georgia, "Times New Roman", serif;
+}
+.wardrobe-card__description {
+  top: 34%;
+  font: italic 600 2.4cqw/1.1 "Cormorant Garamond", Georgia, "Times New Roman", serif;
+}
+.wardrobe-card--wedding .wardrobe-card__title,
+.wardrobe-card--wedding .wardrobe-card__description { left: 31%; width: 36%; }
+.wardrobe-card--wedding .wardrobe-card__title { top: 24%; }
+.wardrobe-card--wedding .wardrobe-card__description { top: 32%; font-size: 2cqw; }
+.wardrobe-card__copy {
+  display: grid;
+  min-height: calc(var(--wardrobe-card-width, 760px) * .24);
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-content: space-evenly;
+  column-gap: 24px;
+  margin: 0;
+  padding: 10px 0 0;
+  color: #605e42;
+  text-align: left;
+  font: italic 400 calc(var(--wardrobe-card-width, 760px) * .048)/1.12 "Cormorant Garamond", Georgia, "Times New Roman", serif;
+}
+.wardrobe-card__copy dt {
+  text-transform: uppercase;
+}
+.wardrobe-card__copy dd,
+.wardrobe-card__copy h3 {
+  margin: 0;
+}
+.wardrobe-card__copy h3 {
+  font: italic 600 1em/1.12 "Cormorant Garamond", Georgia, "Times New Roman", serif;
+}
+.wardrobe-gallery__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  color: #715c47;
+  font-size: 30px;
+}
+.wardrobe-gallery__controls button {
+  position: relative;
+  z-index: 0;
+  width: var(--wardrobe-control-size, 124px);
+  height: var(--wardrobe-control-size, 124px);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #92515a;
+  font: 54px/1 "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  cursor: pointer;
+}
+.wardrobe-gallery__controls button::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  z-index: -1;
+  border: 2px solid #b9a17c;
+  border-radius: 50%;
+  background: #fffaf0e8;
+}
+.wardrobe-gallery__controls button:disabled { opacity: .35; cursor: default; }
+.wardrobe-gallery__hint { margin: 12px 0 0; font: italic 32px/1.2 "Cormorant Garamond", Georgia, "Times New Roman", serif; }
+@keyframes wardrobe-reveal {
+  from { opacity: 0; transform: translateY(35px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.scene[data-scene="cover"] .cover-venue {
+  top: 602px;
+  left: 0;
+  width: 1080px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #a53d52;
+  text-align: center;
+  font: 600 43px/1.1 "Cormorant Garamond", Georgia, serif;
+}
+.cover-venue__name {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 54px;
+}
+.cover-venue__name::before,
+.cover-venue__name::after {
+  content: "";
+  width: 55px;
+  height: 2px;
+  background: #ad9970;
+}
+.ls-scene-map {
+  position: relative;
+  width: max-content;
+  height: var(--map-control-size, 112px);
+  min-height: 0;
+  gap: 10px;
+  padding: 0 24px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  color: #755044;
+  font: 600 33px/1 "Cormorant Garamond", Georgia, serif;
+  transform: none;
+}
+.ls-scene-map::before {
+  inset: calc((100% - 72px) / 2) 0;
+  z-index: -1;
+  border: 2px solid #bca77d;
+  border-radius: 50px;
+  background: #fffaf0ed;
+}
+.ls-scene-map svg { width: 32px; height: 32px; }
+.ls-scene-map:hover { background: transparent; color: #a53d52; }
+.ls-scene-map:hover::before { background: #fffaf0; }
+.fx-hint__chip {
+  left: calc(540px - var(--fx-x, 540px));
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 600;
+  font-variant: normal;
+  text-transform: none;
+  letter-spacing: .045em;
+  text-indent: 0;
+}
 .layer[data-role="interactive"] { cursor: pointer; }
 .nav-btn--next { animation: none; }
 
@@ -239,50 +592,20 @@
 }
 .scene[data-scene="cocktail"].is-gesturing { transform: scale(2.15); }
 
-.scene[data-scene="haldi"].is-gesturing .scene__frame::after {
-  content: "";
-  position: absolute;
-  left: 290px;
-  top: 1430px;
-  z-index: 105;
-  width: 720px;
-  height: 410px;
-  background:
-    radial-gradient(ellipse at 30% 58%, #e8ad30aa 0%, transparent 14%),
-    radial-gradient(ellipse at 70% 55%, #e8ad30aa 0%, transparent 14%),
-    radial-gradient(circle at 42% 40%, #ffe478 0%, transparent 3%),
-    radial-gradient(circle at 62% 30%, #ffe478 0%, transparent 3%);
-  pointer-events: none;
-  animation: haldi-stain 1.6s ease-out both;
-}
-@keyframes haldi-stain {
-  0% { opacity: 0; transform: scale(.8); }
-  45% { opacity: .8; transform: scale(1); }
-  100% { opacity: .5; }
-}
-
-.transition-wash {
-  position: absolute;
-  inset: 0;
-  z-index: 850;
+.haldi-brush {
   pointer-events: none;
 }
-.transition-wash--haldi {
-  background: radial-gradient(ellipse at 50% 100%, #ffe67c 0%, #f8d768e8 28%, #f6d97399 56%, transparent 85%);
-  animation: turmeric-wash 2.8s ease-in-out forwards;
+.haldi-brush__stroke {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
 }
-@keyframes turmeric-wash {
-  0%, 15% { opacity: 0; transform: translateY(45%); }
-  67% { opacity: .94; transform: translateY(0); }
-  100% { opacity: 0; transform: translateY(-10%); }
+.scene[data-scene="haldi"].is-gesturing .haldi-brush__stroke {
+  animation: haldi-brush-paint .8s ease-out forwards;
 }
-.transition-wash--wedding {
-  background: radial-gradient(ellipse at 50% 100%, #fff9e8 0%, #fff9e8cc 35%, transparent 80%);
-  animation: wedding-wash 1.6s ease-in-out forwards;
-}
-@keyframes wedding-wash {
-  0%, 100% { opacity: 0; }
-  50% { opacity: .86; }
+@keyframes haldi-brush-paint {
+  from { opacity: 0; transform: scale(.4) rotate(-8deg); }
+  to { opacity: 1; transform: scale(1) rotate(0); }
 }
 .blessing-petal {
   position: absolute;
@@ -328,7 +651,9 @@
 .invite-status:empty { display: none; }
 
 @media (prefers-reduced-motion: reduce) {
-  .curtain-panel, .curtain-reveal > span, .scene[data-scene="cocktail"] {
+  .wardrobe-cabinet__label { transition: none; }
+  .wardrobe-gallery { animation: none; }
+  .scene[data-scene="cocktail"] {
     transition-duration: .01ms;
     transition-delay: 0s;
   }

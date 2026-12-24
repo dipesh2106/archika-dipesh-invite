@@ -36,20 +36,31 @@
     stage.classList.toggle("is-desktop", desktop);
     stage.style.setProperty("--stage-h", `${height}px`);
     if (desktop) {
-      const deviceHeight = Math.max(0, height - 48);
+      const deviceHeight = height;
       stage.style.setProperty("--device-h", `${deviceHeight}px`);
-      stage.style.setProperty("--device-w", `${Math.min(deviceHeight * 9 / 19.5, window.innerWidth - 48)}px`);
+      stage.style.setProperty("--device-w", `${Math.min(deviceHeight * 9 / 19.5, window.innerWidth)}px`);
     }
-    const width = device.clientWidth;
-    const deviceHeight = device.clientHeight;
+    const { width, height: deviceHeight } = device.getBoundingClientRect();
     const scale = width / 1080;
+    stage.style.setProperty("--map-control-size", `${Math.max(112, 44 / scale)}px`);
+    const x = (width - 1080 * scale) / 2;
     const y = (deviceHeight - 1920 * scale) / 2;
     for (const scene of scenes) {
       const frame = scene.querySelector(".scene__frame");
-      frame.style.setProperty("--fx", "0px");
-      frame.style.setProperty("--fy", `${y}px`);
+      const base = scene.querySelector(".layer--base");
+      frame.style.setProperty("--fx", `${x}px`);
+      frame.style.setProperty("--fy", `${scene.dataset.scene === "cover" ? Math.max(y, y * 2) : y}px`);
       frame.style.setProperty("--fs", scale);
-      scene.classList.toggle("has-void", y > 240 * scale);
+      scene.style.setProperty("--edge-image", `url("${base.dataset.src}")`);
+      scene.style.setProperty("--edge-image-height", `${parseFloat(base.style.getPropertyValue("--h")) * scale}px`);
+      scene.style.setProperty("--edge-extent", Math.ceil(deviceHeight / 2));
+      if (scene.dataset.scene === "wardrobe") {
+        const cardWidth = Math.min(760, Math.max(300, (deviceHeight / scale - 445) * 430 / 786));
+        scene.style.setProperty("--wardrobe-card-width", `${cardWidth}px`);
+        scene.style.setProperty("--wardrobe-track-padding", `${(1080 - cardWidth) / 2}px`);
+        scene.style.setProperty("--wardrobe-gallery-top", `${-y / scale + 80}px`);
+        scene.style.setProperty("--wardrobe-control-size", `${Math.max(124, 44 / scale)}px`);
+      }
     }
   }
 
@@ -74,7 +85,7 @@
       fade = null;
     }
     clearTimeout(arrivalTimer);
-    device.querySelectorAll(".transition-wash, .blessing-petal").forEach((element) => element.remove());
+    device.querySelectorAll(".blessing-petal").forEach((element) => element.remove());
     scenes.forEach((scene, index) => {
       scene.classList.remove("is-arriving", "is-gesturing");
       scene.style.removeProperty("z-index");
@@ -84,14 +95,6 @@
         scene.inert = true;
       }
     });
-  }
-
-  function addWash(kind) {
-    const wash = document.createElement("div");
-    wash.className = `transition-wash transition-wash--${kind}`;
-    wash.setAttribute("aria-hidden", "true");
-    device.append(wash);
-    wash.addEventListener("animationend", () => wash.remove(), { once: true });
   }
 
   function showerPetals(scene) {
@@ -121,7 +124,6 @@
       case "cocktail":
         return 650;
       case "haldi":
-        addWash("haldi");
         return 1650;
       case "wedding":
         showerPetals(scene);
@@ -158,7 +160,6 @@
       const duration = startGesture(previous);
       await wait(duration);
       if (token !== request) return;
-      if (previous.dataset.scene === "wedding") addWash("wedding");
     }
 
     await loading;
@@ -230,7 +231,6 @@
     chip.className = "fx-hint__chip";
     chip.textContent = label;
     chip.style.setProperty("--fx-chip-y", "-210px");
-    chip.style.setProperty("--fx-chip-x", `${point[2]}px`);
     hint.append(chip);
     frame.append(hit, hint);
   }
@@ -250,14 +250,170 @@
     });
   }
 
+  async function animateCurtain() {
+    const poster = intro.querySelector(".curtain-poster");
+    const canvas = intro.querySelector(".curtain-fabric");
+    await Promise.all([poster.decode(), loadScene(scenes[0])]);
+    const context = canvas.getContext("2d");
+    if (!context) throw new Error("Canvas is not available.");
+
+    const foldShade = document.createElement("canvas");
+    foldShade.width = 512;
+    foldShade.height = 1;
+    const shadeContext = foldShade.getContext("2d");
+    if (!shadeContext) throw new Error("Canvas is not available.");
+    const shade = shadeContext.createLinearGradient(0, 0, foldShade.width, 0);
+    [
+      [0, "rgba(54, 68, 46, .10)"],
+      [.09, "rgba(54, 68, 46, .02)"],
+      [.18, "rgba(54, 68, 46, .22)"],
+      [.25, "rgba(255, 255, 242, .10)"],
+      [.39, "rgba(54, 68, 46, .19)"],
+      [.47, "rgba(255, 255, 242, .10)"],
+      [.63, "rgba(54, 68, 46, .23)"],
+      [.71, "rgba(255, 255, 242, .09)"],
+      [.86, "rgba(54, 68, 46, .19)"],
+      [.94, "rgba(255, 255, 242, .08)"],
+      [1, "rgba(54, 68, 46, .10)"],
+    ].forEach(([position, color]) => shade.addColorStop(position, color));
+    shadeContext.fillStyle = shade;
+    shadeContext.fillRect(0, 0, foldShade.width, 1);
+
+    const smooth = (value) => {
+      const t = Math.max(0, Math.min(1, value));
+      return t * t * (3 - 2 * t);
+    };
+    const duration = 2200;
+
+    function draw(progress) {
+      const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+      const width = Math.max(1, Math.round(intro.clientWidth * pixelRatio));
+      const height = Math.max(1, Math.round(intro.clientHeight * pixelRatio));
+      if (canvas.width !== width || canvas.height !== height) {
+        canvas.width = width;
+        canvas.height = height;
+      }
+      context.clearRect(0, 0, width, height);
+      if (progress === 0) {
+        context.drawImage(poster, 0, 0, width, height);
+        return;
+      }
+      const gather = smooth(progress / .72);
+      const release = smooth((progress - .38) / .62);
+      const half = width / 2;
+      const sourceHalf = poster.naturalWidth / 2;
+      const tieY = .45;
+      const fabricWidth = (y) => {
+        const distance = y <= tieY ? (tieY - y) / tieY : (y - tieY) / (1 - tieY);
+        const rounded = (Math.hypot(distance, .1) - .1) / (Math.hypot(1, .1) - .1);
+        const shape = y <= tieY
+          ? .14 + .48 * Math.pow(rounded, .75)
+          : .14 + .76 * Math.pow(rounded, .9);
+        const delay = y > tieY ? (y - tieY) * .14 : 0;
+        const localGather = smooth((progress - delay) / (.72 - delay));
+        return half * (1 - localGather * (1 - shape));
+      };
+      const offset = half * release;
+      const step = Math.max(1, Math.ceil(height / 400));
+      for (let y = 0; y < height; y += step) {
+        const stripHeight = Math.min(step + 1, height - y);
+        const sourceY = y / height * poster.naturalHeight;
+        const sourceHeight = stripHeight / height * poster.naturalHeight;
+        const row = (y + stripHeight / 2) / height;
+        const cloth = fabricWidth(row);
+        context.drawImage(poster, 0, sourceY, sourceHalf, sourceHeight, -offset, y, cloth, stripHeight);
+        context.drawImage(poster, sourceHalf, sourceY, sourceHalf, sourceHeight, width - cloth + offset, y, cloth, stripHeight);
+        context.globalAlpha = gather * .4;
+        context.fillStyle = "#d1dcc2";
+        context.fillRect(-offset, y, cloth, Math.min(step, height - y));
+        context.fillRect(width - cloth + offset, y, cloth, Math.min(step, height - y));
+        context.globalAlpha = gather * .7;
+        context.drawImage(foldShade, 0, 0, foldShade.width, 1, -offset, y, cloth, Math.min(step, height - y));
+        context.drawImage(foldShade, 0, 0, foldShade.width, 1, width - cloth + offset, y, cloth, Math.min(step, height - y));
+        context.globalAlpha = 1;
+      }
+
+      const cloth = fabricWidth(tieY);
+      if (cloth > 1 && gather > .55 && release < 1) {
+        const y = height * tieY;
+        const bandHeight = Math.max(pixelRatio, height * .007);
+        const band = context.createLinearGradient(0, y - bandHeight, 0, y + bandHeight);
+        band.addColorStop(0, "#a8b69e");
+        band.addColorStop(.32, "#dce5d2");
+        band.addColorStop(.68, "#c5d2b9");
+        band.addColorStop(1, "#9fae96");
+        context.save();
+        context.globalAlpha = .85 * smooth((gather - .55) / .35);
+        context.fillStyle = band;
+        for (const right of [false, true]) {
+          context.save();
+          if (right) {
+            context.translate(width, 0);
+            context.scale(-1, 1);
+          }
+          context.translate(-offset, 0);
+          context.beginPath();
+          context.moveTo(cloth * .06, y - bandHeight * 1.25);
+          context.quadraticCurveTo(cloth * .48, y - bandHeight * .7, cloth, y - bandHeight * .25);
+          context.lineTo(cloth, y + bandHeight * 1.25);
+          context.quadraticCurveTo(cloth * .48, y + bandHeight * .95, cloth * .06, y + bandHeight * .35);
+          context.closePath();
+          context.shadowColor = "rgba(55, 70, 48, .3)";
+          context.shadowBlur = 2 * pixelRatio;
+          context.shadowOffsetY = pixelRatio;
+          context.fill();
+          context.shadowColor = "transparent";
+          context.strokeStyle = "rgba(80, 97, 72, .28)";
+          context.lineWidth = .6 * pixelRatio;
+          context.stroke();
+          context.beginPath();
+          context.moveTo(cloth * .12, y - bandHeight * .75);
+          context.quadraticCurveTo(cloth * .5, y - bandHeight * .25, cloth * .94, y + bandHeight * .1);
+          context.strokeStyle = "rgba(247, 250, 237, .45)";
+          context.stroke();
+          context.restore();
+        }
+        context.restore();
+      }
+    }
+
+    draw(0);
+    intro.classList.add("is-opening");
+    await new Promise((resolve, reject) => {
+      let start;
+      function frame(time) {
+        try {
+          if (start === undefined) start = time;
+          const progress = Math.min(1, (time - start) / duration);
+          draw(progress);
+          if (progress < 1) requestAnimationFrame(frame);
+          else resolve();
+        } catch (error) {
+          reject(error);
+        }
+      }
+      requestAnimationFrame(frame);
+    });
+  }
+
   async function openIntro() {
     if (introOpening) return;
     introOpening = true;
-    intro.classList.add("is-opening");
-    await wait(reducedMotion.matches ? 0 : 3100);
+    if (!reducedMotion.matches) {
+      try {
+        await animateCurtain();
+      } catch (error) {
+        console.error("Could not play the curtain opening animation:", error);
+        announce("The curtain animation could not be played.");
+        intro.classList.add("is-opening");
+      }
+      await wait(150);
+    } else {
+      intro.classList.add("is-opening");
+    }
     scenes[0].classList.add("is-arriving");
     intro.classList.add("is-dissolving");
-    await wait(reducedMotion.matches ? 0 : 1000);
+    await wait(reducedMotion.matches ? 0 : 700);
     intro.hidden = true;
     intro.classList.remove("is-opening", "is-dissolving");
     viewport.inert = false;
@@ -268,6 +424,8 @@
   }
 
   layout();
+  const deviceResizeObserver = new ResizeObserver(layout);
+  deviceResizeObserver.observe(device);
   window.addEventListener("resize", layout);
   window.visualViewport?.addEventListener("resize", layout);
   scenes.forEach((scene, i) => {
@@ -276,10 +434,83 @@
       .forEach((element, index) => element.style.setProperty("--copy-index", index));
   });
   loadScene(scenes[0]);
-  addGesture("mayra-mehendi", "Tap the balloon", [0, 1100, 340, 570], [170, 1340, 100]);
-  addGesture("cocktail", "Touch the mirror", [0, 1060, 450, 800], [190, 1320, 300]);
-  addGesture("haldi", "Tap to apply the haldi", [240, 1390, 750, 470], [620, 1600, 0]);
-  addGesture("wedding", "Tap to shower blessings", [200, 1080, 530, 780], [450, 1280, 0]);
+  addGesture("mayra-mehendi", "Tap the balloon", [0, 1100, 340, 570], [170, 1340]);
+  addGesture("cocktail", "Touch the mirror", [0, 1060, 450, 800], [190, 1320]);
+  addGesture("haldi", "Tap to apply the haldi", [240, 1390, 750, 470], [620, 1600]);
+  addGesture("wedding", "Tap to shower blessings", [200, 1080, 530, 780], [450, 1280]);
+
+  const wardrobe = document.querySelector("[data-wardrobe]");
+  const wardrobeOpen = wardrobe.querySelector("[data-wardrobe-open]");
+  const wardrobeEntrance = wardrobe.querySelector("[data-wardrobe-entrance]");
+  const wardrobeGallery = wardrobe.querySelector("[data-wardrobe-gallery]");
+  const wardrobeTrack = wardrobe.querySelector("[data-wardrobe-track]");
+  const wardrobeCards = [...wardrobeTrack.querySelectorAll(".wardrobe-card")];
+  const wardrobePrevious = wardrobe.querySelector("[data-wardrobe-prev]");
+  const wardrobeNext = wardrobe.querySelector("[data-wardrobe-next]");
+  const wardrobeClose = wardrobe.querySelector("[data-wardrobe-close]");
+  const wardrobePosition = wardrobe.querySelector("[data-wardrobe-position]");
+  const wardrobeScene = wardrobe.closest(".scene");
+  let wardrobeIndex = 0;
+
+  function updateWardrobe() {
+    const center = wardrobeTrack.scrollLeft + wardrobeTrack.clientWidth / 2;
+    wardrobeIndex = wardrobeCards.reduce((closest, card, index) => {
+      const distance = Math.abs(card.offsetLeft + card.offsetWidth / 2 - center);
+      const closestCard = wardrobeCards[closest];
+      return distance < Math.abs(closestCard.offsetLeft + closestCard.offsetWidth / 2 - center) ? index : closest;
+    }, 0);
+    wardrobePrevious.disabled = wardrobeIndex === 0;
+    wardrobeNext.disabled = wardrobeIndex === wardrobeCards.length - 1;
+    wardrobePosition.textContent = `${wardrobeIndex + 1} / ${wardrobeCards.length}`;
+    wardrobePosition.setAttribute("aria-label", `${wardrobeCards[wardrobeIndex].querySelector("h3").textContent}, ${wardrobeIndex + 1} of ${wardrobeCards.length}`);
+  }
+
+  function showWardrobeCard(index) {
+    const card = wardrobeCards[index];
+    if (!card) return;
+    wardrobeTrack.scrollTo({
+      left: card.offsetLeft - (wardrobeTrack.clientWidth - card.offsetWidth) / 2,
+      behavior: reducedMotion.matches ? "auto" : "smooth"
+    });
+  }
+
+  wardrobeOpen.addEventListener("click", async () => {
+    wardrobeOpen.disabled = true;
+    wardrobeOpen.setAttribute("aria-expanded", "true");
+    wardrobe.classList.add("is-opening");
+    if (!reducedMotion.matches) await wait(1100);
+    wardrobeEntrance.hidden = true;
+    wardrobeGallery.hidden = false;
+    wardrobe.classList.add("is-open");
+    updateWardrobe();
+    if (!wardrobeScene.inert) wardrobeTrack.focus({ preventScroll: true });
+  });
+  wardrobeClose.addEventListener("click", async () => {
+    const navigationToken = request;
+    wardrobeClose.disabled = true;
+    wardrobeTrack.scrollLeft = 0;
+    wardrobeGallery.hidden = true;
+    wardrobeEntrance.hidden = false;
+    wardrobe.classList.remove("is-open", "is-opening");
+    wardrobe.classList.add("is-closing");
+    if (!reducedMotion.matches) await wait(1350);
+    wardrobe.classList.remove("is-closing");
+    wardrobeOpen.disabled = false;
+    wardrobeOpen.setAttribute("aria-expanded", "false");
+    wardrobeClose.disabled = false;
+    if (navigationToken === request && scenes[current] === wardrobeScene) {
+      navigate(scenes.indexOf(wardrobeScene) + 1);
+    }
+  });
+  wardrobePrevious.addEventListener("click", () => showWardrobeCard(wardrobeIndex - 1));
+  wardrobeNext.addEventListener("click", () => showWardrobeCard(wardrobeIndex + 1));
+  wardrobeTrack.addEventListener("scroll", updateWardrobe, { passive: true });
+  wardrobeGallery.addEventListener("keydown", (event) => {
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    event.preventDefault();
+    event.stopPropagation();
+    showWardrobeCard(wardrobeIndex + (event.key === "ArrowRight" ? 1 : -1));
+  });
   dots.forEach((dot, i) => {
     dot.disabled = false;
     dot.dataset.state = i === current ? "current" : "visited";
