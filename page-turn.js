@@ -17,15 +17,13 @@
       background: "linear-gradient(to right, #45372b66, transparent 35%, #fff9 78%, #624a3977)"
     });
     outgoing.append(shade);
-    shade.animate([{ opacity: 0 }, { opacity: .55, offset: .6 }, { opacity: .8 }], {
-      duration: 1600, easing: "ease-in-out", fill: "forwards"
-    });
+    const options = { duration: 2500, easing: "cubic-bezier(.42, 0, .22, 1)", fill: "forwards" };
+    shade.animate([{ opacity: 0 }, { opacity: .8 }], options);
 
     const animation = outgoing.animate([
       { transformOrigin: "left center", transform: "perspective(1400px) rotateY(0deg)" },
-      { transformOrigin: "left center", transform: "perspective(1400px) rotateY(-32deg)", offset: .42 },
       { transformOrigin: "left center", transform: "perspective(1400px) rotateY(-90deg)" }
-    ], { duration: 1600, easing: "cubic-bezier(.45, 0, .2, 1)", fill: "forwards" });
+    ], options);
     animation.finished.then(() => shade.remove(), () => shade.remove());
     event.detail.animation = animation;
   });

@@ -18,9 +18,9 @@
   <link rel="stylesheet" href="all-invite/gulmohar-reverie/resources/css/nav.css?v=3">
   <link rel="stylesheet" href="all-invite/gulmohar-reverie/resources/css/intro.css?v=4">
   <link rel="stylesheet" href="all-invite/gulmohar-reverie/resources/css/lovesolutions.css?v=local">
-  <link rel="stylesheet" href="invite.css?v=32">
-  <script src="page-turn.js?v=2" defer></script>
-  <script src="invite.js?v=25" defer></script>
+  <link rel="stylesheet" href="invite.css?v=33">
+  <script src="page-turn.js?v=4" defer></script>
+  <script src="invite.js?v=29" defer></script>
   <noscript><style>.ms-intro{display:none!important}</style></noscript>
 </head>
 <body>
@@ -254,9 +254,9 @@
                             fetchpriority="low" style="--x: -167px; --y: -136px; --w: 462px; --h: 323px; --z: 230;">
                         <div class="scene-text" data-scene-text="names">
                             <p class="slot slot--invocation" data-slot="invocation">|| Om Shri Ganeshaya Namah ||</p>
-                            <p class="slot slot--invite-line" data-slot="invite-line">With the blessings of The
-                                Almighty, we invite you to
-                                grace the wedding celebrations of</p>
+                            <p class="slot slot--invite-line" data-slot="invite-line">By the grace of God and with hearts full of joy,
+                                we invite you to celebrate and bless
+                                the wedding celebrations of</p>
                             <p class="slot couple-name">Archika</p>
                             <p class="slot slot--ampersand" data-slot="ampersand">&amp;</p>
                             <p class="slot couple-name">Dipesh</p>
@@ -963,14 +963,16 @@
     <dialog id="ls-rsvp-dialog" class="ls-rsvp" aria-labelledby="ls-rsvp-title"><button type="button" class="ls-close"
             aria-label="Close RSVP form">×</button>
         <h2 id="ls-rsvp-title">Confirm Your Attendance</h2>
-        <p>RSVP delivery has not been configured. Please contact the couple directly.</p>
+        <p>Your RSVP will open in WhatsApp. Please send the message there to confirm.</p>
         <form><label>Name<input type="text" name="guestName" placeholder="Your full name"
                     required=""></label><label>Number<input type="tel" name="mobileNumber"
                     placeholder="Your phone number" required="" pattern="[\+0-9 \(\)\-]{8,20}"></label><label>Number of
                 guests<input type="number" name="familyGuestCount" placeholder="1" required=""
                     min="1"></label><label>Message for the couple<textarea name="message"
                     placeholder="Share your wishes for the couple" required=""></textarea></label>
-            <p role="alert" class="ls-error"></p><button type="submit">Send RSVP</button>
+            <p role="alert" class="ls-error"></p><button type="submit">Continue to WhatsApp</button>
+            <p role="status" class="ls-rsvp-status"></p>
+            <a class="ls-rsvp-whatsapp" target="_blank" rel="noopener noreferrer" hidden>Open WhatsApp</a>
         </form>
     </dialog>
 </body>

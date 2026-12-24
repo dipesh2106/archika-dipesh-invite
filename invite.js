@@ -23,6 +23,8 @@
   let arrivalTimer;
   let statusTimer;
   let introOpening = false;
+  let musicRequest = 0;
+  let musicFade;
 
   function announce(message) {
     status.textContent = message;
@@ -252,19 +254,45 @@
     frame.append(hit, hint);
   }
 
+  function playMusic(fadeIn = false) {
+    const token = ++musicRequest;
+    clearInterval(musicFade);
+    audio.volume = fadeIn ? 0 : 1;
+    audio.play().then(() => {
+      if (token !== musicRequest) return;
+      mute.setAttribute("aria-pressed", String(!audio.paused));
+      mute.setAttribute("aria-label", audio.paused ? "Play music" : "Pause music");
+      if (fadeIn && !audio.paused) {
+        const start = performance.now();
+        musicFade = setInterval(() => {
+          if (audio.paused) {
+            clearInterval(musicFade);
+            audio.volume = 1;
+            return;
+          }
+          const progress = Math.min((performance.now() - start) / 5000, 1);
+          audio.volume = progress * progress * (3 - 2 * progress);
+          if (progress === 1) clearInterval(musicFade);
+        }, 50);
+      }
+    }).catch(() => {
+      if (token !== musicRequest) return;
+      audio.volume = 1;
+      announce("Music could not be played. Please try again.");
+    });
+  }
+
   function toggleMusic() {
     if (!audio.paused) {
+      musicRequest++;
+      clearInterval(musicFade);
       audio.pause();
+      audio.volume = 1;
       mute.setAttribute("aria-pressed", "false");
       mute.setAttribute("aria-label", "Play music");
       return;
     }
-    audio.play().then(() => {
-      mute.setAttribute("aria-pressed", "true");
-      mute.setAttribute("aria-label", "Pause music");
-    }).catch(() => {
-      announce("Music could not be played. Please try again.");
-    });
+    playMusic();
   }
 
   async function animateCurtain() {
@@ -417,6 +445,7 @@
   async function openIntro() {
     if (introOpening) return;
     introOpening = true;
+    playMusic(true);
     if (!reducedMotion.matches) {
       try {
         await animateCurtain();
@@ -552,7 +581,35 @@
   });
   dialog.querySelector("form").addEventListener("submit", (event) => {
     event.preventDefault();
-    dialog.querySelector(".ls-error").textContent = "RSVP delivery is not configured. Please contact the couple directly.";
+    const form = event.currentTarget;
+    const error = dialog.querySelector(".ls-error");
+    const status = dialog.querySelector(".ls-rsvp-status");
+    const link = dialog.querySelector(".ls-rsvp-whatsapp");
+    error.textContent = "";
+    status.textContent = "";
+    link.hidden = true;
+
+    const name = form.elements.namedItem("guestName").value.trim();
+    const phone = form.elements.namedItem("mobileNumber").value.trim();
+    const guests = form.elements.namedItem("familyGuestCount").value;
+    const message = form.elements.namedItem("message").value.trim();
+    if (!name || !message) {
+      error.textContent = "Please enter your name and a message.";
+      form.elements.namedItem(!name ? "guestName" : "message").focus();
+      return;
+    }
+
+    const text = [
+      "RSVP for Archika & Dipesh's wedding",
+      `Name: ${name}`,
+      `Phone: ${phone}`,
+      `Number of guests: ${guests}`,
+      `Message: ${message}`
+    ].join("\n");
+    link.href = `https://wa.me/918824871870?text=${encodeURIComponent(text)}`;
+    link.hidden = false;
+    status.textContent = "Please send the message in WhatsApp to complete your RSVP. If it did not open, use the link below.";
+    link.click();
   });
   document.addEventListener("keydown", (event) => {
     if (!intro.hidden || dialog.open || event.altKey || event.ctrlKey || event.metaKey) return;
