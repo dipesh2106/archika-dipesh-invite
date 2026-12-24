@@ -16,6 +16,8 @@
   const dialog = document.querySelector("#ls-rsvp-dialog");
   const status = document.querySelector(".invite-status");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const hindi = document.documentElement.lang === "hi";
+  const translate = (english, hindiText) => hindi ? hindiText : english;
   const sceneLoads = new WeakMap();
   let current = 0;
   let request = 0;
@@ -73,7 +75,7 @@
       return image.decode().catch((error) => {
         image.classList.add("is-missing");
         console.error("Could not load invitation artwork:", image.dataset.src, error);
-        announce("Some invitation artwork could not be loaded.");
+        announce(translate("Some invitation artwork could not be loaded.", "निमंत्रण की कुछ तस्वीरें लोड नहीं हो सकीं।"));
       });
     }));
     sceneLoads.set(scene, loading);
@@ -221,7 +223,7 @@
   function navigate(index, withGesture = false) {
     goTo(index, withGesture).catch((error) => {
       console.error("Could not change invitation scene:", error);
-      announce("The next scene could not be opened. Please try again.");
+      announce(translate("The next scene could not be opened. Please try again.", "अगला दृश्य नहीं खुल सका। कृपया फिर से प्रयास करें।"));
     });
   }
 
@@ -261,7 +263,7 @@
     audio.play().then(() => {
       if (token !== musicRequest) return;
       mute.setAttribute("aria-pressed", String(!audio.paused));
-      mute.setAttribute("aria-label", audio.paused ? "Play music" : "Pause music");
+      mute.setAttribute("aria-label", audio.paused ? translate("Play music", "संगीत चलाएँ") : translate("Pause music", "संगीत रोकें"));
       if (fadeIn && !audio.paused) {
         const start = performance.now();
         musicFade = setInterval(() => {
@@ -278,7 +280,7 @@
     }).catch(() => {
       if (token !== musicRequest) return;
       audio.volume = 1;
-      announce("Music could not be played. Please try again.");
+      announce(translate("Music could not be played. Please try again.", "संगीत नहीं चल सका। कृपया फिर से प्रयास करें।"));
     });
   }
 
@@ -289,7 +291,7 @@
       audio.pause();
       audio.volume = 1;
       mute.setAttribute("aria-pressed", "false");
-      mute.setAttribute("aria-label", "Play music");
+      mute.setAttribute("aria-label", translate("Play music", "संगीत चलाएँ"));
       return;
     }
     playMusic();
@@ -451,7 +453,7 @@
         await animateCurtain();
       } catch (error) {
         console.error("Could not play the curtain opening animation:", error);
-        announce("The curtain animation could not be played.");
+        announce(translate("The curtain animation could not be played.", "पर्दे का दृश्य नहीं चल सका।"));
         intro.classList.add("is-opening");
       }
       await wait(150);
@@ -481,10 +483,10 @@
       .forEach((element, index) => element.style.setProperty("--copy-index", index));
   });
   loadScene(scenes[0]);
-  addGesture("mayra-mehendi", "Tap the balloon", [0, 1100, 340, 570], [170, 1340]);
-  addGesture("cocktail", "Touch the mirror", [0, 1060, 450, 800], [190, 1320]);
-  addGesture("haldi", "Tap to apply the haldi", [240, 1390, 750, 470], [620, 1600]);
-  addGesture("wedding", "Tap to shower blessings", [200, 1080, 530, 780], [450, 1280]);
+  addGesture("mayra-mehendi", translate("Tap the balloon", "गुब्बारे को छुएँ"), [0, 1100, 340, 570], [170, 1340]);
+  addGesture("cocktail", translate("Touch the mirror", "आईने को छुएँ"), [0, 1060, 450, 800], [190, 1320]);
+  addGesture("haldi", translate("Tap to apply the haldi", "हल्दी लगाने के लिए छुएँ"), [240, 1390, 750, 470], [620, 1600]);
+  addGesture("wedding", translate("Tap to shower blessings", "आशीर्वाद बरसाने के लिए छुएँ"), [200, 1080, 530, 780], [450, 1280]);
 
   const wardrobe = document.querySelector("[data-wardrobe]");
   const wardrobeOpen = wardrobe.querySelector("[data-wardrobe-open]");
@@ -509,7 +511,10 @@
     wardrobePrevious.disabled = wardrobeIndex === 0;
     wardrobeNext.disabled = wardrobeIndex === wardrobeCards.length - 1;
     wardrobePosition.textContent = `${wardrobeIndex + 1} / ${wardrobeCards.length}`;
-    wardrobePosition.setAttribute("aria-label", `${wardrobeCards[wardrobeIndex].querySelector("h3").textContent}, ${wardrobeIndex + 1} of ${wardrobeCards.length}`);
+    const positionLabel = hindi
+      ? `${wardrobeCards.length} में से ${wardrobeIndex + 1}`
+      : `${wardrobeIndex + 1} of ${wardrobeCards.length}`;
+    wardrobePosition.setAttribute("aria-label", `${wardrobeCards[wardrobeIndex].querySelector("h3").textContent}, ${positionLabel}`);
   }
 
   function showWardrobeCard(index) {
@@ -594,21 +599,24 @@
     const guests = form.elements.namedItem("familyGuestCount").value;
     const message = form.elements.namedItem("message").value.trim();
     if (!name || !message) {
-      error.textContent = "Please enter your name and a message.";
+      error.textContent = translate("Please enter your name and a message.", "कृपया अपना नाम और संदेश लिखें।");
       form.elements.namedItem(!name ? "guestName" : "message").focus();
       return;
     }
 
     const text = [
-      "RSVP for Archika & Dipesh's wedding",
-      `Name: ${name}`,
-      `Phone: ${phone}`,
-      `Number of guests: ${guests}`,
-      `Message: ${message}`
+      translate("RSVP for Archika & Dipesh's wedding", "अर्चिका और दीपेश के विवाह में उपस्थिति की पुष्टि"),
+      `${translate("Name", "नाम")}: ${name}`,
+      `${translate("Phone", "फोन")}: ${phone}`,
+      `${translate("Number of guests", "मेहमानों की संख्या")}: ${guests}`,
+      `${translate("Message", "संदेश")}: ${message}`
     ].join("\n");
     link.href = `https://wa.me/918824871870?text=${encodeURIComponent(text)}`;
     link.hidden = false;
-    status.textContent = "Please send the message in WhatsApp to complete your RSVP. If it did not open, use the link below.";
+    status.textContent = translate(
+      "Please send the message in WhatsApp to complete your RSVP. If it did not open, use the link below.",
+      "उपस्थिति की पुष्टि के लिए व्हाट्सऐप में संदेश भेजें। यदि वह नहीं खुला, तो नीचे दिए गए लिंक का उपयोग करें।"
+    );
     link.click();
   });
   document.addEventListener("keydown", (event) => {
