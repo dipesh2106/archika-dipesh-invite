@@ -1,3 +1,6 @@
+/* Keep automatic dark mode from recoloring text over the fixed artwork. */
+:root { color-scheme: only light; }
+
 .stage.is-desktop .stage__device {
   border-radius: 0;
   box-shadow: none;
@@ -142,23 +145,28 @@
 }
 
 .scene[data-scene="names"] .scene-text {
-  top: 230px;
+  top: 190px;
   left: 100px;
   width: 880px;
-  gap: 35px;
+  gap: 24px;
   color: #535514;
-  font: 600 34px/1.2 var(--font-body);
+  font: 600 39px/1.2 var(--font-body);
 }
 
-.scene[data-scene="names"] .slot--invocation { font-size: 25px; }
+.scene[data-scene="names"] .slot--invocation { font-size: 30px; }
 .scene[data-scene="names"] .slot--invite-line { max-width: 760px; }
 .scene[data-scene="names"] .couple-name {
   color: #b52645;
-  font: 60px/1.2 var(--font-display);
+  font: 72px/1.2 var(--font-display);
 }
+.scene[data-scene="names"] .slot--parentage {
+  margin-top: -13px;
+  font-size: 36px;
+}
+.scene[data-scene="names"] .slot--parentage + .slot--parentage { margin-top: -24px; }
 .scene[data-scene="names"] .slot--ampersand {
   color: #b52645;
-  font: 56px/1 var(--font-script);
+  font: 64px/1 var(--font-script);
 }
 
 .page-hint {
@@ -180,27 +188,39 @@
 .event-copy {
   position: absolute;
   z-index: 450;
-  top: 320px;
+  top: 245px;
   left: 90px;
   width: 900px;
   color: #535514;
   text-align: center;
-  font: 600 38px/1.18 var(--font-body);
+  font: 600 50px/1.18 var(--font-body);
   pointer-events: none;
 }
 
 .event-copy p, .event-copy h2 { margin: 0; }
-.event-copy .event-weekday { margin-bottom: 15px; font-size: 30px; letter-spacing: .08em; }
-.event-copy .event-date { font-size: 78px; line-height: 1; }
+.event-copy .event-date { font-size: 86px; line-height: 1; }
 .event-date sup { font-size: .45em; }
-.event-copy .event-month { margin-top: 20px; font-size: 37px; text-transform: uppercase; }
-.event-copy h2 { margin: 32px 0 34px; color: #b4425f; font: 72px/1 var(--font-script); }
-.event-copy .event-location { margin-top: 35px; color: #a53d52; font-size: 38px; }
-.event-copy--night { top: 490px; color: #fffaf0; }
+.event-copy .event-month { margin-top: 16px; font-size: 44px; text-transform: uppercase; }
+.event-copy h2 { margin: 26px 0 28px; color: #b4425f; font: 100px/1 var(--font-script); }
+.event-copy .event-meal { margin-top: 8px; color: #a53d52; font-size: 40px; }
+.event-copy .event-ceremony { margin-top: 14px; font-size: 44px; }
+.event-copy .event-note { color: #a53d52; font-size: 40px; }
+.event-copy .event-venue-label { margin-top: 20px; font-size: 37px; }
+.event-copy .event-location { margin-top: 5px; font-size: 50px; }
+html[lang="hi"] .event-copy h2 { font-size: 80px; }
+.event-copy--night { top: 440px; left: 0; width: 720px; color: #fffaf0; }
 .event-copy--night h2 { color: #f0dfc0; }
+.event-copy--night .event-ceremony { margin-top: 4px; color: #f4c77c; font-size: 48px; }
+.event-copy--night .event-time { font-size: 46px; }
+.event-copy--night .event-meal,
 .event-copy--night .event-location { color: #f0dfc0; }
-.scene[data-scene="wedding"] .event-copy { top: 300px; }
-.scene[data-scene="haldi"] .event-copy { top: 345px; }
+.scene[data-scene="cocktail"] .fx-hint__chip {
+  left: calc(740px - var(--fx-x, 540px));
+  top: calc(var(--fx-chip-y) + 50px);
+}
+.scene[data-scene="wedding"] .event-copy { top: 250px; }
+.scene[data-scene="wedding"] .event-ceremony { margin-top: 28px; font-size: 50px; }
+.scene[data-scene="haldi"] .event-copy { top: 340px; }
 
 .scene[data-scene="last"] .scene-text {
   top: 300px;
@@ -556,8 +576,9 @@ html[lang="hi"] .wardrobe-gallery__hint { font-weight: 400; }
   to { opacity: 1; transform: translateY(-50%); }
 }
 
-.scene[data-scene="cover"] .scene-text.ms-text { top: -40px; }
-.scene[data-scene="cover"] .cv-cartouche { top: 296px; }
+.scene[data-scene="cover"] .scene-text.ms-text { top: -70px; }
+html[lang="en"] .scene[data-scene="cover"] [data-block="couple-names"] .ms-r { font-size: 63px !important; }
+.scene[data-scene="cover"] .cv-cartouche { top: 266px; }
 
 @font-face {
   font-family: "Cormorant venue x";
