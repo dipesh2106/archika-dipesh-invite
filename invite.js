@@ -63,6 +63,7 @@
         scene.style.setProperty("--wardrobe-card-width", `${cardWidth}px`);
         scene.style.setProperty("--wardrobe-track-padding", `${(1080 - cardWidth) / 2}px`);
         scene.style.setProperty("--wardrobe-control-size", `${Math.max(124, 44 / scale)}px`);
+        scene.style.setProperty("--wardrobe-hint-size", `${Math.max(48, 14 / scale)}px`);
       }
     }
   }

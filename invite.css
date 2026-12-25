@@ -249,6 +249,27 @@ html[lang="hi"] .wardrobe-card__description {
 html[lang="hi"] .scene[data-scene="cover"] .cover-venue { line-height: 1.3; }
 html[lang="hi"] .slot--invite-line,
 html[lang="hi"] .slot--await-line { line-height: 1.45; }
+html[lang="hi"] .ms-text .ms-r,
+html[lang="hi"] .scene[data-scene="cover"] .cover-venue,
+html[lang="hi"] .scene[data-scene="names"] .scene-text,
+html[lang="hi"] .event-copy,
+html[lang="hi"] .scene[data-scene="last"] .scene-text,
+html[lang="hi"] .wardrobe__header h2,
+html[lang="hi"] .wardrobe-card__title,
+html[lang="hi"] .wardrobe-card__description,
+html[lang="hi"] .wardrobe-card__copy,
+html[lang="hi"] .wardrobe-card__copy h3,
+html[lang="hi"] .hi-cover-sign {
+  font-weight: 400 !important;
+}
+html[lang="hi"] .curtain-hint,
+html[lang="hi"] .page-hint,
+html[lang="hi"] .wardrobe-cabinet__label,
+html[lang="hi"] .closing-rsvp,
+html[lang="hi"] .ls-scene-map,
+html[lang="hi"] .ls-rsvp-whatsapp {
+  font-weight: 500;
+}
 .hi-cover-sign {
   position: absolute;
   left: 850px;
@@ -520,7 +541,16 @@ html[lang="hi"] .slot--await-line { line-height: 1.45; }
   background: #fffaf0e8;
 }
 .wardrobe-gallery__controls button:disabled { opacity: .35; cursor: default; }
-.wardrobe-gallery__hint { margin: 12px 0 0; font: italic 32px/1.2 "Cormorant Garamond", Georgia, "Times New Roman", serif; }
+.wardrobe-gallery__hint {
+  width: fit-content;
+  max-width: 90%;
+  margin: 12px auto 0;
+  color: #241a17;
+  text-align: center;
+  text-shadow: 0 1px 3px #fffaf0, 0 0 8px #fffaf0, 0 0 12px #fffaf0;
+  font: 600 var(--wardrobe-hint-size, 48px)/1.25 "Cormorant venue x", "Cormorant Garamond", Georgia, "Times New Roman", serif;
+}
+html[lang="hi"] .wardrobe-gallery__hint { font-weight: 400; }
 @keyframes wardrobe-reveal {
   from { opacity: 0; transform: translateY(calc(-50% + 35px)); }
   to { opacity: 1; transform: translateY(-50%); }
@@ -528,6 +558,14 @@ html[lang="hi"] .slot--await-line { line-height: 1.45; }
 
 .scene[data-scene="cover"] .scene-text.ms-text { top: -40px; }
 .scene[data-scene="cover"] .cv-cartouche { top: 296px; }
+
+@font-face {
+  font-family: "Cormorant venue x";
+  src: url("all-invite/gulmohar-reverie/resources/fonts/cormorant-garamond-600-x.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  unicode-range: U+0078;
+}
 
 .scene[data-scene="cover"] .cover-venue {
   top: 602px;
@@ -538,7 +576,7 @@ html[lang="hi"] .slot--await-line { line-height: 1.45; }
   align-items: center;
   color: #a53d52;
   text-align: center;
-  font: 600 43px/1.1 "Cormorant Garamond", Georgia, serif;
+  font: 600 43px/1.1 "Cormorant venue x", "Cormorant Garamond", Georgia, serif;
 }
 .cover-venue__name {
   display: flex;
