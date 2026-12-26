@@ -18,6 +18,7 @@
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const hindi = document.documentElement.lang === "hi";
   const translate = (english, hindiText) => hindi ? hindiText : english;
+  const rsvpFormUrl = "https://script.google.com/macros/s/AKfycbzly7R8WY5U5JOnMlCZnGrkKdBEFOITv1H4YvMeyJijIx44yb8J79JCbwT5vWtzzQ/exec";
   const sceneLoads = new WeakMap();
   let current = 0;
   let request = 0;
@@ -580,7 +581,33 @@
   document.querySelector("[data-cover-hit]").addEventListener("click", () => navigate(1, true));
   document.querySelector("[data-advance]").addEventListener("click", () => navigate(2, true));
   document.querySelector("[data-replay]").addEventListener("click", () => navigate(0));
-  document.querySelector("[data-open-rsvp]").addEventListener("click", () => dialog.showModal());
+  document.querySelector("[data-open-rsvp]").addEventListener("click", () => {
+    if (rsvpFormUrl) {
+      const hosted = dialog.querySelector("[data-rsvp-hosted]");
+      const frame = hosted.querySelector("iframe");
+      const link = hosted.querySelector("a");
+      dialog.querySelector("[data-rsvp-legacy]").hidden = true;
+      hosted.hidden = false;
+      try {
+        const url = new URL(rsvpFormUrl);
+        if (url.protocol !== "https:" || url.hostname !== "script.google.com" || !url.pathname.endsWith("/exec")) {
+          throw new Error("RSVP form URL must be a deployed Google Apps Script URL.");
+        }
+        url.searchParams.set("lang", hindi ? "hi" : "en");
+        link.href = url.href;
+        link.hidden = false;
+        if (!frame.src) frame.src = url.href;
+        frame.hidden = false;
+      } catch (error) {
+        console.error("Could not open RSVP form:", error);
+        hosted.querySelector("[role='alert']").textContent = translate(
+          "The RSVP form is not configured correctly. Please contact the family.",
+          "उपस्थिति फॉर्म सही ढंग से सेट नहीं है। कृपया परिवार से संपर्क करें।"
+        );
+      }
+    }
+    dialog.showModal();
+  });
   dialog.querySelector(".ls-close").addEventListener("click", () => dialog.close());
   dialog.addEventListener("click", (event) => {
     if (event.target === dialog) dialog.close();
@@ -606,7 +633,7 @@
     }
 
     const text = [
-      translate("RSVP for Archika & Dipesh's wedding", "अर्चिका और दीपेश के विवाह में उपस्थिति की पुष्टि"),
+      translate("RSVP for Archika & Dipesh's wedding", "अर्चिका एवं दिपेश के विवाह में उपस्थिति की पुष्टि"),
       `${translate("Name", "नाम")}: ${name}`,
       `${translate("Phone", "फोन")}: ${phone}`,
       `${translate("Number of guests", "मेहमानों की संख्या")}: ${guests}`,

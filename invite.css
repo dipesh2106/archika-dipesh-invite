@@ -786,6 +786,33 @@ html[lang="en"] .scene[data-scene="cover"] [data-block="couple-names"] .ms-r { f
 }
 .invite-status:empty { display: none; }
 
+.ls-rsvp h2 {
+  margin-right: 40px;
+  font-size: clamp(18px, 5vw, 26px);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.ls-rsvp-hosted iframe {
+  display: block;
+  width: 100%;
+  height: 600px;
+  border: 0;
+  background: #fcf8ef;
+}
+.ls-rsvp-hosted iframe[hidden] { display: none; }
+.ls-rsvp-hosted [role="alert"] { color: #941e39; }
+.ls-rsvp-fallback {
+  position: sticky;
+  bottom: 0;
+  margin: 0;
+  padding: 8px 0 0;
+  background: #fcf8ef;
+  font-size: 12px;
+  line-height: 1.4;
+  text-align: right;
+}
+.ls-rsvp-fallback a { color: inherit; }
+
 @media (prefers-reduced-motion: reduce) {
   .haldi-couple-after { transition: none; }
   .wardrobe-cabinet__label { transition: none; }

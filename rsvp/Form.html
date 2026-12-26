@@ -1,0 +1,92 @@
+<!doctype html>
+<html>
+<head>
+  <base target="_top">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    :root { color-scheme: only light; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 8px; background: #fcf8ef; color: #535514; font: 16px/1.4 Georgia, serif; }
+    label { display: block; margin: 0 0 14px; }
+    input, textarea { display: block; width: 100%; margin-top: 5px; padding: 10px; border: 1px solid #aaa58e; border-radius: 8px; background: #fff; color: #241a17; font: 16px system-ui, sans-serif; }
+    textarea { min-height: 75px; resize: vertical; }
+    button { padding: 10px 18px; border: 1px solid #8c896a; border-radius: 8px; background: #535514; color: #fff; font: 16px Georgia, serif; cursor: pointer; }
+    button:disabled { opacity: .65; cursor: wait; }
+    [role="alert"] { color: #941e39; }
+    [hidden] { display: none; }
+  </style>
+</head>
+<body>
+  <form id="rsvp">
+    <label><span data-text="name"></span><input name="name" required maxlength="200" autocomplete="name"></label>
+    <label><span data-text="phone"></span><input name="phone" type="tel" required maxlength="20" pattern="[\+0-9 \(\)\-]{8,20}" autocomplete="tel"></label>
+    <label><span data-text="guests"></span><input name="guests" type="number" min="1" step="1" required></label>
+    <label><span data-text="message"></span><textarea name="message" required maxlength="2000"></textarea></label>
+    <p id="error" role="alert"></p>
+    <button type="submit" data-text="submit"></button>
+  </form>
+  <p id="success" role="status" hidden></p>
+  <noscript>JavaScript is required to send an RSVP.</noscript>
+  <script>
+    const language = <?!= JSON.stringify(language) ?>;
+    const submissionId = <?!= JSON.stringify(submissionId) ?>;
+    const copy = {
+      en: {
+        name: "Name", phone: "Phone number", guests: "Number of guests",
+        message: "Message for the couple", submit: "Send RSVP", sending: "Sending...",
+        success: "Thank you! Your RSVP has been received.",
+        error: "Your RSVP could not be saved. Please try again."
+      },
+      hi: {
+        name: "नाम", phone: "फोन नंबर", guests: "मेहमानों की संख्या",
+        message: "वर-वधू के लिए संदेश", submit: "उपस्थिति भेजें", sending: "भेजा जा रहा है...",
+        success: "धन्यवाद! आपकी उपस्थिति की पुष्टि प्राप्त हो गई है।",
+        error: "आपकी पुष्टि सहेजी नहीं जा सकी। कृपया फिर से प्रयास करें।"
+      }
+    }[language];
+    document.documentElement.lang = language;
+    document.querySelectorAll("[data-text]").forEach(element => {
+      element.textContent = copy[element.dataset.text];
+    });
+
+    const form = document.querySelector("#rsvp");
+    const button = form.querySelector("button");
+    const error = document.querySelector("#error");
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      if (button.disabled) return;
+      error.textContent = "";
+      button.disabled = true;
+      button.textContent = copy.sending;
+      if (!window.google || !google.script || !google.script.run) {
+        console.error("Google Apps Script bridge is unavailable.");
+        error.textContent = copy.error;
+        button.disabled = false;
+        button.textContent = copy.submit;
+        return;
+      }
+      google.script.run
+        .withSuccessHandler(() => {
+          form.hidden = true;
+          const success = document.querySelector("#success");
+          success.textContent = copy.success;
+          success.hidden = false;
+        })
+        .withFailureHandler(failure => {
+          console.error("Could not save RSVP:", failure);
+          error.textContent = copy.error;
+          button.disabled = false;
+          button.textContent = copy.submit;
+        })
+        .saveRsvp({
+          id: submissionId,
+          name: form.elements.namedItem("name").value,
+          phone: form.elements.namedItem("phone").value,
+          guests: form.elements.namedItem("guests").value,
+          message: form.elements.namedItem("message").value,
+          language
+        });
+    });
+  </script>
+</body>
+</html>

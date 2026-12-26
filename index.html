@@ -22,9 +22,9 @@
   <link rel="stylesheet" href="all-invite/gulmohar-reverie/resources/css/nav.css?v=3">
   <link rel="stylesheet" href="all-invite/gulmohar-reverie/resources/css/intro.css?v=4">
   <link rel="stylesheet" href="all-invite/gulmohar-reverie/resources/css/lovesolutions.css?v=local">
-  <link rel="stylesheet" href="invite.css?v=45">
+  <link rel="stylesheet" href="invite.css?v=49">
   <script src="page-turn.js?v=4" defer></script>
-  <script src="invite.js?v=32" defer></script>
+  <script src="invite.js?v=35" defer></script>
   <noscript><style>.ms-intro{display:none!important}</style></noscript>
 </head>
 <body>
@@ -979,7 +979,9 @@
             design ↗︎</a></nav>
     <dialog id="ls-rsvp-dialog" class="ls-rsvp" aria-labelledby="ls-rsvp-title"><button type="button" class="ls-close"
             aria-label="Close RSVP form">×</button>
-        <h2 id="ls-rsvp-title">Confirm Your Attendance</h2>
+        <h2 id="ls-rsvp-title">Kindly Grace Us With <br> Your Presence</h2>
+        <p>Our celebration won’t be complete without you. Please let us know if you’ll be joining us.</p>
+        <div data-rsvp-legacy>
         <p>Your RSVP will open in WhatsApp. Please send the message there to confirm.</p>
         <form><label>Name<input type="text" name="guestName" placeholder="Your full name"
                     required=""></label><label>Number<input type="tel" name="mobileNumber"
@@ -991,6 +993,12 @@
             <p role="status" class="ls-rsvp-status"></p>
             <a class="ls-rsvp-whatsapp" target="_blank" rel="noopener noreferrer" hidden>Open WhatsApp</a>
         </form>
+        </div>
+        <div class="ls-rsvp-hosted" data-rsvp-hosted hidden>
+            <p role="alert"></p>
+            <iframe title="RSVP form" hidden></iframe>
+            <p class="ls-rsvp-fallback">If the form does not load, <a target="_blank" rel="noopener noreferrer" hidden>open it in a new tab</a>.</p>
+        </div>
     </dialog>
 </body>
 
