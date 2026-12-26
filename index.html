@@ -22,9 +22,9 @@
   <link rel="stylesheet" href="all-invite/gulmohar-reverie/resources/css/nav.css?v=3">
   <link rel="stylesheet" href="all-invite/gulmohar-reverie/resources/css/intro.css?v=4">
   <link rel="stylesheet" href="all-invite/gulmohar-reverie/resources/css/lovesolutions.css?v=local">
-  <link rel="stylesheet" href="invite.css?v=49">
+  <link rel="stylesheet" href="invite.css?v=51">
   <script src="page-turn.js?v=4" defer></script>
-  <script src="invite.js?v=35" defer></script>
+  <script src="invite.js?v=38" defer></script>
   <noscript><style>.ms-intro{display:none!important}</style></noscript>
 </head>
 <body>
@@ -996,7 +996,17 @@
         </div>
         <div class="ls-rsvp-hosted" data-rsvp-hosted hidden>
             <p role="alert"></p>
-            <iframe title="RSVP form" hidden></iframe>
+            <div class="ls-rsvp-frame" data-rsvp-frame>
+                <iframe title="RSVP form" hidden></iframe>
+                <div class="ls-rsvp-loading" data-rsvp-loading role="status" hidden>
+                    <svg class="ls-rsvp-loading__rings" viewBox="0 0 170 145" aria-hidden="true" focusable="false">
+                        <path class="ls-rsvp-loading__ring" pathLength="1" d="M75 58 A46 46 0 1 0 90 76"></path>
+                        <path class="ls-rsvp-loading__ring" pathLength="1" d="M79 119 A46 46 0 1 1 94 135"></path>
+                        <path class="ls-rsvp-loading__diamond" pathLength="1" d="M49 2 L67 20 L49 38 L31 20 Z"></path>
+                    </svg>
+                    <span>Preparing your invitation...</span>
+                </div>
+            </div>
             <p class="ls-rsvp-fallback">If the form does not load, <a target="_blank" rel="noopener noreferrer" hidden>open it in a new tab</a>.</p>
         </div>
     </dialog>

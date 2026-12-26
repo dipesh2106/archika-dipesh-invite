@@ -18,7 +18,22 @@
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const hindi = document.documentElement.lang === "hi";
   const translate = (english, hindiText) => hindi ? hindiText : english;
-  const rsvpFormUrl = "https://script.google.com/macros/s/AKfycbzly7R8WY5U5JOnMlCZnGrkKdBEFOITv1H4YvMeyJijIx44yb8J79JCbwT5vWtzzQ/exec";
+  const rsvpFormUrl = "https://script.google.com/macros/s/AKfycbw7GOmzQj13cxwe1icsi1TKNI1DTBxVVKfhoKecJoOg5j_rv-cLFABd3n8FzaFm_fY/exec";
+  window.addEventListener("message", (event) => {
+    if (!/^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/i.test(event.origin) ||
+        !event.data || event.data.type !== "wedding-rsvp-height" ||
+        !Number.isInteger(event.data.height) || event.data.height < 1 || event.data.height > 100000) return;
+    const frame = dialog.querySelector("[data-rsvp-hosted] iframe");
+    let source = event.source;
+    for (let depth = 0; source && depth < 16; depth++) {
+      if (source === frame.contentWindow) {
+        frame.style.height = `${event.data.height}px`;
+        return;
+      }
+      if (source === window || source === source.parent) return;
+      source = source.parent;
+    }
+  });
   const sceneLoads = new WeakMap();
   let current = 0;
   let request = 0;
@@ -586,6 +601,8 @@
       const hosted = dialog.querySelector("[data-rsvp-hosted]");
       const frame = hosted.querySelector("iframe");
       const link = hosted.querySelector("a");
+      const frameContainer = hosted.querySelector("[data-rsvp-frame]");
+      const loading = hosted.querySelector("[data-rsvp-loading]");
       dialog.querySelector("[data-rsvp-legacy]").hidden = true;
       hosted.hidden = false;
       try {
@@ -596,7 +613,36 @@
         url.searchParams.set("lang", hindi ? "hi" : "en");
         link.href = url.href;
         link.hidden = false;
-        if (!frame.src) frame.src = url.href;
+        if (!frame.src) {
+          const ring = loading.querySelector(".ls-rsvp-loading__ring");
+          let frameLoaded = false;
+          let cycleCompleted = reducedMotion.matches;
+          const revealForm = () => {
+            if (!frameLoaded || !cycleCompleted) return;
+            ring.removeEventListener("animationiteration", finishCycle);
+            reducedMotion.removeEventListener("change", handleMotionChange);
+            loading.hidden = true;
+            delete frameContainer.dataset.loading;
+            frame.removeAttribute("aria-busy");
+          };
+          const finishCycle = () => {
+            cycleCompleted = true;
+            revealForm();
+          };
+          const handleMotionChange = (event) => {
+            if (event.matches) finishCycle();
+          };
+          loading.hidden = false;
+          frameContainer.dataset.loading = "true";
+          frame.setAttribute("aria-busy", "true");
+          ring.addEventListener("animationiteration", finishCycle, { once: true });
+          reducedMotion.addEventListener("change", handleMotionChange);
+          frame.addEventListener("load", () => {
+            frameLoaded = true;
+            revealForm();
+          }, { once: true });
+          frame.src = url.href;
+        }
         frame.hidden = false;
       } catch (error) {
         console.error("Could not open RSVP form:", error);

@@ -52,6 +52,20 @@
     const form = document.querySelector("#rsvp");
     const button = form.querySelector("button");
     const error = document.querySelector("#error");
+    const reportHeight = () => {
+      if (window === window.top) return;
+      window.top.postMessage({
+        type: "wedding-rsvp-height",
+        height: Math.ceil(document.body.getBoundingClientRect().height)
+      }, "*");
+    };
+    if (window.ResizeObserver) {
+      new ResizeObserver(reportHeight).observe(document.body);
+    } else {
+      console.warn("ResizeObserver is unavailable; RSVP resizing may be limited.");
+      window.addEventListener("resize", reportHeight);
+    }
+    reportHeight();
     form.addEventListener("submit", event => {
       event.preventDefault();
       if (button.disabled) return;
@@ -63,6 +77,7 @@
         error.textContent = copy.error;
         button.disabled = false;
         button.textContent = copy.submit;
+        reportHeight();
         return;
       }
       google.script.run
@@ -71,12 +86,14 @@
           const success = document.querySelector("#success");
           success.textContent = copy.success;
           success.hidden = false;
+          reportHeight();
         })
         .withFailureHandler(failure => {
           console.error("Could not save RSVP:", failure);
           error.textContent = copy.error;
           button.disabled = false;
           button.textContent = copy.submit;
+          reportHeight();
         })
         .saveRsvp({
           id: submissionId,

@@ -29,3 +29,5 @@ responses, including spam; the form does not provide access to read the sheet.
 Do not share the sheet itself publicly. After changing the Apps Script files,
 use **Deploy > Manage deployments**, edit the existing web app deployment,
 select **New version**, and deploy it. The changes apply to new responses.
+The invitation adjusts the embedded form's height when this folder's current
+`Form.html` is deployed; until then it uses a fixed-height fallback.
