@@ -99,7 +99,7 @@
   transform: translateY(8px);
   transition: opacity .65s ease, transform .65s ease;
 }
-.curtain-reveal .curtain-ampersand { font: .8em/1 var(--font-script); }
+.curtain-reveal .curtain-ampersand { font: inherit; font-size: .8em; line-height: 1; }
 .intro-curtain.is-opening .curtain-reveal > span {
   opacity: 1;
   transform: translateY(0);
@@ -234,16 +234,347 @@ html[lang="hi"] .event-copy h2 { font-size: 80px; }
 .closing-rsvp {
   min-width: 360px;
   padding: 17px 35px;
-  border: 2px solid #a99f7b;
+  border: 2px solid #8d304a;
   border-radius: 70px;
   background: #fffaf0d9;
-  color: #535514;
+  color: #8d304a;
   font: 600 40px var(--font-body);
   cursor: pointer;
   pointer-events: auto;
 }
 
 .slot--family { text-transform: none; }
+
+.celebration-dates,
+.real-us {
+  position: absolute;
+  top: 220px;
+  left: 110px;
+  z-index: 100;
+  width: 860px;
+  color: #535514;
+  text-align: center;
+  font: 42px/1.35 var(--font-body);
+  pointer-events: auto;
+}
+.celebration-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  margin: 0 0 25px;
+  color: #a53d52;
+  font-size: 30px;
+  letter-spacing: .12em;
+}
+.celebration-eyebrow::before,
+.celebration-eyebrow::after {
+  content: "";
+  width: 85px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #b49356);
+}
+.celebration-eyebrow::after { transform: rotate(180deg); }
+.celebration-dates {
+  padding: 40px 30px;
+  border: 2px solid #b49356aa;
+  border-radius: 60px;
+  background: linear-gradient(145deg, #fffdf5f5, #fcf4e7ed);
+  box-shadow: 0 18px 50px #433a1726, inset 0 0 60px #c9a35c12;
+}
+.celebration-dates::before,
+.family-query::before {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border: 2px solid #b493564d;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.celebration-dates h2,
+.real-us h2 { margin: 0; color: #8d304a; font: 600 64px/1.2 var(--font-body); }
+.celebration-dates__place { margin: 28px 0 40px; font-style: italic; }
+.celebration-dates sup { font-size: .6em; }
+.celebration-button {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  min-height: var(--map-control-size, 124px);
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 10px 26px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #fff8e9;
+  font: 600 36px/1.3 var(--font-body);
+  cursor: pointer;
+  transition: box-shadow .25s ease, background .25s ease;
+}
+.celebration-button::before {
+  content: "";
+  position: absolute;
+  inset: 18px 0;
+  z-index: -1;
+  border: 2px solid #d2af6b;
+  border-radius: inherit;
+  background: linear-gradient(135deg, #a53d52, #802a43);
+  box-shadow: 0 6px 18px #802a4326;
+  transition: background .25s ease, box-shadow .25s ease;
+}
+.celebration-button:hover::before { box-shadow: 0 8px 22px #802a4333; }
+.celebration-dates .celebration-button {
+  width: 50%;
+  gap: 12px;
+  padding: 8px 20px;
+  color: #8d304a;
+  font-size: 32px;
+}
+.celebration-dates .celebration-button::before {
+  inset: 24px 0;
+  background: #fffaf0;
+  box-shadow: 0 6px 18px #b4935626, inset 0 0 0 5px #b493560d;
+}
+.celebration-dates .celebration-button:hover::before { background: #f8edd9; box-shadow: 0 8px 22px #b4935633; }
+.celebration-button svg {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+}
+.celebration-dates .celebration-button svg { width: 36px; height: 36px; }
+.celebration-events {
+  margin: 65px 35px 35px;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+.celebration-events li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  min-height: 215px;
+}
+.celebration-events li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: calc(50% + 54px);
+  bottom: -54px;
+  left: 54px;
+  border-left: 2px solid #a99f7b;
+}
+.celebration-events__number {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 108px;
+  height: 108px;
+  border: 2px solid #b49356;
+  border-radius: 50%;
+  outline: 2px solid #b493564d;
+  outline-offset: 7px;
+  background: radial-gradient(circle at 35% 25%, #fffdf7, #f3e5c9);
+  box-shadow: 0 5px 18px #b4935626;
+  color: #a53d52;
+  font: 42px var(--font-body);
+}
+.celebration-events h3 { margin: 0 0 8px; color: #a53d52; font: 600 52px/1.2 var(--font-body); }
+.celebration-events p { margin: 4px 0; font-size: 38px; }
+.celebration-events .celebration-events__time { color: #a53d52; font-size: 36px; }
+.celebration-dates__venue { margin: 20px 0 0; font-size: 36px; }
+.celebration-dates__venue a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--map-control-size, 124px);
+  color: #8d304a;
+  text-decoration: underline;
+  text-underline-offset: 8px;
+  text-decoration-color: #b49356;
+}
+.real-us { top: 180px; }
+.real-us__portrait {
+  position: relative;
+  width: 650px;
+  box-sizing: border-box;
+  margin: 55px auto 115px;
+  padding: 22px 22px 16px;
+  border: 2px solid #d2af6b;
+  background: linear-gradient(135deg, #fffdf7, #f8eedb);
+  box-shadow: 0 20px 50px #433a1740, 12px 12px 0 #fcf8ef88;
+  transform: rotate(-3deg);
+}
+.real-us__portrait::before {
+  content: "";
+  position: absolute;
+  top: -25px;
+  left: calc(50% - 80px);
+  width: 160px;
+  height: 55px;
+  border: 2px solid #b4935633;
+  background: repeating-linear-gradient(45deg, #e8d2a2bb 0 8px, #f5e4bfbb 8px 16px);
+  transform: rotate(-14deg);
+}
+.real-us__portrait img {
+  display: block;
+  width: 100%;
+  height: var(--real-photo-height, 700px);
+  object-fit: cover;
+  object-position: center 65%;
+}
+.real-us__portrait figcaption { padding-top: 18px; color: #a53d52; font: 52px/1.2 var(--font-body); }
+.real-us__names {
+  position: relative;
+  width: max-content;
+  max-width: 100%;
+  margin: 24px auto 44px;
+  padding: 6px 32px;
+  border-top: 1px solid #b493564d;
+  border-bottom: 1px solid #b493564d;
+  background: linear-gradient(90deg, transparent, #fff9e5d9 18% 82%, transparent);
+  color: #6e283e;
+  text-shadow: 0 1px 4px #fff;
+  font: 400 58px/1.3 var(--font-body);
+}
+.real-us__names::before,
+.real-us__names::after {
+  content: "";
+  position: absolute;
+  top: calc(50% - 4px);
+  width: 8px;
+  height: 8px;
+  background: #b49356;
+  transform: rotate(45deg);
+}
+.real-us__names::before { left: 10px; }
+.real-us__names::after { right: 10px; }
+.real-us__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+.real-us__actions .celebration-button {
+  width: 500px;
+  gap: 12px;
+  padding: 8px 24px;
+  font-size: 36px;
+}
+.real-us__actions svg { width: 36px; height: 36px; }
+/* The original invitation subset omits q; keep it in the same font family. */
+@font-face {
+  font-family: "Cormorant query q";
+  src: url("all-invite/gulmohar-reverie/resources/fonts/cormorant-garamond-600-q.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0071;
+}
+.family-query {
+  position: relative;
+  z-index: 100;
+  width: 620px;
+  padding: 30px 20px;
+  border: 2px solid #b49356aa;
+  border-radius: 50px;
+  background: linear-gradient(145deg, #fffdf5f2, #fcf4e7eb);
+  box-shadow: 0 12px 35px #433a1726;
+  color: #535514;
+  text-align: center;
+  font: 600 42px/1.3 var(--font-body);
+  pointer-events: auto;
+}
+.family-query p { margin: 0 0 25px; color: #8d304a; }
+html[lang="en"] .family-query { font-family: "Cormorant query q", var(--font-body); }
+html[lang="hi"] .family-query,
+html[lang="hi"] .family-query p { font-family: var(--font-body) !important; }
+.family-query button {
+  display: inline-grid;
+  place-items: center;
+  width: var(--map-control-size, 124px);
+  height: var(--map-control-size, 124px);
+  border: 2px solid #d2af6b;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #a53d52, #802a43);
+  color: #fff8e9;
+  box-shadow: 0 8px 22px #802a4333, 0 0 0 10px #b4935622;
+  cursor: pointer;
+}
+.family-query svg { width: 60px; height: 60px; fill: currentColor; }
+.family-query .family-query__hint { margin-top: 24px; font-size: 36px; }
+.family-contacts { margin: 20px 0 0; padding: 0; list-style: none; }
+.family-contacts li + li { border-top: 1px solid #a99f7b66; }
+.family-contacts a {
+  position: relative;
+  display: grid;
+  gap: 6px;
+  padding: 18px 0 18px 58px;
+  color: #535514;
+  text-decoration: none;
+}
+.family-contacts a::before {
+  content: "";
+  position: absolute;
+  top: calc(50% - 21px);
+  left: 0;
+  width: 42px;
+  height: 42px;
+  border: 1px solid #d2af6b88;
+  border-radius: 50%;
+  background: #f5e8d6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%238d304a' d='M6 3h4l2 5-3 2a15 15 0 0 0 5 5l2-3 5 2v4a3 3 0 0 1-3 3A18 18 0 0 1 3 6a3 3 0 0 1 3-3Z'/%3E%3C/svg%3E") center / 20px no-repeat;
+}
+.family-contacts strong { color: #8d304a; font: clamp(16px, 4.5vw, 20px)/1.3 var(--font-body); }
+.family-contacts small { color: #a53d52; font-style: italic; }
+.family-dialog,
+.share-dialog {
+  border: 3px double #b49356;
+  background: linear-gradient(145deg, #fffdf5, #fcf4e7);
+  box-shadow: 0 20px 80px #30221b55, inset 0 0 0 6px #b4935612;
+}
+.family-dialog h2,
+.share-dialog h2 { color: #8d304a; font-family: var(--font-body); font-weight: 600; }
+.family-contacts a:hover { background: #b493560d; }
+.share-dialog button:not(.ls-close) {
+  border-color: #d2af6b;
+  border-radius: 30px;
+  background: linear-gradient(135deg, #a53d52, #802a43);
+  color: #fff8e9;
+}
+.share-dialog a {
+  display: block;
+  margin-top: 18px;
+  padding: 12px 18px;
+  border: 1px solid #b4935688;
+  border-radius: 30px;
+  color: #8d304a;
+  text-align: center;
+  text-decoration: none;
+}
+.family-dialog h2,
+.share-dialog h2 { white-space: normal; }
+.celebration-button:focus-visible,
+.family-query button:focus-visible { outline: 5px solid #a53d52; outline-offset: 8px; }
+html[lang="hi"] .celebration-eyebrow { letter-spacing: normal; }
+html[lang="hi"] .celebration-events h3 { font-size: 42px; }
+html[lang="hi"] .real-us__names { font-size: 58px; }
+html[lang="hi"] .real-us__portrait figcaption { font-size: 42px; }
+
+.scene.is-arriving .celebration-dates > :not(.celebration-events),
+.scene.is-arriving .real-us > :not(.real-us__portrait),
+.scene.is-arriving .family-query {
+  animation: copy-reveal 1s ease-out .2s both;
+}
+.scene.is-arriving .celebration-events li { animation: copy-reveal .8s ease-out .3s both; }
+.scene.is-arriving .celebration-events li:nth-child(2) { animation-delay: .45s; }
+.scene.is-arriving .celebration-events li:nth-child(3) { animation-delay: .6s; }
+.scene.is-arriving .celebration-events li:nth-child(4) { animation-delay: .7s; }
 
 .ls-rsvp-whatsapp { color: #535514; font-weight: 600; }
 
@@ -762,6 +1093,28 @@ html[lang="en"] .scene[data-scene="cover"] [data-block="couple-names"] .ms-r { f
   90% { opacity: .9; }
   100% { opacity: 0; transform: translate(var(--petal-drift), 500px) rotate(320deg); }
 }
+.blessing-petal--floral {
+  height: var(--petal-size);
+  border-radius: 0;
+  background:
+    radial-gradient(circle at 50% 50%, #f5d885 0 12%, transparent 14%),
+    radial-gradient(circle at 50% 23%, var(--flower-color) 0 21%, transparent 23%),
+    radial-gradient(circle at 77% 43%, var(--flower-color) 0 21%, transparent 23%),
+    radial-gradient(circle at 67% 75%, var(--flower-color) 0 21%, transparent 23%),
+    radial-gradient(circle at 33% 75%, var(--flower-color) 0 21%, transparent 23%),
+    radial-gradient(circle at 23% 43%, var(--flower-color) 0 21%, transparent 23%);
+  box-shadow: none;
+  filter: drop-shadow(0 3px 3px #713d4d33);
+  animation: floral-shower 2.8s ease-in var(--petal-delay) both;
+}
+@keyframes floral-shower {
+  8%, 80% { opacity: .95; }
+  100% { opacity: 0; transform: translate(var(--petal-drift), 1050px) rotate(280deg); }
+}
+@keyframes floral-blessing-still {
+  15%, 75% { opacity: .9; }
+  100% { opacity: 0; }
+}
 
 .scene.is-live:not(.is-gesturing) [data-layer^="tassel"],
 .scene.is-live:not(.is-gesturing) [data-layer^="chandelier"] {
@@ -851,6 +1204,13 @@ html[lang="en"] .scene[data-scene="cover"] [data-block="couple-names"] .ms-r { f
 .ls-rsvp-fallback a { color: inherit; }
 
 @media (prefers-reduced-motion: reduce) {
+  .scene.is-arriving .celebration-dates > :not(.celebration-events),
+  .scene.is-arriving .celebration-events li,
+  .scene.is-arriving .real-us > :not(.real-us__portrait),
+  .scene.is-arriving .family-query { animation: none; }
+  .celebration-button,
+  .celebration-button::before { transition: none; }
+  .blessing-petal--floral { animation: floral-blessing-still 1s ease both; }
   .ls-rsvp-loading__ring,
   .ls-rsvp-loading__diamond { animation: none; stroke-dashoffset: 0; }
   .haldi-couple-after { transition: none; }

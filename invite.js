@@ -14,6 +14,8 @@
   const viewport = document.querySelector("[data-stage-viewport]");
   const navigation = document.querySelector("[data-nav-mount]");
   const dialog = document.querySelector("#ls-rsvp-dialog");
+  const familyDialog = document.querySelector("#family-dialog");
+  const shareDialog = document.querySelector("#share-dialog");
   const status = document.querySelector(".invite-status");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const hindi = document.documentElement.lang === "hi";
@@ -81,6 +83,12 @@
         scene.style.setProperty("--wardrobe-control-size", `${Math.max(124, 44 / scale)}px`);
         scene.style.setProperty("--wardrobe-hint-size", `${Math.max(48, 14 / scale)}px`);
       }
+      if (scene.dataset.scene === "real-us") {
+        const nextStyle = getComputedStyle(next);
+        const navigationReserve = parseFloat(nextStyle.bottom) + parseFloat(nextStyle.height) + 16;
+        const photoHeight = Math.min(700, Math.max(430, (deviceHeight - y - navigationReserve) / scale - 1110));
+        scene.style.setProperty("--real-photo-height", `${photoHeight}px`);
+      }
     }
   }
 
@@ -117,17 +125,21 @@
     });
   }
 
-  function showerPetals(scene) {
+  function showerPetals(scene, floral = false) {
     const frame = scene.querySelector(".scene__frame");
-    for (let i = 0; i < 24; i++) {
+    for (let i = 0; i < (floral ? 32 : 24); i++) {
       const petal = document.createElement("span");
-      petal.className = "blessing-petal";
+      petal.className = floral ? "blessing-petal blessing-petal--floral" : "blessing-petal";
       petal.setAttribute("aria-hidden", "true");
-      petal.style.setProperty("--petal-x", `${235 + (i * 83) % 500}px`);
-      petal.style.setProperty("--petal-y", `${1050 + (i * 47) % 260}px`);
-      petal.style.setProperty("--petal-size", `${18 + (i % 4) * 5}px`);
+      petal.style.setProperty("--petal-x", `${floral ? 140 + (i * 83) % 800 : 235 + (i * 83) % 500}px`);
+      petal.style.setProperty("--petal-y", `${floral ? 350 + (i * 47) % 240 : 1050 + (i * 47) % 260}px`);
+      petal.style.setProperty("--petal-size", `${(floral ? 34 : 18) + (i % 4) * 5}px`);
       petal.style.setProperty("--petal-delay", `${(i % 8) * 0.12}s`);
       petal.style.setProperty("--petal-drift", `${(i % 5 - 2) * 45}px`);
+      if (floral) {
+        petal.style.setProperty("--flower-color", ["#b52645", "#e7a0b3", "#d2af6b", "#b58ebd"][i % 4]);
+        petal.addEventListener("animationend", () => petal.remove(), { once: true });
+      }
       frame.append(petal);
     }
   }
@@ -581,6 +593,7 @@
     showWardrobeCard(wardrobeIndex + (event.key === "ArrowRight" ? 1 : -1));
   });
   dots.forEach((dot, i) => {
+    dot.setAttribute("aria-label", translate(`Scene ${i + 1} of ${scenes.length}`, `दृश्य ${i + 1}, कुल ${scenes.length}`));
     dot.disabled = false;
     dot.dataset.state = i === current ? "current" : "visited";
     dot.addEventListener("click", () => navigate(i));
@@ -596,6 +609,113 @@
   document.querySelector("[data-cover-hit]").addEventListener("click", () => navigate(1, true));
   document.querySelector("[data-advance]").addEventListener("click", () => navigate(2, true));
   document.querySelector("[data-replay]").addEventListener("click", () => navigate(0));
+  document.querySelector("[data-open-contacts]").addEventListener("click", () => familyDialog.showModal());
+  [familyDialog, shareDialog].forEach((modal) => {
+    modal.querySelector("[data-close-dialog]").addEventListener("click", () => modal.close());
+    modal.addEventListener("click", (event) => {
+      if (event.target === modal) modal.close();
+    });
+  });
+
+  document.querySelector("[data-save-dates]").addEventListener("click", () => {
+    try {
+      const escapeText = (text) => text.replace(/\\/g, "\\\\").replace(/\r?\n/g, "\\n").replace(/[,;]/g, "\\$&");
+      const encoder = new TextEncoder();
+      const foldLine = (line) => {
+        let folded = "";
+        let bytes = 0;
+        for (const character of line) {
+          const length = encoder.encode(character).length;
+          if (bytes + length > 75) {
+            folded += "\r\n ";
+            bytes = 1;
+          }
+          folded += character;
+          bytes += length;
+        }
+        return folded;
+      };
+      const stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+      const couple = translate("Archika & Dipesh", "अर्चिका संग दिपेश");
+      const location = translate(
+        "Ridhi Resorts, Mansarovar Extension, Jaipur, Rajasthan",
+        "रिद्धि रिसॉर्ट्स, मानसरोवर एक्सटेंशन, जयपुर, राजस्थान"
+      );
+      const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Archika Dipesh//Wedding Invitation//EN", "CALSCALE:GREGORIAN"];
+      document.querySelectorAll("[data-calendar-start]").forEach((event) => {
+        lines.push(
+          "BEGIN:VEVENT",
+          `UID:${event.dataset.calendarId}-2027@archikawedsdipesh.in`,
+          `DTSTAMP:${stamp}`,
+          `DTSTART:${event.dataset.calendarStart}`,
+          `DTEND:${event.dataset.calendarEnd}`,
+          `SUMMARY:${escapeText(`${couple} - ${event.dataset.calendarTitle}`)}`,
+          `LOCATION:${escapeText(location)}`,
+          `DESCRIPTION:${escapeText(translate("Join us for the celebration. Times are in India Standard Time.", "हमारे उत्सव में सम्मिलित हों। सभी समय भारतीय मानक समय के अनुसार हैं।"))}`,
+          "END:VEVENT"
+        );
+      });
+      lines.push("END:VCALENDAR");
+      const url = URL.createObjectURL(new Blob([lines.map(foldLine).join("\r\n") + "\r\n"], { type: "text/calendar;charset=utf-8" }));
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `archika-dipesh-dates${hindi ? "-hi" : ""}.ics`;
+      document.body.append(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+      announce(translate("Open the downloaded calendar file to add all four events.", "चारों कार्यक्रम जोड़ने के लिए डाउनलोड की गई कैलेंडर फ़ाइल खोलें।"));
+    } catch (error) {
+      console.error("Could not save wedding dates:", error);
+      announce(translate("The dates could not be saved. Please try again.", "तिथियाँ सहेजी नहीं जा सकीं। कृपया फिर से प्रयास करें।"));
+    }
+  });
+
+  const shareUrl = `https://archikawedsdipesh.in/${hindi ? "hindi/" : ""}`;
+  document.querySelector("[data-shower-blessings]").addEventListener("click", () => {
+    const scene = scenes.find((item) => item.dataset.scene === "real-us");
+    scene.querySelectorAll(".blessing-petal").forEach((petal) => petal.remove());
+    showerPetals(scene, true);
+    announce(translate("Thank you for your love and blessings.", "आपके स्नेह और आशीर्वाद के लिए धन्यवाद।"));
+  });
+  const shareTitle = translate("Archika & Dipesh's Wedding", "अर्चिका संग दिपेश का विवाह");
+  const shareText = translate(
+    "Join us for two days of festivities on 28–29 January 2027 at Ridhi Resorts, Jaipur.",
+    "28–29 जनवरी 2027 को रिद्धि रिसॉर्ट्स, जयपुर में हमारे दो दिनों के उत्सव में सम्मिलित हों।"
+  );
+  const shareLink = shareDialog.querySelector("[data-share-link]");
+  const shareStatus = shareDialog.querySelector("[data-share-status]");
+  shareLink.value = shareUrl;
+  shareDialog.querySelector("[data-share-whatsapp]").href = `https://wa.me/?text=${encodeURIComponent(`${shareTitle}\n${shareText}\n${shareUrl}`)}`;
+  document.querySelector("[data-share-card]").addEventListener("click", async () => {
+    shareStatus.textContent = "";
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: shareTitle, text: shareText, url: shareUrl });
+        return;
+      } catch (error) {
+        if (error.name === "AbortError") return;
+        console.error("Could not share invitation:", error);
+        shareStatus.textContent = translate("Sharing could not be opened. Use the options below instead.", "साझा करने का विकल्प नहीं खुल सका। नीचे दिए विकल्पों का उपयोग करें।");
+      }
+    }
+    shareDialog.showModal();
+  });
+  shareDialog.querySelector("[data-copy-link]").addEventListener("click", async () => {
+    if (!navigator.clipboard?.writeText) {
+      shareLink.select();
+      shareStatus.textContent = translate("Select and copy the invitation link above.", "ऊपर दिए निमंत्रण लिंक को चुनकर कॉपी करें।");
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      shareStatus.textContent = translate("Invitation link copied.", "निमंत्रण लिंक कॉपी हो गया।");
+    } catch (error) {
+      console.error("Could not copy invitation link:", error);
+      shareLink.select();
+      shareStatus.textContent = translate("The link could not be copied automatically. Select and copy it above.", "लिंक अपने आप कॉपी नहीं हुआ। ऊपर दिए लिंक को चुनकर कॉपी करें।");
+    }
+  });
   document.querySelector("[data-open-rsvp]").addEventListener("click", () => {
     if (rsvpFormUrl) {
       const hosted = dialog.querySelector("[data-rsvp-hosted]");
@@ -694,7 +814,7 @@
     link.click();
   });
   document.addEventListener("keydown", (event) => {
-    if (!intro.hidden || dialog.open || event.altKey || event.ctrlKey || event.metaKey) return;
+    if (!intro.hidden || dialog.open || familyDialog.open || shareDialog.open || event.altKey || event.ctrlKey || event.metaKey) return;
     if (event.key === "ArrowRight") navigate(current + 1);
     if (event.key === "ArrowLeft") navigate(current - 1);
   });
