@@ -1,6 +1,9 @@
 /* Keep automatic dark mode from recoloring text over the fixed artwork. */
 :root { color-scheme: only light; }
 
+html, body { background: #a4b596; }
+.stage { background: #a4b596; }
+
 .stage.is-desktop .stage__device {
   border-radius: 0;
   box-shadow: none;
@@ -52,6 +55,39 @@
 .nav-btn::before {
   background: rgba(91, 64, 55, .68);
   box-shadow: inset 0 0 0 1px #e8d2a2a6, 0 2px 8px #3a31284d;
+}
+
+.dot__mark {
+  width: 6px;
+  height: 6px;
+}
+.dot[data-state="visited"] .dot__mark,
+.stage.is-tone-dark .dot[data-state="visited"] .dot__mark {
+  background: #fff8e9;
+  box-shadow: 0 1px 4px #30221baa;
+}
+.dot[data-state="current"] .dot__mark,
+.stage.is-tone-dark .dot[data-state="current"] .dot__mark {
+  background: #e7c984;
+  box-shadow: 0 1px 4px #30221baa;
+  transform: scaleX(2.2);
+}
+.dot[data-state="locked"] .dot__mark,
+.stage.is-tone-dark .dot[data-state="locked"] .dot__mark {
+  background: #fff8e9;
+  box-shadow: 0 1px 4px #30221baa;
+  opacity: .55;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dot[data-state="current"] .dot__mark {
+    animation: nav-dot-hop 560ms cubic-bezier(.22, .61, .36, 1);
+  }
+}
+@keyframes nav-dot-hop {
+  0% { transform: translateY(0) scale(1); }
+  40% { transform: translateY(-8px) scale(1.05, 1.15); }
+  70% { transform: translateY(1px) scale(2.35, .85); }
+  100% { transform: translateY(0) scale(2.2, 1); }
 }
 
 .nav-btn--mute[data-music-audible="false"] .icon-on { display: none; }
@@ -642,6 +678,41 @@ html[lang="hi"] .family-query p { font-family: var(--font-body) !important; }
   background: linear-gradient(145deg, #fffdf5, #fcf4e7);
   box-shadow: 0 20px 80px #30221b55, inset 0 0 0 6px #b4935612;
 }
+.ls-rsvp.family-dialog {
+  width: min(310px, calc(100vw - 48px));
+  padding: 18px;
+  font-size: 15px;
+  line-height: 1.3;
+}
+.ls-rsvp.family-dialog h2 { margin-bottom: 6px; font-size: 19px; }
+.ls-rsvp.family-dialog .ls-close {
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #8d304a;
+  font: 22px/1 serif;
+}
+.ls-rsvp.family-dialog .ls-close::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  z-index: -1;
+  border: 1px solid #c99d8f99;
+  border-radius: 50%;
+  background: #f7e5df;
+}
+.family-dialog > p { margin: 4px 0 0; }
+.family-dialog .family-contacts { margin-top: 8px; }
+.family-dialog .family-contacts a { gap: 0; min-height: 44px; padding: 7px 0 7px 42px; }
+.family-dialog .family-contacts a::before { width: 32px; height: 32px; top: calc(50% - 16px); background-size: 16px; }
+.family-dialog .family-contacts strong { font-size: 16px; }
+.family-dialog .family-contacts small { font-size: 13px; }
 .family-dialog h2,
 .share-dialog h2 { color: #8d304a; font-family: var(--font-body); font-weight: 600; }
 .family-contacts a:hover { background: #b493560d; }

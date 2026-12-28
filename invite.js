@@ -8,7 +8,7 @@
   const back = document.querySelector("[data-nav-back]");
   const next = document.querySelector("[data-nav-next]");
   const mute = document.querySelector("[data-nav-mute]");
-  const audio = document.querySelector("[data-audio-mount] audio");
+  let audio = document.querySelector("[data-audio-mount] audio");
   const volumePanel = document.querySelector("[data-music-volume-panel]");
   const volumeSlider = document.querySelector("[data-music-volume]");
   const volumeValue = document.querySelector("[data-music-volume-value]");
@@ -53,8 +53,12 @@
   let previousMusicVolume = musicVolume;
   let musicContext;
   let musicGain;
+  let musicVolumeInitialized = false;
+  let musicVolumeAvailable = true;
   audio.volume = 0.5;
-  const nativeVolumeControl = audio.volume === 0.5;
+  const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const nativeVolumeControl = audio.volume === 0.5 && !ios;
   audio.volume = 1;
 
   function announce(message) {
@@ -301,21 +305,84 @@
   }
 
   function initializeMusicVolume() {
-    if (nativeVolumeControl || musicGain) return;
+    if (musicVolumeInitialized) return;
+    musicVolumeInitialized = true;
     const AudioContext = window.AudioContext || window.webkitAudioContext;
-    if (!AudioContext) throw new Error("This browser does not support music volume control.");
-    const context = new AudioContext();
-    const gain = context.createGain();
-    gain.connect(context.destination);
-    context.createMediaElementSource(audio).connect(gain);
-    musicContext = context;
-    musicGain = gain;
+    if (AudioContext) {
+      try {
+        const context = new AudioContext();
+        const gain = context.createGain();
+        gain.connect(context.destination);
+        const source = context.createMediaElementSource(audio);
+        musicContext = context;
+        musicGain = gain;
+        source.connect(gain);
+        return;
+      } catch (error) {
+        console.warn("Web Audio volume control could not be initialized:", error);
+        if (musicContext) {
+          restoreDirectMusic();
+          return;
+        }
+      }
+    }
+    if (!nativeVolumeControl) {
+      musicVolumeAvailable = false;
+      volumeSlider.disabled = true;
+      volumeMute.disabled = true;
+    }
   }
 
   function setMusicVolume(value) {
     if (musicGain) musicGain.gain.value = value;
-    else audio.volume = value;
+    else if (musicVolumeAvailable) audio.volume = value;
     updateMusicIcon();
+  }
+
+  function showVolumeUnavailable() {
+    announce(translate("Music volume control is unavailable in this browser. Please use your device's volume buttons.", "इस ब्राउज़र में संगीत की आवाज़ नहीं बदली जा सकती। कृपया अपने फ़ोन के वॉल्यूम बटन इस्तेमाल करें।"));
+  }
+
+  function watchMusic(element) {
+    ["play", "pause", "volumechange"].forEach((event) => element.addEventListener(event, updateMusicIcon));
+  }
+
+  function restoreDirectMusic() {
+    const previous = audio;
+    const position = previous.currentTime;
+    const replacement = previous.cloneNode(true);
+    previous.pause();
+    previous.replaceWith(replacement);
+    audio = replacement;
+    watchMusic(audio);
+    musicContext.close().catch((error) => console.warn("Could not close music audio context:", error));
+    musicContext = undefined;
+    musicGain = undefined;
+    musicVolumeAvailable = false;
+    volumeSlider.disabled = true;
+    volumeMute.disabled = true;
+    musicVolume = 1;
+    volumeSlider.value = "100";
+    volumeSlider.setAttribute("aria-valuetext", "100%");
+    volumeSlider.style.setProperty("--volume-level", "100%");
+    volumeValue.textContent = "100%";
+    volumeMute.setAttribute("aria-pressed", "false");
+    volumeMute.setAttribute("aria-label", translate("Mute music", "संगीत की आवाज़ बंद करें"));
+    if (Number.isFinite(position) && position > 0) {
+      try {
+        audio.currentTime = position;
+      } catch (error) {
+        console.warn("Could not restore music position:", error);
+      }
+    }
+    audio.play().then(() => {
+      updateMusicIcon();
+      showVolumeUnavailable();
+    }).catch((error) => {
+      console.warn("Could not resume direct music playback:", error);
+      updateMusicIcon();
+      announce(translate("Music could not be played. Please try again.", "संगीत नहीं चल सका। कृपया फिर से प्रयास करें।"));
+    });
   }
 
   function closeVolumePanel(restoreFocus = false) {
@@ -327,6 +394,12 @@
 
   function changeMusicVolume(value) {
     clearInterval(musicFade);
+    if (!nativeVolumeControl && !musicVolumeInitialized) initializeMusicVolume();
+    if (!musicVolumeAvailable) {
+      volumeSlider.value = String(Math.round(musicVolume * 100));
+      showVolumeUnavailable();
+      return;
+    }
     musicVolume = value;
     if (value > 0) previousMusicVolume = value;
     setMusicVolume(value);
@@ -336,7 +409,7 @@
     volumeSlider.style.setProperty("--volume-level", `${volumeSlider.value}%`);
     volumeMute.setAttribute("aria-pressed", String(value === 0));
     volumeMute.setAttribute("aria-label", value === 0 ? translate("Unmute music", "संगीत की आवाज़ चालू करें") : translate("Mute music", "संगीत की आवाज़ बंद करें"));
-    if ((audio.paused || musicContext?.state === "suspended") && value > 0) playMusic();
+    if ((audio.paused || (musicContext && musicContext.state !== "running")) && value > 0) playMusic();
   }
 
   function playMusic(fadeIn = false) {
@@ -344,17 +417,16 @@
     clearInterval(musicFade);
     let playback;
     try {
-      initializeMusicVolume();
-      setMusicVolume(fadeIn ? 0 : musicVolume);
+      setMusicVolume(fadeIn && nativeVolumeControl ? 0 : musicVolume);
       playback = audio.play();
-      if (musicContext) playback = Promise.all([playback, musicContext.resume()]);
+      if (musicContext && musicContext.state !== "running") playback = Promise.all([playback, musicContext.resume()]);
     } catch (error) {
       playback = Promise.reject(error);
     }
     playback.then(() => {
       if (token !== musicRequest) return;
       updateMusicIcon();
-      if (fadeIn && !audio.paused && (musicGain?.gain.value ?? audio.volume) === 0 && musicVolume > 0) {
+      if (fadeIn && nativeVolumeControl && !audio.paused && (musicGain?.gain.value ?? audio.volume) === 0 && musicVolume > 0) {
         const start = performance.now();
         musicFade = setInterval(() => {
           if (audio.paused) {
@@ -370,14 +442,12 @@
     }).catch((error) => {
       if (token !== musicRequest) return;
       console.warn("Music playback failed:", error);
-      setMusicVolume(musicVolume);
-      if (!nativeVolumeControl && !musicGain) {
-        volumeSlider.disabled = true;
-        volumeMute.disabled = true;
-        announce(translate("Music volume control is unavailable in this browser. Please use your device's volume buttons.", "इस ब्राउज़र में संगीत की आवाज़ नहीं बदली जा सकती। कृपया अपने फ़ोन के वॉल्यूम बटन इस्तेमाल करें।"));
-      } else {
-        announce(translate("Music could not be played. Please try again.", "संगीत नहीं चल सका। कृपया फिर से प्रयास करें।"));
+      if (musicContext) {
+        restoreDirectMusic();
+        return;
       }
+      setMusicVolume(musicVolume);
+      announce(translate("Music could not be played. Please try again.", "संगीत नहीं चल सका। कृपया फिर से प्रयास करें।"));
     });
   }
 
@@ -660,7 +730,7 @@
   intro.addEventListener("click", openIntro);
   back.addEventListener("click", () => navigate(current - 1));
   next.addEventListener("click", () => navigate(current + 1));
-  ["play", "pause", "volumechange"].forEach((event) => audio.addEventListener(event, updateMusicIcon));
+  watchMusic(audio);
   mute.addEventListener("click", () => {
     if (!volumePanel.hidden) {
       closeVolumePanel();
@@ -670,7 +740,8 @@
     mute.setAttribute("aria-expanded", "true");
     mute.setAttribute("aria-label", translate("Close volume controls", "आवाज़ के विकल्प बंद करें"));
     volumeSlider.focus();
-    if ((audio.paused || musicContext?.state === "suspended") && musicVolume > 0) playMusic();
+    if (!musicVolumeAvailable) showVolumeUnavailable();
+    if ((audio.paused || (musicContext && musicContext.state !== "running")) && musicVolume > 0) playMusic();
   });
   volumeSlider.addEventListener("input", () => {
     changeMusicVolume(Number(volumeSlider.value) / 100);
@@ -685,8 +756,8 @@
       closeVolumePanel(true);
     }
   });
-  volumePanel.addEventListener("focusout", (event) => {
-    if (!volumePanel.contains(event.relatedTarget) && event.relatedTarget !== mute) closeVolumePanel();
+  document.addEventListener("focusin", (event) => {
+    if (!volumePanel.hidden && !volumePanel.contains(event.target) && !mute.contains(event.target)) closeVolumePanel();
   });
   document.querySelector("[data-cover-hit]").addEventListener("click", () => navigate(1, true));
   document.querySelector("[data-advance]").addEventListener("click", () => navigate(2, true));
@@ -762,18 +833,34 @@
   });
   const shareTitle = translate("Archika & Dipesh's Wedding", "अर्चिका संग दिपेश का विवाह");
   const shareText = translate(
-    "Join us for two days of festivities on 28–29 January 2027 at Ridhi Resorts, Jaipur.",
-    "28–29 जनवरी 2027 को रिद्धि रिसॉर्ट्स, जयपुर में हमारे दो दिनों के उत्सव में सम्मिलित हों।"
+    `With joyful hearts and the blessings of our families,
+*Archika & Dipesh*
+invite you to celebrate their wedding.
+
+28 – 30 January 2027
+Ridhi Resorts, Jaipur
+
+Your presence would make our celebration complete.
+View your invitation: ${shareUrl}`,
+    `हर्षित मन और अपने परिवारों के आशीर्वाद के साथ,
+*अर्चिका संग दिपेश*
+आपको अपने विवाह समारोह में सप्रेम आमंत्रित करते हैं।
+
+28 – 30 जनवरी 2027
+रिद्धि रिसॉर्ट्स, जयपुर
+
+आपकी उपस्थिति हमारे उत्सव को पूर्ण करेगी।
+अपना निमंत्रण देखें: ${shareUrl}`
   );
   const shareLink = shareDialog.querySelector("[data-share-link]");
   const shareStatus = shareDialog.querySelector("[data-share-status]");
   shareLink.value = shareUrl;
-  shareDialog.querySelector("[data-share-whatsapp]").href = `https://wa.me/?text=${encodeURIComponent(`${shareTitle}\n${shareText}\n${shareUrl}`)}`;
+  shareDialog.querySelector("[data-share-whatsapp]").href = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
   document.querySelector("[data-share-card]").addEventListener("click", async () => {
     shareStatus.textContent = "";
     if (navigator.share) {
       try {
-        await navigator.share({ title: shareTitle, text: shareText, url: shareUrl });
+        await navigator.share({ title: shareTitle, text: shareText });
         return;
       } catch (error) {
         if (error.name === "AbortError") return;
