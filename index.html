@@ -22,9 +22,9 @@
   <link rel="stylesheet" href="all-invite/gulmohar-reverie/resources/css/nav.css?v=3">
   <link rel="stylesheet" href="all-invite/gulmohar-reverie/resources/css/intro.css?v=4">
   <link rel="stylesheet" href="all-invite/gulmohar-reverie/resources/css/lovesolutions.css?v=local">
-  <link rel="stylesheet" href="invite.css?v=62">
+  <link rel="stylesheet" href="invite.css?v=65">
   <script src="page-turn.js?v=4" defer></script>
-  <script src="invite.js?v=43" defer></script>
+  <script src="invite.js?v=46" defer></script>
   <noscript><style>.ms-intro{display:none!important}</style></noscript>
 </head>
 <body>
@@ -973,8 +973,8 @@
                     </svg></button><button type="button" class="nav-btn nav-btn--next" aria-label="Next scene"
                     data-nav-next="" hidden=""><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                         <path d="M9 5 L16 12 L9 19"></path>
-                    </svg></button><button type="button" class="nav-btn nav-btn--mute" aria-label="Play music"
-                    data-nav-mute="" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"
+                    </svg></button><button type="button" class="nav-btn nav-btn--mute" aria-label="Adjust music volume"
+                    data-nav-mute="" aria-expanded="false" aria-controls="music-volume-panel" data-music-audible="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"
                         class="icon-on">
                         <path d="M4 9.5 h3.4 L12 5.5 v13 l-4.6 -4 H4 z"></path>
                         <path d="M16 9.2 a4 4 0 0 1 0 5.6"></path>
@@ -983,7 +983,25 @@
                         <path d="M4 9.5 h3.4 L12 5.5 v13 l-4.6 -4 H4 z"></path>
                         <path d="M16.5 9.8 L21 14.3"></path>
                         <path d="M21 9.8 L16.5 14.3"></path>
+                    </svg><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="icon-collapse">
+                        <path d="m9 6 6 6-6 6"></path>
                     </svg></button>
+                <div id="music-volume-panel" class="music-volume" data-music-volume-panel hidden>
+                    <button type="button" class="music-volume__mute" data-music-mute aria-label="Mute music" aria-pressed="false">
+                        <svg class="icon-on" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <path d="M4 9.5h3.4L12 5.5v13l-4.6-4H4z"></path>
+                            <path d="M16 9.2a4 4 0 0 1 0 5.6"></path>
+                        </svg>
+                        <svg class="icon-off" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <path d="M4 9.5h3.4L12 5.5v13l-4.6-4H4zM16.5 9.8l4.5 4.5m0-4.5-4.5 4.5"></path>
+                        </svg>
+                    </button>
+                    <div class="music-volume__label">
+                        <label for="music-volume">Music volume</label>
+                        <output for="music-volume" data-music-volume-value aria-hidden="true">100%</output>
+                    </div>
+                    <input id="music-volume" data-music-volume type="range" min="0" max="100" step="1" value="100" aria-valuetext="100%">
+                </div>
                 <nav class="nav-rail" aria-label="Invitation scenes" data-nav-rail="">
                     <ul class="nav-rail__list">
                         <li><button type="button" class="dot" data-dot="0" aria-label="Scene 1 of 8"

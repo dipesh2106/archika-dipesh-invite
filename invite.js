@@ -9,6 +9,10 @@
   const next = document.querySelector("[data-nav-next]");
   const mute = document.querySelector("[data-nav-mute]");
   const audio = document.querySelector("[data-audio-mount] audio");
+  const volumePanel = document.querySelector("[data-music-volume-panel]");
+  const volumeSlider = document.querySelector("[data-music-volume]");
+  const volumeValue = document.querySelector("[data-music-volume-value]");
+  const volumeMute = document.querySelector("[data-music-mute]");
   const backdrop = document.querySelector("[data-backdrop-layer]");
   const intro = document.querySelector("[data-intro]");
   const viewport = document.querySelector("[data-stage-viewport]");
@@ -45,6 +49,13 @@
   let introOpening = false;
   let musicRequest = 0;
   let musicFade;
+  let musicVolume = Number(volumeSlider.value) / 100;
+  let previousMusicVolume = musicVolume;
+  let musicContext;
+  let musicGain;
+  audio.volume = 0.5;
+  const nativeVolumeControl = audio.volume === 0.5;
+  audio.volume = 1;
 
   function announce(message) {
     status.textContent = message;
@@ -285,45 +296,89 @@
     frame.append(hit, hint);
   }
 
+  function updateMusicIcon() {
+    mute.dataset.musicAudible = String(!audio.paused && !audio.muted && (musicGain?.gain.value ?? audio.volume) > 0);
+  }
+
+  function initializeMusicVolume() {
+    if (nativeVolumeControl || musicGain) return;
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContext) throw new Error("This browser does not support music volume control.");
+    const context = new AudioContext();
+    const gain = context.createGain();
+    gain.connect(context.destination);
+    context.createMediaElementSource(audio).connect(gain);
+    musicContext = context;
+    musicGain = gain;
+  }
+
+  function setMusicVolume(value) {
+    if (musicGain) musicGain.gain.value = value;
+    else audio.volume = value;
+    updateMusicIcon();
+  }
+
+  function closeVolumePanel(restoreFocus = false) {
+    volumePanel.hidden = true;
+    mute.setAttribute("aria-expanded", "false");
+    mute.setAttribute("aria-label", translate("Adjust music volume", "संगीत की आवाज़ बदलें"));
+    if (restoreFocus) mute.focus();
+  }
+
+  function changeMusicVolume(value) {
+    clearInterval(musicFade);
+    musicVolume = value;
+    if (value > 0) previousMusicVolume = value;
+    setMusicVolume(value);
+    volumeSlider.value = String(Math.round(value * 100));
+    volumeValue.textContent = `${volumeSlider.value}%`;
+    volumeSlider.setAttribute("aria-valuetext", `${volumeSlider.value}%`);
+    volumeSlider.style.setProperty("--volume-level", `${volumeSlider.value}%`);
+    volumeMute.setAttribute("aria-pressed", String(value === 0));
+    volumeMute.setAttribute("aria-label", value === 0 ? translate("Unmute music", "संगीत की आवाज़ चालू करें") : translate("Mute music", "संगीत की आवाज़ बंद करें"));
+    if ((audio.paused || musicContext?.state === "suspended") && value > 0) playMusic();
+  }
+
   function playMusic(fadeIn = false) {
     const token = ++musicRequest;
     clearInterval(musicFade);
-    audio.volume = fadeIn ? 0 : 1;
-    audio.play().then(() => {
+    let playback;
+    try {
+      initializeMusicVolume();
+      setMusicVolume(fadeIn ? 0 : musicVolume);
+      playback = audio.play();
+      if (musicContext) playback = Promise.all([playback, musicContext.resume()]);
+    } catch (error) {
+      playback = Promise.reject(error);
+    }
+    playback.then(() => {
       if (token !== musicRequest) return;
-      mute.setAttribute("aria-pressed", String(!audio.paused));
-      mute.setAttribute("aria-label", audio.paused ? translate("Play music", "संगीत चलाएँ") : translate("Pause music", "संगीत रोकें"));
-      if (fadeIn && !audio.paused) {
+      updateMusicIcon();
+      if (fadeIn && !audio.paused && (musicGain?.gain.value ?? audio.volume) === 0 && musicVolume > 0) {
         const start = performance.now();
         musicFade = setInterval(() => {
           if (audio.paused) {
             clearInterval(musicFade);
-            audio.volume = 1;
+            setMusicVolume(musicVolume);
             return;
           }
           const progress = Math.min((performance.now() - start) / 5000, 1);
-          audio.volume = progress * progress * (3 - 2 * progress);
+          setMusicVolume(musicVolume * progress * progress * (3 - 2 * progress));
           if (progress === 1) clearInterval(musicFade);
         }, 50);
       }
-    }).catch(() => {
+    }).catch((error) => {
       if (token !== musicRequest) return;
-      audio.volume = 1;
-      announce(translate("Music could not be played. Please try again.", "संगीत नहीं चल सका। कृपया फिर से प्रयास करें।"));
+      console.warn("Music playback failed:", error);
+      setMusicVolume(musicVolume);
+      if (!nativeVolumeControl && !musicGain) {
+        volumeSlider.disabled = true;
+        volumeMute.disabled = true;
+        announce(translate("Music volume control is unavailable in this browser. Please use your device's volume buttons.", "इस ब्राउज़र में संगीत की आवाज़ नहीं बदली जा सकती। कृपया अपने फ़ोन के वॉल्यूम बटन इस्तेमाल करें।"));
+      } else {
+        announce(translate("Music could not be played. Please try again.", "संगीत नहीं चल सका। कृपया फिर से प्रयास करें।"));
+      }
     });
-  }
-
-  function toggleMusic() {
-    if (!audio.paused) {
-      musicRequest++;
-      clearInterval(musicFade);
-      audio.pause();
-      audio.volume = 1;
-      mute.setAttribute("aria-pressed", "false");
-      mute.setAttribute("aria-label", translate("Play music", "संगीत चलाएँ"));
-      return;
-    }
-    playMusic();
   }
 
   async function animateCurtain() {
@@ -605,7 +660,34 @@
   intro.addEventListener("click", openIntro);
   back.addEventListener("click", () => navigate(current - 1));
   next.addEventListener("click", () => navigate(current + 1));
-  mute.addEventListener("click", toggleMusic);
+  ["play", "pause", "volumechange"].forEach((event) => audio.addEventListener(event, updateMusicIcon));
+  mute.addEventListener("click", () => {
+    if (!volumePanel.hidden) {
+      closeVolumePanel();
+      return;
+    }
+    volumePanel.hidden = false;
+    mute.setAttribute("aria-expanded", "true");
+    mute.setAttribute("aria-label", translate("Close volume controls", "आवाज़ के विकल्प बंद करें"));
+    volumeSlider.focus();
+    if ((audio.paused || musicContext?.state === "suspended") && musicVolume > 0) playMusic();
+  });
+  volumeSlider.addEventListener("input", () => {
+    changeMusicVolume(Number(volumeSlider.value) / 100);
+  });
+  volumeMute.addEventListener("click", () => changeMusicVolume(musicVolume > 0 ? 0 : previousMusicVolume));
+  document.addEventListener("pointerdown", (event) => {
+    if (!volumePanel.hidden && !volumePanel.contains(event.target) && !mute.contains(event.target)) closeVolumePanel();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !volumePanel.hidden) {
+      event.preventDefault();
+      closeVolumePanel(true);
+    }
+  });
+  volumePanel.addEventListener("focusout", (event) => {
+    if (!volumePanel.contains(event.relatedTarget) && event.relatedTarget !== mute) closeVolumePanel();
+  });
   document.querySelector("[data-cover-hit]").addEventListener("click", () => navigate(1, true));
   document.querySelector("[data-advance]").addEventListener("click", () => navigate(2, true));
   document.querySelector("[data-replay]").addEventListener("click", () => navigate(0));
@@ -814,7 +896,7 @@
     link.click();
   });
   document.addEventListener("keydown", (event) => {
-    if (!intro.hidden || dialog.open || familyDialog.open || shareDialog.open || event.altKey || event.ctrlKey || event.metaKey) return;
+    if (!intro.hidden || !volumePanel.hidden || dialog.open || familyDialog.open || shareDialog.open || event.altKey || event.ctrlKey || event.metaKey) return;
     if (event.key === "ArrowRight") navigate(current + 1);
     if (event.key === "ArrowLeft") navigate(current - 1);
   });
