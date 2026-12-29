@@ -22,7 +22,7 @@
   <link rel="stylesheet" href="all-invite/gulmohar-reverie/resources/css/nav.css?v=3">
   <link rel="stylesheet" href="all-invite/gulmohar-reverie/resources/css/intro.css?v=4">
   <link rel="stylesheet" href="all-invite/gulmohar-reverie/resources/css/lovesolutions.css?v=local">
-  <link rel="stylesheet" href="invite.css?v=69">
+  <link rel="stylesheet" href="invite.css?v=72">
   <script src="page-turn.js?v=4" defer></script>
   <script src="invite.js?v=49" defer></script>
   <noscript><style>.ms-intro{display:none!important}</style></noscript>
@@ -949,7 +949,10 @@
                             <p class="slot slot--await-line" data-slot="await-line">We eagerly await your presence
                                 and blessings as we celebrate this
                                 joyous union.</p>
-                            <button type="button" class="closing-rsvp" data-open-rsvp>✉ RSVP</button>
+                            <div class="closing-rsvp-wrap">
+                                <span class="closing-rsvp-hint" aria-hidden="true">Tap to RSVP</span>
+                                <button type="button" class="closing-rsvp" data-open-rsvp>✉ RSVP</button>
+                            </div>
                             <p class="slot slot--family" data-slot="family">Singh and Sajwan Family</p>
                             <div class="family-query">
                                 <p>For any query</p>
@@ -1058,11 +1061,11 @@
     <dialog id="family-dialog" class="ls-rsvp family-dialog" aria-labelledby="family-title">
         <button type="button" class="ls-close" data-close-dialog aria-label="Close family contacts">×</button>
         <h2 id="family-title">Reach the family</h2>
-        <p>For any query, we’re just a call away.</p>
+        <p>For any query, we're just a call away.</p>
         <ul class="family-contacts">
             <li><a href="tel:+918384944475"><span>Arnav Singh</span><strong>+91 8384944475</strong><small>Tap to call</small></a></li>
             <li><a href="tel:+918824871870"><span>Dipesh Sajwan</span><strong>+91 8824871870</strong><small>Tap to call</small></a></li>
-            <li><a href="tel:+916378780610"><span>Mohit Sawan</span><strong>+91 6378780610</strong><small>Tap to call</small></a></li>
+            <li><a href="tel:+916378780610"><span>Mohit Sajwan</span><strong>+91 6378780610</strong><small>Tap to call</small></a></li>
         </ul>
     </dialog>
     <dialog id="share-dialog" class="ls-rsvp share-dialog" aria-labelledby="share-title">

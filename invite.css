@@ -58,18 +58,18 @@ html, body { background: #a4b596; }
 }
 
 .dot__mark {
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
 }
 .dot[data-state="visited"] .dot__mark,
 .stage.is-tone-dark .dot[data-state="visited"] .dot__mark {
-  background: #fff8e9;
-  box-shadow: 0 1px 4px #30221baa;
+  background: #fffdf5;
+  box-shadow: 0 1px 5px #30221bcc, 0 0 7px #fff8e988;
 }
 .dot[data-state="current"] .dot__mark,
 .stage.is-tone-dark .dot[data-state="current"] .dot__mark {
-  background: #e7c984;
-  box-shadow: 0 1px 4px #30221baa;
+  background: #f2d795;
+  box-shadow: 0 1px 5px #30221bcc, 0 0 9px #f2d795aa;
   transform: scaleX(2.2);
 }
 .dot[data-state="locked"] .dot__mark,
@@ -371,6 +371,42 @@ html[lang="hi"] .event-copy h2 { font-size: 80px; }
   font: 600 55px/1.15 var(--font-body);
 }
 
+.closing-rsvp-wrap {
+  position: relative;
+  margin-top: 85px;
+  pointer-events: auto;
+}
+.closing-rsvp-hint {
+  position: absolute;
+  bottom: calc(100% + 25px);
+  left: 50%;
+  padding: 10px 24px;
+  border: 2px solid #e6c77e;
+  border-radius: 999px;
+  background: #8d304a;
+  box-shadow: 0 7px 20px #57263866, 0 0 16px #fff3d099;
+  color: #fffaf0;
+  font: 600 32px/1.2 var(--font-body);
+  white-space: nowrap;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.closing-rsvp-hint::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: calc(50% - 12px);
+  border: 12px solid transparent;
+  border-top-color: #8d304a;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .closing-rsvp-hint { animation: rsvp-hint-bounce 2.2s ease-in-out infinite; }
+}
+@keyframes rsvp-hint-bounce {
+  0%, 55%, 100% { transform: translate(-50%, 0); }
+  25% { transform: translate(-50%, -14px); }
+  40% { transform: translate(-50%, -2px); }
+}
 .closing-rsvp {
   min-width: 360px;
   padding: 17px 35px;
@@ -574,8 +610,8 @@ html[lang="hi"] .event-copy h2 { font-size: 80px; }
   position: relative;
   width: max-content;
   max-width: 100%;
-  margin: 24px auto 44px;
-  padding: 6px 32px;
+  margin: 24px auto 100px;
+  padding: 10px 90px;
   border-top: 1px solid #b493564d;
   border-bottom: 1px solid #b493564d;
   background: linear-gradient(90deg, transparent, #fff9e5d9 18% 82%, transparent);
@@ -599,7 +635,7 @@ html[lang="hi"] .event-copy h2 { font-size: 80px; }
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 14px;
+  gap: 0;
 }
 .real-us__actions .celebration-button {
   width: 500px;
@@ -607,15 +643,21 @@ html[lang="hi"] .event-copy h2 { font-size: 80px; }
   padding: 8px 24px;
   font-size: 36px;
 }
+.real-us__actions .celebration-button::before { inset: 12px 0; }
 .real-us__actions svg { width: 36px; height: 36px; }
-/* The original invitation subset omits q; keep it in the same font family. */
 @font-face {
-  font-family: "Cormorant query q";
-  src: url("all-invite/gulmohar-reverie/resources/fonts/cormorant-garamond-600-q.ttf") format("truetype");
+  font-family: "Cormorant query";
+  src: url("all-invite/gulmohar-reverie/resources/fonts/cormorant-garamond-400-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cormorant query";
+  src: url("all-invite/gulmohar-reverie/resources/fonts/cormorant-garamond-600-latin.woff2") format("woff2");
   font-weight: 600;
   font-style: normal;
   font-display: swap;
-  unicode-range: U+0071;
 }
 .family-query {
   position: relative;
@@ -632,7 +674,7 @@ html[lang="hi"] .event-copy h2 { font-size: 80px; }
   pointer-events: auto;
 }
 .family-query p { margin: 0 0 25px; color: #8d304a; }
-html[lang="en"] .family-query { font-family: "Cormorant query q", var(--font-body); }
+html[lang="en"] .family-query { font-family: "Cormorant query", var(--font-body); }
 html[lang="hi"] .family-query,
 html[lang="hi"] .family-query p { font-family: var(--font-body) !important; }
 .family-query button {
@@ -708,6 +750,7 @@ html[lang="hi"] .family-query p { font-family: var(--font-body) !important; }
   background: #f7e5df;
 }
 .family-dialog > p { margin: 4px 0 0; }
+html[lang="en"] .family-dialog > p { font-family: "Cormorant query", var(--font-body); }
 .family-dialog .family-contacts { margin-top: 8px; }
 .family-dialog .family-contacts a { gap: 0; min-height: 44px; padding: 7px 0 7px 42px; }
 .family-dialog .family-contacts a::before { width: 32px; height: 32px; top: calc(50% - 16px); background-size: 16px; }
